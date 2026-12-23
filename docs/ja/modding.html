@@ -440,6 +440,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#食性" data-id="食性">食性</a>
 <a class="s3" href="#生まれたときの性別" data-id="生まれたときの性別">生まれたときの性別</a>
 <a class="s3" href="#敵対的な犬種-aggression" data-id="敵対的な犬種-aggression">敵対的な犬種: aggression</a>
+<a class="s3" href="#pack-ブロック" data-id="pack-ブロック">pack ブロック</a>
 </div>
 </div>
 <div class="grp">
@@ -464,10 +465,15 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 </div>
 <div class="grp">
 <a class="s2" href="#10-犬種の-moodle" data-id="10-犬種の-moodle">10. 犬種の moodle</a>
+<div class="sub">
+<a class="s3" href="#飼い主への経験値ボーナス" data-id="飼い主への経験値ボーナス">飼い主への経験値ボーナス</a>
+<a class="s3" href="#設定タブのオプション" data-id="設定タブのオプション">設定タブのオプション</a>
+</div>
 </div>
 <div class="grp">
 <a class="s2" href="#11-フック" data-id="11-フック">11. フック</a>
 <div class="sub">
+<a class="s3" href="#群れ" data-id="群れ">群れ</a>
 <a class="s3" href="#npc-mod" data-id="npc-mod">NPC Mod</a>
 </div>
 </div>
@@ -737,6 +743,11 @@ if not (CD and CD.registerBreed and (CD.API_VERSION or 0) &gt;= 3) then return e
 <td><code>true</code> かテーブル。その犬種の、飼い主がおらず一度も手なずけられたことのない成体がすべてプレイヤーを襲います（API 12）。下の「敵対的な犬種」を参照。</td>
 </tr>
 <tr>
+<td><code>pack</code></td>
+<td>切</td>
+<td>飼い主の群れの中での動物のふるまい（API 15）。下の「pack ブロック」を見てください。</td>
+</tr>
+<tr>
 <td><code>downedAnim</code></td>
 <td>false</td>
 <td>モデルに <code>Rac_DownedLie</code>、<code>Rac_DownedRest</code>、<code>Rac_DownedUp</code> があるときに true。倒された敵対的な動物は、これらのクリップで横たわって呼吸します。ないと <code>Rac_Dead</code> で横たわります。</td>
@@ -1000,6 +1011,54 @@ sterileMale = true,</code></pre>
 <p>オオカミと同じく、三つの動物タイプすべてで、振る舞いのヘルパーのあとに <code>canThump = false</code> を設定してください。エンジンの既定はオンで、その場合、攻撃された動物、ひどく空腹か喉が渇いた動物、強いストレスを受けた動物はドアや窓を叩き、ひどく空腹か喉が渇いた動物はそこを通り抜ける経路を取ります。そのため、閉じたドアで追跡が終わらないことがあります。</p>
 <p>どの項目も犬種の登録時に検査され、問題ごとにあなたの犬種キー入りの行がログに出ます。範囲外の値は既定値に戻り、パーセントで書いた確率（<code>warnChance = 40</code>）には 0.4 のつもりだというヒントが付きます。知らないキーは捨てられ、その行に有効なキーが並びます。<code>true</code>、<code>false</code>、テーブルのどれでもない値なら、犬種はおとなしいままです。</p>
 <p>API 12 より古いベースはこの項目を無視し、犬種はおとなしいままです。</p>
+<h3 id="pack-ブロック">pack ブロック</h3>
+<p>API 15 から、プレイヤーは複数の相棒を同時に連れて歩けます。これが群れです。省略できる <code>pack</code> テーブルで、群れの中でのあなたの動物のふるまいを決めます:</p>
+<pre><code>CD.registerBreed({ ...,
+    pack = { role = "none", avoidFights = true, followSlack = 1, hunts = true },
+})</code></pre>
+<p>これはネコのブロックです。フィールドはすべて省略できます:</p>
+<div class="tw"><table><thead><tr>
+<th>項目</th>
+<th>値</th>
+<th>効果</th>
+</tr></thead><tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>"catch"</code>, <code>"bay"</code>, <code>"none"</code></td>
+<td>群れの戦いでの役目。<code>"catch"</code> は噛みつき、<code>"bay"</code> はゾンビを足止めするだけ、<code>"none"</code> は戦いに加わりません。省略すると、戦闘スキルのある犬種は <code>"catch"</code>、ない犬種は <code>"none"</code> です。</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>"ground"</code>, <code>"carried"</code></td>
+<td><code>"carried"</code> は小さな動物用です。従うモードで、飼い主が歩いていて 4 マス以上遅れると、ワールドから消えて飼い主と一緒に移動します。車の中の犬と同じです。飼い主が 8 秒止まると地面に戻ります。群れパネルには抱っこ中と出ます。省略すると <code>"ground"</code> です。</td>
+</tr>
+<tr>
+<td><code>hunts</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>prey</code> を設定した犬種の捕食者になります。</td>
+</tr>
+<tr>
+<td><code>prey</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>hunts</code> を設定した犬種の獲物になります。捕食者と獲物の親密度は 0 から始まり、30 未満のあいだ、獲物は捕食者の近くにいるゲーム内時間 10 分ごとにストレスを受けます。</td>
+</tr>
+<tr>
+<td><code>avoidFights</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>自分か飼い主から 6 マス以内にゾンビがいると、飼い主の後ろに下がり、ふだんの追従で戻ってきます。</td>
+</tr>
+<tr>
+<td><code>jealousy</code></td>
+<td>0 から 1</td>
+<td>感じる嫉妬の強さ。省略すると 1 です。ゴールデンとラブラドールは 0.2 です。</td>
+</tr>
+<tr>
+<td><code>followSlack</code></td>
+<td>0 から 4</td>
+<td>追従するときに飼い主の後ろに空けるマス数。プレイヤー自身の設定に足されます。</td>
+</tr>
+</tbody></table></div>
+<p>間違ったフィールドは、名前を出した行をログに残して捨てられ、犬種はそのまま登録されます。ベースは <code>CD.validateBreedPack(def)</code> で同じ確認をしています。API 15 より古いベースはこのブロックを無視するので、自前のガードはいりません。</p>
 <h2 id="6-システムを丸ごと切る">6. システムを丸ごと切る</h2>
 <p>五つのスキルが、そのまま五つのシステムです:</p>
 <div class="tw"><table><thead><tr>
@@ -1278,10 +1337,38 @@ end)</code></pre>
     end,
 }</code></pre>
 <p><code>condition</code> は段階を返し、出さないときは 0 を返します。<code>apply</code> は前回の呼び出しからのゲーム内の分数を受け取るので、効果には <code>elapsedMin</code> を掛けてください。</p>
+<p>説明文は <code>&lt;br&gt;</code> で改行でき、吹き出しはその行数に合わせて広がります。</p>
 <p>消える代わりに状態が変わるムードルには、省略できるフィールドが3つあります。<code>tintFor(dog)</code> は背景色を r, g, b で返し、nil なら <code>tintR</code>/<code>tintG</code>/<code>tintB</code> のままです。<code>nameText(player)</code> と <code>descText(player)</code> は吹き出しの文を返し、nil なら <code>nameKey</code> と <code>descKey</code> の文のままです。グレート・デーンは突進のムードルでこれを使い、クールダウン中は黄色になって残り時間を表示します。</p>
 <p>アイコンは 32 から 128 ピクセルまで、6 サイズ同梱します。インターフェースはプレイヤーの拡大率でサイズを選ぶので、足りないサイズは空の四角として出ます。アイコンはバニラの moodle の列ではなく、Mod 自身の列に出ます。</p>
+<p>群れがオンのとき、ベースは犬種 moodle を一度に1つだけ有効にします。飼い主が群れタブで選んだ犬種、なければ指示の対象の犬種、それもなければ最初に使えるものです。ほかは表示されず、その <code>apply</code> も走りません。あなたの moodle がこの形で切られると <code>onDeactivate</code> が走ります。<code>breed</code> のない moodle には影響しません。アドオン側の変更はいりません。上のように <code>breed</code> に自分の犬種キーを入れておけば、群れタブにもアイコンが出て、飼い主が選べます。</p>
+<h3 id="飼い主への経験値ボーナス">飼い主への経験値ボーナス</h3>
+<p>API 14 から、moodle は飼い主にいくつかのスキルを速く覚えさせられます。ゴールデンレトリバーとハスキーがやっているのと同じです。サーバーが知っているように、ボーナスは shared のファイルで登録します:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.registerOwnerXPBoost("shadowsense", {
+        breed = "pug",
+        perks = function() return { Perks.Sneak, Perks.Lightfoot } end,
+        mult = function() return 1.2 end,
+    })
+end</code></pre>
+<p>あとは moodle がそれをオンとオフにするだけです:</p>
+<pre><code>apply = function(player, dog, elapsedMin)
+    CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", true)
+end,
+onDeactivate = function(player)
+    if player then
+        CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", false)
+    end
+end,</code></pre>
+<p>サーバーは moodle が出ているあいだ、その犬種のアクティブな犬がいるときだけ、ボーナスを追加の経験値として与えます。群れがオンなら、ある犬種のボーナスをオンにすると、ほかの犬種のボーナスはオフになります。キャラクターには何も書き込まないので、ボーナスは犬が離れたとき、セーブを読み込んだとき、アドオンを外したときに終わります。スキル本も同じ倍率の枠を使い、高いほうが勝って、重なりません。 <code>perks</code> が関数なのは、ベースがロード時ではなくゲーム中に読むからです。</p>
+<p>以前のアドオンが <code>addXpMultiplier</code> でボーナスをキャラクターに書き込んでいたなら、<code>legacy = true</code> を足してください。ベースはその項目をキャラクターごとに1回、あなたが挙げたスキルだけ、あなたの倍率までだけ取り除きます。</p>
+<h3 id="設定タブのオプション">設定タブのオプション</h3>
+<p>API 14 から、アドオンは設定タブの「ペットの名前」の下に、自分のオン／オフのボタンを置けます。選択はマシンごとで、ほかの設定と一緒に保存されます。client のファイルで登録します:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.Settings.registerToggle({ id = "pugShadow", onKey = "IGUI_PD_PugShadowOn", offKey = "IGUI_PD_PugShadowOff" })
+end</code></pre>
+<p>使う場所で <code>CD.Settings.getToggle("pugShadow")</code> で読みます。id には英字、数字、<code>_</code> が使えます。 <code>default = false</code> にするとオフで始まります。二つのテキストキーはあなたのもので、アドオンが入れるすべての言語で用意します。マリノアはこれで匂いの矢印を隠しています。</p>
 <h2 id="11-フック">11. フック</h2>
-<p>ベースがサーバー側で呼ぶ関数のリストが二つあります。shared のファイルから足してください。</p>
+<p>ベースがサーバー側で呼ぶ関数のリストです。shared のファイルから足してください。</p>
 <p><code>CD.onHuntDelivered</code> は API 2 からで、動物が仕留めた獲物を飼い主の足元に落とした直後に呼ばれます:</p>
 <pre><code>CD.onHuntDelivered[#CD.onHuntDelivered + 1] = function(animal, owner)
     -- server side, so this is the right place to write mod data
@@ -1293,30 +1380,76 @@ end</code></pre>
 <p>メンテナンスは周期ごとに値を計算し直して上書きするので、外から書いたものは次のティックで消えます。暑さ、寒さ、雨のように環境から来る条件には、このフックを使ってください。</p>
 <p>マルチプレイでは、client は Mod データを決して書きません。client 側で書くと次の同期でサーバーの写しを上書きしてしまい、症状は数分後に無関係なところに出ます。作業は server のファイルか、この二つのフックの中で行ってください。</p>
 <p><strong>SERVER TUNING</strong> パネルの数値は普通の <code>CD.*</code> 定数で、アドオンはロード時に shared か server のファイルから代入できます。API 9 からは、サーバーがロードを終えた時点で有効な値が、そのつまみの既定値になります。管理者が上書きするまで残り、リセットボタンはその値に戻り、パネルもそれを既定値として表示します。古いベースでは、パネルは起動のたびに出荷時の値を書き戻していました。代入はロード時に行い、後のイベントからは行わないでください。さもないと、どれかのつまみを次に変えたときに出荷時の値に戻ります。</p>
+<h3 id="群れ">群れ</h3>
+<p>API 15 から、ベースは群れをほかの Mod に公開しています。次の読み取りはサーバーでも client でも使えます:</p>
+<div class="tw"><table><thead><tr>
+<th>関数</th>
+<th>返すもの</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CD.packOf(player)</code></td>
+<td>プレイヤーの群れのトークン。小さい順で、コピーです</td>
+</tr>
+<tr>
+<td><code>CD.packFocusOf(player)</code></td>
+<td>指示の対象のトークン。群れが空なら <code>nil</code></td>
+</tr>
+<tr>
+<td><code>CD.packRole(animal)</code></td>
+<td>サーバーがそのメンバーに噛みつかせているか足止めさせているあいだは <code>"catch"</code> か <code>"bay"</code>、それ以外は犬種の役目。client では常に犬種の役目です。</td>
+</tr>
+</tbody></table></div>
+<p>トークンは、ベースがプレイヤーの相棒1匹ずつに付ける番号で、 <code>CD.data(animal).companionToken</code> に入っているものです。</p>
+<p>サーバー側で呼ばれるフックのリストが二つあります:</p>
+<pre><code>CD.onPackChanged[#CD.onPackChanged + 1] = function(player, tokens)
+    -- the player's pack gained or lost a member; tokens is the new list
+end
+
+CD.onPackRole[#CD.onPackRole + 1] = function(animal, role, owner)
+    -- role is "catch", "bay", or nil when the member leaves the fight
+end</code></pre>
+<p><code>onPackChanged</code> は、オンラインのプレイヤー全員の群れを1秒に1回比べる確認から呼ばれます。変化は 1秒以内に届き、入ってきたばかりのプレイヤーを最初に見たときは変化として数えません。</p>
+<p><code>CD.packImport(player, tokens)</code> は、プレイヤーがすでに持っている相棒をサーバー側で群れに入れます。トークンは空き枠があるあいだ、それがそのプレイヤーの相棒であるときだけ入ります。入った数を返します。サンドボックスで群れがオフなら、何もせずに 0 を返します。</p>
+<p>自前の群れを持つ Mod は、入っているあいだベースの群れをオフにできるので、プレイヤーはサンドボックスを変えずに済みます。サーバーと client の両方で走るように、shared のファイルから呼んでください:</p>
+<pre><code>if CompanionDogs and CompanionDogs.packTakeover then
+    CompanionDogs.packTakeover("MyPackMod")
+end</code></pre>
+<p>効果は <strong>「相棒の群れ」</strong> オプションをオフにしたのと同じです。アクティブな動物は1匹で、<strong>選択</strong> と<strong>選択解除</strong> があり、<strong>群れ</strong> タブも群れパネルもなく、<code>CD.packImport</code> は 0 を返します。すでに2匹以上のメンバーがいたプレイヤーでは、余ったメンバーが群れを抜けて待機中の相棒として残ります。何も失われません。</p>
+<p>最初の引数はあなたの Mod の id です。空でない文字列以外は拒否され、呼び出しは <code>false</code> を返します。群れを返すには <code>CompanionDogs.packTakeover("MyPackMod", false)</code> を呼びます。どれかの Mod が群れを持っているあいだ群れはオフのままで、<code>CD.packTakenOver()</code> で持っている Mod があるかがわかります。</p>
 <h3 id="npc-mod">NPC Mod</h3>
-<p>ここは犬種アドオンではなく NPC Mod 向けです。NPC Mod の中には人をゾンビの上に組み立てるものがあり、犬にはゾンビに見えるので襲ってしまいます。API 13 から、NPC Mod は <code>CompanionDogs.npcChecks</code> のリストで、誰が味方かを犬に伝えられます。shared のファイルから関数を足してください。そうすればサーバーにも client にも存在します:</p>
+<p>ここは犬種アドオンではなく NPC Mod 向けです。NPC Mod は人をゾンビの上か、<code>setNpc(true)</code> の印を付けた <code>IsoPlayer</code> の上に組み立てます。API 13 から、NPC Mod は <code>CompanionDogs.npcChecks</code> のリストで、誰が味方で誰が敵かを犬に伝えられます。API 14 からは、このリストに <code>IsoPlayer</code> の NPC も渡されます。 shared のファイルから関数を足してください。そうすればサーバーにも client にも存在します:</p>
 <pre><code>CompanionDogs = CompanionDogs or {}
 CompanionDogs.npcChecks = CompanionDogs.npcChecks or {}
 
-table.insert(CompanionDogs.npcChecks, function(zombie, owner)
-    if not zombie:getVariableBoolean("MyModNPC") then return nil end
-    local npc = MyMod.npcOf(zombie)
+table.insert(CompanionDogs.npcChecks, function(body, owner)
+    if not body:getVariableBoolean("MyModNPC") then return nil end
+    local npc = MyMod.npcOf(body)
     if not npc then return nil end
     if not owner then return true end
     return not MyMod.isHostileTo(npc, owner)
 end)</code></pre>
-<p>関数はゾンビと犬の飼い主を受け取り、三つの答えのどれかを返します:</p>
+<p>関数は NPC の体と犬の飼い主を受け取り、三つの答えのどれかを返します:</p>
 <ul>
 <li><code>true</code>: 味方。犬は手を出しません。</li>
-<li><code>false</code>: 敵対。犬はほかのゾンビと同じように戦います。</li>
-<li><code>nil</code>: あなたの NPC ではない。犬はいつものルールで続けます。</li>
+<li><code>false</code>: 敵対。犬はゾンビの NPC をほかのゾンビと同じように相手にします。<code>IsoPlayer</code> の NPC は飼い主を狙っているものとして扱われ、飼い主を狙うゾンビを襲う場面で犬はそれを襲います。つまり<strong>自動護衛</strong> がオンのとき、見張れモードのとき、攻撃命令のときです。噛みつきは野犬の噛みつきと同じように体を傷つけます。</li>
+<li><code>nil</code>: あなたの NPC ではない。ゾンビには犬のいつものルールが当てはまります。<code>IsoPlayer</code> の NPC は放っておかれます。</li>
 </ul>
-<p><code>nil</code> ではない最初の答えで決まります。犬は標的を選ぶたび、今の標的を確かめるたびに訊くので、戦闘、見張り、突進、攻撃命令のすべてに効きます。</p>
+<p><code>nil</code> ではない最初の答えで決まります。犬は標的を選ぶたび、今の標的を確かめるたびに訊くので、戦闘、見張り、攻撃命令のすべてに効きます。突進で倒れるのはゾンビだけです。</p>
 <p>最初の 2 行は、あなたの Mod が Companion Dogs より先にロードされたときにリストを作ります。Companion Dogs が入っていなければ誰もリストを読まず、何も壊れないので、バージョンガードは要りません。</p>
 <p>飼い主がオフラインのとき <code>owner</code> は <code>nil</code> です。近くに飼い主のいない犬にとって、あなたの NPC が何なのかを決めてください。client では <code>owner</code> はローカルプレイヤーです。</p>
-<p>関数は犬の近くのゾンビすべてについて、1 秒に何度も走ります。軽くしてください。まず自分の変数かフィールドを調べ、<code>getModData()</code> はそのあとで呼んでください。触れたゾンビすべてにテーブルを作るからです。</p>
-<p>専用サーバーではエンジンがゾンビへの <code>setVariable</code> を無視するので、あなたの Mod が設定した変数はサーバーにはありません。Mod がサーバーで動くなら、サーバーが持っているもので NPC を見分けてください。サーバーで書いた Mod データや、ゾンビをキーにした自前のテーブルなどです。</p>
-<p>犬にあなたの NPC 全員を放っておかせたいだけで、しかもシングルプレイだけなら、コードなしの方法があります。体に <code>setVariable</code> で <code>NoZombieHandling</code> を true にします。ほかの Mod も同じ変数を読みます。上のサーバーの制限があり、犬はあなたの敵対的な NPC も無視します。</p>
+<p>関数は犬の近くのゾンビと <code>IsoPlayer</code> の NPC すべてについて、1 秒に何度も走ります。軽くしてください。まず自分の変数かフィールドを調べ、<code>getModData()</code> はそのあとで呼んでください。触れた体すべてにテーブルを作るからです。</p>
+<p>専用サーバーではエンジンがゾンビへの <code>setVariable</code> を無視するので、あなたの Mod が設定した変数はサーバーにはありません。Mod がサーバーで動くなら、サーバーが持っているもので NPC を見分けてください。サーバーで書いた Mod データや、体をキーにした自前のテーブルなどです。</p>
+<p>犬にゾンビの NPC 全員を放っておかせたいだけで、しかもシングルプレイだけなら、コードなしの方法があります。体に <code>setVariable</code> で <code>NoZombieHandling</code> を true にします。ほかの Mod も同じ変数を読みます。上のサーバーの制限があり、犬はあなたの敵対的な NPC も無視します。</p>
+<p>野犬とオオカミはプレイヤーを襲います。API 14 からは、<code>CompanionDogs.npcSources</code> に挙げた <code>IsoPlayer</code> の NPC も襲います。そこにある関数は、あなたの NPC を入れた Lua の配列か、<code>nil</code> を返します:</p>
+<pre><code>CompanionDogs = CompanionDogs or {}
+CompanionDogs.npcSources = CompanionDogs.npcSources or {}
+
+table.insert(CompanionDogs.npcSources, function()
+    return MyMod.activeBodies()
+end)</code></pre>
+<p>ベースはこれをサーバーで、またはシングルプレイで、1秒に2回呼びます。野犬かオオカミが読み込まれているあいだだけです。死んでいる体、ワールドの外にある体、<code>isNpc()</code> が true の <code>IsoPlayer</code> でない体は飛ばします。リストの NPC はプレイヤーと同じように気づかれ、追われ、噛まれます。野犬は <code>npcChecks</code> に訊きません。リストの NPC はすべて野犬の獲物です。</p>
+<p>サーバーでは、両方のリストの犬の側はサーバーで走るので、NPC はサーバーに <code>IsoPlayer</code> として存在する必要があります。噛まれたときのよろめき、転倒、悲鳴は被害者の client に送られるので、サーバーにだけ存在する NPC は、それらなしで傷だけを受けます。</p>
+<p><code>IsoPlayer</code> の NPC は犬の飼い主にならず、飼い主として数えられることもありません。</p>
 <h2 id="12-翻訳キー">12. 翻訳キー</h2>
 <p><code>media/lua/shared/Translate/&lt;LANG&gt;/</code> の下に、言語フォルダごとに <code>IG_UI.json</code> をひとつ同梱します。ベースは 14 言語ぶん同梱しています。EN、PTBR、CH、CN、DE、ES、FR、IT、JP、KO、RU、TH、UA、VI です。</p>
 <p>犬種に要るキー:</p>
@@ -1463,6 +1596,10 @@ end)</code></pre>
 <tr>
 <td><strong>「戦闘を切ったのにゾンビと戦った」</strong></td>
 <td>動いているベースが API 5 より古いのです。そのベースはこの項目を知らず、無視します。項目が無視されたままロードさせるのではなく、ガードでそのベースを弾いてください。</td>
+</tr>
+<tr>
+<td><strong>「犬を替えても、ロードし直しても経験値ボーナスが残る」</strong></td>
+<td>moodle が <code>addXpMultiplier</code> を呼んでいます。これはキャラクターのセーブに書き込まれ、犬よりもアドオンよりも長く残り、専用サーバーでは何もしません。<code>CD.registerOwnerXPBoost</code> と <code>CD.setOwnerXP</code> を使ってください。</td>
 </tr>
 </tbody></table></div>
 <hr>

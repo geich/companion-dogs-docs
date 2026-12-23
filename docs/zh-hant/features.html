@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-同時養多隻狗" data-id="18-同時養多隻狗">18. 同時養多隻狗</a>
 <div class="sub">
+<a class="s3" href="#隊伍名額" data-id="隊伍名額">隊伍名額</a>
+<a class="s3" href="#焦點" data-id="焦點">焦點</a>
+<a class="s3" href="#隊伍指令" data-id="隊伍指令">隊伍指令</a>
+<a class="s3" href="#一起行動" data-id="一起行動">一起行動</a>
+<a class="s3" href="#隊伍面板" data-id="隊伍面板">隊伍面板</a>
+<a class="s3" href="#同一時間一個品種增益" data-id="同一時間一個品種增益">同一時間一個品種增益</a>
+<a class="s3" href="#隊伍戰鬥" data-id="隊伍戰鬥">隊伍戰鬥</a>
+<a class="s3" href="#動物之間的羈絆" data-id="動物之間的羈絆">動物之間的羈絆</a>
+<a class="s3" href="#不同物種一起" data-id="不同物種一起">不同物種一起</a>
+<a class="s3" href="#被動同伴" data-id="被動同伴">被動同伴</a>
 <a class="s3" href="#我的夥伴分頁登記名錄" data-id="我的夥伴分頁登記名錄">「我的夥伴」分頁：登記名錄</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#技能與狀態分頁" data-id="技能與狀態分頁">「技能與狀態」分頁</a>
 <a class="s3" href="#指令分頁" data-id="指令分頁">「指令」分頁</a>
+<a class="s3" href="#隊伍標籤頁" data-id="隊伍標籤頁">「隊伍」標籤頁</a>
 <a class="s3" href="#我的夥伴分頁" data-id="我的夥伴分頁">「我的夥伴」分頁</a>
 <a class="s3" href="#設定分頁" data-id="設定分頁">「設定」分頁</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#照顧與羈絆" data-id="照顧與羈絆">照顧與羈絆</a>
 <a class="s3" href="#獸醫護理" data-id="獸醫護理">獸醫護理</a>
 <a class="s3" href="#行為" data-id="行為">行為</a>
+<a class="s3" href="#同伴隊伍" data-id="同伴隊伍">同伴隊伍</a>
 <a class="s3" href="#技能與活動" data-id="技能與活動">技能與活動</a>
 <a class="s3" href="#馱袋" data-id="馱袋">馱袋</a>
 <a class="s3" href="#幼犬" data-id="幼犬">幼犬</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>緩解壓力並提升忠誠度</td>
 </tr>
 <tr>
+<td><strong>以 Rex 為焦點</strong></td>
+<td>隊伍裡有 2 隻或以上時，把焦點切換到牠</td>
+</tr>
+<tr>
+<td><strong>餵食隊伍</strong> / <strong>給隊伍喝水</strong> / <strong>撫摸全部</strong></td>
+<td>隊伍裡有 2 隻或以上時，對你附近的所有成員各做一輪</td>
+</tr>
+<tr>
 <td><strong>命令停留</strong> / <strong>命令跟隨</strong></td>
 <td>在兩種模式之間切換</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>攻擊最近目標</strong></td>
 <td>命令牠攻擊最近的殭屍</td>
+</tr>
+<tr>
+<td><strong>打鬥方式</strong> ▸</td>
+<td><strong>自動</strong>、<strong>只牽制</strong>或<strong>不參與打鬥</strong></td>
 </tr>
 <tr>
 <td><strong>衝撞</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>只對小型犬和幼犬有效</td>
 </tr>
 <tr>
+<td><strong>取消選擇 Rex</strong></td>
+<td>牠留在原地，回到被動狀態</td>
+</tr>
+<tr>
 <td><strong>放歸同伴</strong></td>
 <td>牠會保留訓練成果和技能</td>
 </tr>
 </tbody></table></div>
+<p>對一隻不在隊伍裡的你自己的動物，選項是<strong>「選擇 Rex」</strong>：牠會加入隊伍並成為焦點。隊伍已滿時，牠會顯示成紅色並且不起作用，滑鼠移到上面會說明還缺什麼。無論隊伍功能開著還是關著，這些選項的名字都一樣。</p>
 <blockquote class="quote">「守衛」不在這個選單裡。這個命令只存在於環形選單、快捷鍵，以及命令標籤頁的按鈕裡。</blockquote>
 <h3 id="b環形選單按住-q">b）環形選單（按住 Q）</h3>
 <p>模組接入遊戲自帶的表情選單。按住 Q 會出現一個新分類，以你狗的品種命名，帶一個爪印圖示。這個分類只在附近有當前同伴時才會出現。</p>
 <p>分區有：<strong>過來</strong>、<strong>跟隨</strong>、<strong>停留</strong>、<strong>守衛</strong>、<strong>警報</strong>、<strong>靜默</strong>、<strong>靜音</strong>、<strong>攻擊最近目標</strong>、<strong>狩獵</strong> / <strong>停止狩獵</strong>、<strong>召回</strong>、<strong>狀態</strong>、<strong>自動守護：開</strong> / <strong>自動守護：關</strong>、<strong>撫摸</strong>、<strong>技巧 ▸</strong>和<strong>開啟馱袋</strong>（如果牠帶著馱袋的話）。大丹犬還多一個<strong>衝撞</strong>。</p>
 <p>貓沒有守衛和攻擊最近目標，巴哥犬沒有靜默和靜音。</p>
+<p>隊伍裡有 2 隻或以上時，狗的分類以焦點動物的名字命名，並且沒有哨兵的那幾個模式；旁邊還會出現<strong>「隊伍」</strong>分類，裡面有對全體的指令、對全體的照顧、<strong>技巧 ▸</strong>、<strong>衝撞</strong>和<strong>狩獵</strong> / <strong>停止狩獵</strong>。參見<a href="#隊伍指令">隊伍指令</a>。</p>
 <p>選擇<strong>技巧</strong>會打開環形選單的第三層，裡面是四個技巧和一個<strong>返回</strong>。還沒解鎖的技巧會顯示紅色圖示，名字裡帶上需要的等級，比如<em>「引開注意（服從 3）」</em>。</p>
 <p>有些命令還會讓你的角色做手勢：叫狗過來會抬手，命令停留會做停止手勢，命令攻擊會指向目標。</p>
 <h3 id="c快捷鍵">c）快捷鍵</h3>
-<p>一共有 16 個可綁定的動作，預設都沒有設定按鍵。在狗視窗的<strong>「設定」</strong>標籤頁裡配置。</p>
+<p>一共有 18 個可綁定的動作，預設都沒有設定按鍵。在狗視窗的<strong>「設定」</strong>標籤頁裡配置。</p>
 <div class="tw"><table><thead><tr>
 <th>動作</th>
 <th>作用</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>引開注意</strong></td>
 <td>觸發這個技巧</td>
 </tr>
+<tr>
+<td><strong>切換隊伍焦點</strong></td>
+<td>把焦點切換到下一個成員</td>
+</tr>
+<tr>
+<td><strong>顯示或隱藏隊伍面板</strong></td>
+<td>打開和關閉面板</td>
+</tr>
 </tbody></table></div>
+<p>隊伍裡有 2 隻或以上時，模式、哨兵、召喚、攻擊、自動守護、衝撞、狩獵的按鍵，以及技巧「前往指定地點」和「引開注意」的按鍵，都會對整個隊伍下令。參見<a href="#隊伍指令">隊伍指令</a>。</p>
 <p>如果你選了已經被占用的按鍵，模組會提示：<em><span class="ig">F 已被使用：停留</span></em>。沒設定按鍵時，按鈕顯示 <em><span class="ig">未繫結</span></em>。</p>
 <h3 id="d狗視窗裡的按鈕">d）狗視窗裡的按鈕</h3>
 <p>命令標籤頁把所有功能都做成了按鈕。完整清單在<a href="#19-狗的視窗">狗的視窗</a>。</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>用<strong>「衝撞」</strong>時（只有大丹犬有），牠會沿直線衝向你面前的殭屍，撞倒路上的殭屍。詳細說明在<a href="breeds.html" class="xlink">品種手冊</a>裡。</li>
 </ul>
 <p>牠只攻擊敵對殭屍。其他模組（Bandits、A-Life）的友方 NPC 會被放過。</p>
+<p>隊伍裡有 2 隻或以上時，成員會分散去對付不同的殭屍。參見<a href="#隊伍戰鬥">隊伍戰鬥</a>。</p>
 <h3 id="牠不會隔牆咬人">牠不會隔牆咬人</h3>
 <p>狗只會攻擊牠走過去能碰到的殭屍。柵欄另一邊或者關閉房間裡的殭屍會被無視。如果牠嘗試過去，卡住兩秒半沒有進展，就會放棄那個目標，並在接下來的 12 秒內無視牠。</p>
 <h3 id="牠打得多狠">牠打得多狠</h3>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-食盆不用你動手的飲食">11. 食盆：不用你動手的飲食</h2>
-<p>有了食盆，當前同伴會自己吃喝。</p>
-<blockquote class="quote">只有當前同伴才會感到饑餓和口渴。參見<a href="#18-同時養多隻狗">同時養多隻狗</a>。</blockquote>
+<p>有了食盆，狗會自己吃喝。</p>
 <h3 id="怎麼用">怎麼用</h3>
 <ol>
 <li>弄到一個食盆（配方製作或拾取，見<a href="#21-模組物品">模組道具</a>）。</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>自己這層沒有食盆時，牠會去下一層和上一層找，並走樓梯過去。如果到不了食盆所在的那層，牠會在 30 秒後放棄，重新尋找。</li>
 <li>每次去吃能清掉半條狀態條。牠大概會花 3 個遊戲分鐘進食。</li>
 <li>在去食盆的路上或正在吃的時候，牠會無視殭屍和其他一切。只有你下的命令能打斷牠。因為饑餓陷入恐慌的狗，吃過東西後就會脫離恐慌。</li>
+<li>模組的食盆一次只供一隻動物用，下一隻要等牠吃完。原版食槽可以同時供好幾隻用。一個要等別的成員吃完的隊伍成員，對那個成員的親密度會降低一點。</li>
 </ul>
 <p>牠頭頂會顯示<strong>「去進食」</strong>、<strong>「進食中」</strong>、<strong>「去喝水」</strong>、<strong>「喝水中」</strong>。</p>
 <blockquote class="quote">吃食盆不會獲得忠誠度。</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>物品太重：<em>「Caramelo扛不動鐵砧。」</em></li>
 <li>遊戲戰利品表裡不存在的物品：<em>「Caramelo不知道去哪裡找這個東西。」</em></li>
 </ul>
+<p>隊伍裡有 2 隻或以上時，這四個技巧也可以對整個隊伍下達。參見<a href="#隊伍指令">隊伍指令</a>。</p>
 <h2 id="14-狩獵">14. 狩獵</h2>
 <p>狩獵模式預設關閉，你可以按狗單獨開啟：環形選單、快捷鍵，或是命令分頁裡的按鈕。<em>「Caramelo Rex要去獵殺附近的獵物了。」</em></p>
 <h3 id="牠會獵殺什麼">牠會獵殺什麼</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>「暫停成長」</strong>開關會在打開期間把幼犬凍結在這個體型上。<em>「永遠長不大的狗狗？真希望現實生活裡也有這個選項 :D」</em></li>
 </ul>
 <h2 id="18-同時養多隻狗">18. 同時養多隻狗</h2>
-<p>你可以養很多隻狗，但每次只有一隻會陪你出門：那就是「當前同伴」。其他的都在待命。</p>
-<blockquote class="quote">這一點應該會在未來的版本裡改變。</blockquote>
-<p>被動狗會處於暫停狀態：</p>
+<p>沙盒選項<strong>「同伴隊伍」</strong>開啟時（這是預設），可以有不只一個同伴同時跟你出門。這一組就是隊伍，而已經結緣、但不在隊伍裡的動物就是被動同伴。</p>
+<p>選項關閉時，每次只有一隻陪你出門，也就是「當前同伴」，其他的都在待命。要切換，右鍵點擊狗 → <strong>「選擇」</strong>。</p>
+<h3 id="隊伍名額">隊伍名額</h3>
+<p>一開始有一個名額，畜牧每升 2 級多一個，直到這個世界的上限：</p>
+<div class="tw"><table><thead><tr>
+<th>畜牧</th>
+<th>名額</th>
+</tr></thead><tbody>
+<tr>
+<td>0 或 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 或 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 或以上</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>上限預設是 3，可以在選項<strong>「隊伍最大數量」</strong>裡設為 1 到 4。選項<strong>「每個隊伍名額所需的畜牧等級」</strong>改變每一檔需要的級數；設為 0 時技能不再算數，上限以內的所有名額一開始就全部開放。</p>
+<p>要把一隻動物放進隊伍，右鍵點擊牠 → <strong>「選擇 Rex」</strong>。會出現<em>「Caramelo Rex 加入了隊伍。」</em>，牠會成為焦點。隊伍已滿時，提示會說明還缺什麼：<em>「隊伍已滿。需要提升畜牧等級。」</em>或<em>「隊伍已滿（此世界最多 3 隻）。」</em>隊伍已滿時，這個選項會顯示成紅色，滑鼠移到上面也會顯示同樣的提示。想再加一隻，就得先移出一隻，哪怕只有一個名額。</p>
+<p>要移出，用<strong>「取消選擇 Rex」</strong>。牠會留在原地，回到被動狀態，隊伍的其他成員會繼續跟著你。沒有載入、在車內、被抱著或在遠處的成員也能移出：在隊伍面板上右鍵，或者用<strong>隊伍</strong>標籤頁、<strong>我的夥伴</strong>標籤頁。牠會轉為停留，就在牠所在的地方。</p>
+<p>隊伍已滿時也可以馴服：動物會歸你，但會留在原地，直到你來叫牠。</p>
+<p>如果名額減少（你掉了等級，或者伺服器改了沙盒），最後加入的會最先離開。焦點動物永遠不會這樣被移出。</p>
+<h3 id="焦點">焦點</h3>
+<p>隊伍裡有一個成員是焦點。<strong>狀態</strong>鍵打開的是牠的視窗，環形選單裡以動物名字命名的那個分類，也是對牠下令。設成<strong>「指令按鍵：只對焦點動物」</strong>時，指令按鍵也只對牠下令。<strong>「隊伍」</strong>分類裡的指令照樣發給所有成員。</p>
+<p>要切換，在<a href="#隊伍面板">隊伍面板</a>上點擊牠那一行，右鍵點擊成員 → <strong>「以 Rex 為焦點」</strong>，或者按<strong>「切換隊伍焦點」</strong>鍵，切換到下一個。</p>
+<h3 id="隊伍指令">隊伍指令</h3>
+<p>隊伍裡有 2 隻或以上時，<strong>過來</strong>、<strong>跟隨</strong>、<strong>停留</strong>、<strong>守衛</strong>、<strong>召回</strong>、<strong>攻擊最近目標</strong>、<strong>警報</strong>、<strong>靜默</strong>、<strong>靜音</strong>、<strong>自動守護</strong>、<strong>衝撞</strong>、<strong>狩獵</strong>、<strong>前往指定地點</strong>和<strong>引開注意</strong>的按鍵會對整個隊伍下令。設定標籤頁裡的<strong>「指令按鍵：整個隊伍」</strong>按鈕可以切換成<strong>「指令按鍵：只對焦點動物」</strong>。</p>
+<p>環形選單會多出<strong>「隊伍」</strong>分類，裡面有同樣的指令，外加<strong>「餵食隊伍」</strong>、<strong>「給隊伍喝水」</strong>、<strong>「撫摸全部」</strong>和<strong>技巧 ▸</strong>，後者會打開四個技巧和一個<strong>後退</strong>。透過右鍵選單下的指令只對你點擊的那隻動物有效。</p>
+<p>隊伍裡沒有哪個品種會的指令不會出現：沒有大丹犬，就沒有<strong>衝撞</strong>。如果現在沒有成員能執行，這一格會變成灰色並寫明原因，比如<em>「引開注意 (服從 3)」</em>，點擊它只會顯示原因，不會發出任何指令。</p>
+<p>離你 15 格以內的成員能聽到指令，在其他樓層則是這個距離的一半。回應會顯示在一行裡，誰服從了，誰拒絕了，誰還不會，有幾隻太遠：<em>「引開注意: Rex 服從了; Bob 還不會; 1 隻聽不到」</em>。沒有這個指令所需技能的成員不會出現在這一行裡，只有真正做到的才算「服從了」。<strong>召回</strong>、警報、自動守護、狩獵和兩個「停止」能傳到任何已載入的成員，即使牠在遠處。</p>
+<p>技巧、衝撞和狩獵的指令有隊伍規則：</p>
+<ul>
+<li><strong>前往指定地點：</strong>你在地上點一次，每個成員各分到一格：先是點擊的那格，然後是周圍的格子，最遠離那格 2 格。牆、窗戶或關著的門後面的格子不算。沒有空格可分時，這個成員算作拒絕。</li>
+<li><strong>引開注意：</strong>只有一隻會叫，就是離你最遠的那隻。下一次換下一隻叫。所有成員都在冷卻時，冷卻提示只出現一次。</li>
+<li><strong>嗅出物品</strong>和<strong>睡覺時尋找物品：</strong>所有聽到的成員都會記住你手上的物品。尋找只對背著馱袋的成員有效。物品缺失、太重或不在戰利品裡時，只會出現一條提示，誰都不會動。</li>
+<li><strong>「停止追蹤 鎚子」</strong>和<strong>「停止尋找 鎚子」：</strong>有成員記著某種氣味時，它們會出現在技巧的位置上，所有成員都會忘掉這個氣味。</li>
+<li><strong>衝撞：</strong>每個成員衝向你前方不同的殭屍。只有殭屍比成員少時，才會有兩隻衝向同一隻。在冷卻中的成員會拒絕。</li>
+<li><strong>狩獵</strong> / <strong>停止狩獵：</strong>名字跟著焦點走。會打開或關閉隊伍裡所有獵手的狩獵。</li>
+</ul>
+<p><strong>「餵食隊伍」</strong>、<strong>「給隊伍喝水」</strong>和<strong>「撫摸全部」</strong>會用平常的動作做一輪，你附近的每個成員一次，從最需要的開始。不需要的會被跳過，如果誰都不需要，就會顯示<em>「隊伍裡現在沒有成員需要這個。」</em></p>
+<h3 id="一起行動">一起行動</h3>
+<ul>
+<li>每個成員都按自己的<strong>「跟隨距離」</strong>跟隨，牠們不會擠在同一格上。</li>
+<li>你停下 8 秒後，隊伍會在附近自在活動：走動、嗅聞、趴下。你再走起來時，牠們會重新跟隨。</li>
+<li>上車時，每個處於跟隨模式的成員都會和你一起上車。選項<strong>「隊伍需要車輛座位」</strong>開啟時，只有找到空座位的才能上車，掛著的拖車加 4 個位置。坐不下的會轉為停留：<em>「Caramelo Rex 留在原地：車上沒有空位了。」</em></li>
+<li>只有一個成員負責哨兵：離你 15 格以內的成員中嗅覺最高的那隻。更遠的成員各自警戒。</li>
+</ul>
+<h3 id="隊伍面板">隊伍面板</h3>
+<p>隊伍裡有 2 隻或以上時，螢幕左側會出現一個面板，你可以把它拖到任何地方。下次它會出現在同一個位置。標題顯示<strong>隊伍</strong>和裡面的數量，比如<strong>「2/3」</strong>。下一個名額的等級在<strong>隊伍</strong>標籤頁裡。</p>
+<p>每一行有品種頭像、名字和狀態：<strong>「跟隨中」</strong>、<strong>「停留中」</strong>、<strong>「守衛中」</strong>、<strong>「在車內」</strong>、<strong>「被抱著」</strong>或<strong>「在遠處」</strong>。名字下面是生命值、饑餓、口渴和壓力的進度條。焦點動物的邊框有一條金色飾帶，名字也是金色。沒有載入的成員顯示為變暗，沒有進度條。</p>
+<p>點擊一行會把焦點轉到那個成員身上，即使牠在遠處。點擊焦點那一行會打開牠的視窗。滑鼠移到上面的提示會說明點擊會做什麼。拖動面板不會觸發任何操作。</p>
+<p>右鍵提供只對牠生效的<strong>跟隨</strong>、<strong>停留</strong>、<strong>過來</strong>、<strong>召回</strong>、<strong>「以 Rex 為焦點」</strong>、<strong>狀態</strong>和<strong>「取消選擇 Rex」</strong>。在<strong>「在遠處」</strong>、<strong>「在車內」</strong>或<strong>「被抱著」</strong>的行上，只剩<strong>「以 Rex 為焦點」</strong>和<strong>「取消選擇 Rex」</strong>。</p>
+<p>標題上的 X 會關閉面板。要重新打開，用<strong>「顯示或隱藏隊伍面板」</strong>鍵、<strong>隊伍</strong>標籤頁頂部的<strong>「隊伍面板：關」</strong>按鈕，或者設定標籤頁裡的同一個按鈕。</p>
+<p>狗的心情圖示會把整個隊伍合在一起：每種一個圖示，顯示狀況最差的那個成員的等級，角上顯示有幾隻處於這種狀態，滑鼠移到上面會顯示牠們的名字。</p>
+<h3 id="同一時間一個品種增益">同一時間一個品種增益</h3>
+<p>隊伍裡有不同品種時，同一時間只有一個品種心情圖示生效。其他的不顯示，也不起作用。你在狗視窗的<strong>隊伍</strong>標籤頁裡選擇用哪一個（見<a href="#隊伍標籤頁">「隊伍」標籤頁</a>）。沒選，或者選中的那隻在遠處或沒被照顧好時，就用第一個可用的。切換焦點不會切換增益。照顧類的心情圖示，比如饑餓、口渴和藥品的那些，照常全部顯示。</p>
+<p>第一次選擇不受限制。更換一次之後，下一次要等遊戲內 30 分鐘：<em>「20 分鐘後可以更換增益。」</em>即使選中的品種離開了隊伍，等待時間也照樣計算。</p>
+<h3 id="隊伍戰鬥">隊伍戰鬥</h3>
+<ul>
+<li>所有成員都會撕咬，隊伍會分散開：每個成員衝向離自己最近、隊伍裡還沒有成員在咬的殭屍。只有殭屍比成員少時，才會有兩個成員咬同一隻殭屍；再來一隻殭屍時，原本共咬一隻的成員中會有一個轉去咬牠。</li>
+<li>設為<strong>「只牽制」</strong>的成員負責牽制：站在離殭屍大約 2 格半的地方衝著牠吠叫。哨兵處於<strong>警報</strong>時，吠叫是真實的噪音，會引來殭屍。牽制帶來的壓力減半，獲得 30% 的戰鬥經驗，如果殭屍貼上來，有很小的機率受傷。</li>
+<li>從背後咬一隻正被牽制的殭屍，更容易把牠撞倒。</li>
+<li>一個成員的恐慌會傳給附近的成員，而一個忠誠度 60 或以上的冷靜成員會讓周圍的成員平靜下來。如果一半的隊伍退出戰鬥，其餘的會退回你身邊：<em>「隊伍正在退回你身邊。」</em>撤退時，每個成員仍會咬離自己或你 2 格以內的殭屍。</li>
+<li>一個成員死亡時，隊伍會退回你身邊 20 秒：<em>「隊伍失去了一位成員，正退回你身邊。」</em>撤退時，每個成員仍會咬離自己或你 2 格以內的殭屍。攻擊命令優先於此。</li>
+</ul>
+<p>每隻動物在右鍵選單裡也有自己的<strong>「打鬥方式」</strong>：</p>
+<div class="tw"><table><thead><tr>
+<th>選項</th>
+<th>作用</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>自動</strong></td>
+<td>預設</td>
+</tr>
+<tr>
+<td><strong>只牽制</strong></td>
+<td>從不撕咬，只牽制</td>
+</tr>
+<tr>
+<td><strong>不參與打鬥</strong></td>
+<td>只在收到攻擊命令時打鬥</td>
+</tr>
+</tbody></table></div>
+<p>這對單獨跟著你的動物也一樣有效。</p>
+<h3 id="動物之間的羈絆">動物之間的羈絆</h3>
+<p>選項<strong>「隊伍成員之間的羈絆」</strong>開啟時（這是預設），你的每一對動物都有一個 0 到 100 的親密度。初始值如下：</p>
+<div class="tw"><table><thead><tr>
+<th>組合</th>
+<th>初始親密度</th>
+</tr></thead><tbody>
+<tr>
+<td>母親、父親、幼犬、兄弟姊妹，或者交配過的一對</td>
+<td>70</td>
+</tr>
+<tr>
+<td>同一物種</td>
+<td>15</td>
+</tr>
+<tr>
+<td>不同物種</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>兩隻動物在彼此附近每待 10 個遊戲分鐘，親密度就會上升，一起趴著時漲得多一點。在同一個小時內一起進食，以及並肩打完一場仗而且都沒事，會讓它大幅上升。相隔超過 40 格時，它會慢慢下降。接近 100 時，漲得越來越慢。</p>
+<p>隊伍裡有 3 隻或以上時，親密度總和最高的成員是主心骨（平手時看服從更高的，再看年齡更大的）。對隊伍下指令時，主心骨最先服從，而牠服從時，其他成員拒絕的次數會減半。牠的恐慌對周圍成員的影響更大。面板上顯示<strong>「主心骨」</strong>。如果主心骨死了，隊伍會有 1 個遊戲日沒有主心骨。</p>
+<p>自在活動時，牠們會彼此相處。兩個分開超過 15 格的成員重逢時會互相嗅聞。親密度 40 或以上時，一隻在另一隻緊張或受傷時會舔牠，稍微緩解壓力。50 或以上時，牠們會一起趴著，還會追逐玩耍。</p>
+<p>幼犬在一隻與牠親密度 40 或以上的成年動物附近時，會在成年動物更擅長的技能上獲得經驗。</p>
+<p>選項<strong>「嫉妒」</strong>開啟時，一個成員如果 2 個遊戲小時都沒從你這裡得到食物或撫摸，又看到 10 格以內的另一隻得到食物或撫摸，會有點緊張、嗚咽，如果處於跟隨模式，還會來到你身邊。每半小時最多發生一次。金毛和拉布拉多的感受要弱得多。</p>
+<p>一個成員死亡時，每隻與牠親密度 25 或以上的動物，會按每點親密度 9 個遊戲分鐘進入哀悼：親密度 70 時，大約 10 個半小時。哀悼中，牠不奔跑，不自在活動，不在戰鬥中主動出擊，夜裡會哭。牠仍然會咬靠近到牠或你 2 格以內的殭屍，也會服從攻擊命令。撫摸會把哀悼縮短 90 分鐘。面板上顯示<strong>「哀悼中」</strong>。</p>
+<h3 id="不同物種一起">不同物種一起</h3>
+<p>貓像任何狗一樣加入隊伍，但不打鬥。當一隻殭屍來到牠或你 6 格以內時，牠會退到你身後，之後再重新跟隨。牠跟隨時也比狗遠 1 格。</p>
+<h3 id="被動同伴">被動同伴</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>當前同伴</th>
-<th>被動狗</th>
+<th>隊伍成員</th>
+<th>被動同伴</th>
 </tr></thead><tbody>
 <tr>
 <td>跟隨你</td>
 <td>是</td>
-<td>否，待在原地不動</td>
+<td>否，待在你留下牠的那片區域</td>
 </tr>
 <tr>
 <td>感到饑餓和口渴</td>
 <td>是</td>
-<td>否，而且不會累積到以後</td>
+<td>否，處於暫停狀態</td>
 </tr>
 <tr>
 <td>在食盆吃東西</td>
 <td>是</td>
-<td>否，也不需要</td>
+<td>否</td>
 </tr>
 <tr>
 <td>忠誠度自己下降</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>是，如果在附近的話</td>
 </tr>
 </tbody></table></div>
-<p>要切換，右鍵點擊狗 → <strong>「選擇」</strong>。被動狗的選單只會顯示對牠有效的選項。</p>
+<p>被動同伴不需要食盆。被動同伴的選單只會顯示對牠有效的選項。</p>
 <h3 id="我的夥伴分頁登記名錄">「我的夥伴」分頁：登記名錄</h3>
 <p>列出所有和你結緣的狗，帶頭像、名字、品種、性別、技能和目前狀態：</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>意思</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>在隊伍中</strong></td>
+<td>牠在你的隊伍裡</td>
+</tr>
+<tr>
 <td><strong>當前同伴</strong></td>
-<td>你正在使用的狗</td>
+<td>關閉隊伍功能時，你正在使用的狗</td>
 </tr>
 <tr>
 <td><strong>在附近</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>結緣之後你還沒靠近過牠</td>
 </tr>
 </tbody></table></div>
-<p>每隻狗有三個按鈕：<strong>召回</strong> | <strong>狀態</strong> | <strong>選擇</strong>。</p>
+<p>每隻狗有三個按鈕：<strong>召回</strong> | <strong>狀態</strong> | <strong>選擇</strong>。對隊伍成員，第三個按鈕變成<strong>取消選擇</strong>，即使牠不在範圍內也能用。隊伍已滿時，<strong>選擇</strong>會被停用，滑鼠移到上面會用紅字顯示原因。</p>
 <p>對附近的狗，<strong>召回</strong>就是簡單的傳送。對遠處的狗，牠會要求確認（<em>「要從遠處召回Caramelo Rex嗎？響亮的口哨會吸引殭屍。」</em>），讓狗帶著技能、基因、名字和馱袋重新出現。</p>
 <p>每隻狗有 2 個遊戲小時的冷卻時間。冷卻期內：<em>「Caramelo Rex剛剛被召回過，請稍等一會兒再叫牠。」</em></p>
 <blockquote class="quote">當一隻狗失蹤時，模組會提示你：<em>「Caramelo Rex失蹤了！打開我的夥伴（爪印按鈕）把牠召回來。」</em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>行動：</strong>召回 | 改名 | 放走</li>
 </ul>
 <p>在車裡時，一切需要狗在世界中才能進行的操作都會停用（<em>「駕駛時不可用，你的同伴正與你同行。」</em>），操作那一列會變成<strong>餵食 | 改名 | 餵水</strong>。</p>
+<h3 id="隊伍標籤頁">「隊伍」標籤頁</h3>
+<p>只有沙盒選項<strong>「同伴隊伍」</strong>開啟時才會出現，包括沒有狗時打開的視窗。</p>
+<ul>
+<li>頂部是名額，比如<strong>「名額 2/3」</strong>，以及下一個名額的等級。右邊的按鈕<strong>「隊伍面板：開」</strong>或<strong>「隊伍面板：關」</strong>用來顯示或隱藏<a href="#隊伍面板">隊伍面板</a>。隊伍裡不到 2 隻時面板不會出現，滑鼠移到按鈕上會提示這一點。</li>
+<li><strong>「隊伍中可用的增益」：</strong>隊伍裡每個有心情圖示的品種各一個圖示，和螢幕上的心情圖示一樣。生效的那個外面有一圈金色光環，旁邊一行寫著<strong>「生效：勇氣（Rex）」</strong>。變暗的圖示表示這個品種的動物現在不在附近、不健康、不忠誠或沒被照顧好。點擊一個圖示就選中那個增益。滑鼠移到上面會顯示名稱、效果、由誰提供，更換過之後還會顯示離下一次更換還有幾分鐘。沙盒裡關閉品種心情圖示時，這一塊會消失。</li>
+<li>每個成員一行，帶頭像、名字、品種、生命值、饑餓、口渴和壓力的進度條，以及狀態。焦點動物的名字是金色的。隊伍裡沒有成員時，清單會說明怎麼叫一隻進來。</li>
+</ul>
+<p>按鈕作用於選中的成員：<strong>以 Rex 為焦點</strong>、<strong>狀態</strong>和<strong>取消選擇</strong>。打開這個標籤頁時，焦點動物已經被選中。要把一隻動物叫進隊伍，右鍵點擊牠，或者用<strong>我的夥伴</strong>標籤頁。</p>
 <h3 id="我的夥伴分頁">「我的夥伴」分頁</h3>
-<p>見<a href="#18-同時養多隻狗">同時養多隻狗</a>。</p>
+<p>登記你所有的動物，包括在遠處和失蹤的，帶<strong>召回</strong>。見<a href="#18-同時養多隻狗">同時養多隻狗</a>。</p>
 <h3 id="設定分頁">「設定」分頁</h3>
 <p>這些選項按玩家設定，不會影響伺服器上的其他人：</p>
 <ul>
-<li><strong>介面：</strong>「狀態文字：開/關」（狗頭頂上方的浮動提示）、「心情圖示：開/關」（狗的心情圖示）和「寵物名字：開/關」（狗頭頂上的名字，以及其他人的狗身上的「主人：某某」）。</li>
+<li><strong>介面：</strong>「狀態文字：開/關」（狗頭頂上方的浮動提示）、「心情圖示：開/關」（狗的心情圖示）和「寵物名字：開/關」（狗頭頂上的名字，以及其他人的狗身上的「主人：某某」）。緊接著下面是「指令按鍵：整個隊伍/只對焦點動物」和「隊伍面板：開/關」，在<a href="#18-同時養多隻狗">同時養多隻狗</a>裡有說明。</li>
 <li><strong>聲音：</strong>總音量、靜音，以及<strong>吠叫</strong>、<strong>音效</strong>和<strong>環境音</strong>的獨立滑桿。</li>
 <li><strong>自動進食：</strong>「饑餓/口渴達到時進食」滑桿。</li>
-<li><strong>按鍵繫結：</strong> 16 個操作，附有<strong>重新繫結</strong>和<strong>清除</strong>按鈕。</li>
+<li><strong>按鍵繫結：</strong> 18 個操作，附有<strong>重新繫結</strong>和<strong>清除</strong>按鈕。</li>
 </ul>
 <blockquote class="quote">如果吠叫聲讓你覺得吵，<strong>吠叫</strong>滑桿只會調低它的音量，不會關閉任何機制。</blockquote>
 <h2 id="20-螢幕上會顯示什麼">20. 螢幕上會顯示什麼</h2>
 <h3 id="狗的心情圖示">狗的心情圖示</h3>
-<p>狗的心情圖示位於遊戲原本心情圖示那一列的左邊。每個品種都有自己專屬的心情圖示。完整細節見<a href="breeds.html" class="xlink">品種手冊</a>。</p>
+<p>狗的心情圖示位於遊戲原本心情圖示那一列的左邊。每個品種都有自己專屬的心情圖示。完整細節見<a href="breeds.html" class="xlink">品種手冊</a>。有隊伍時，同一時間只有一個品種心情圖示生效；見<a href="#同一時間一個品種增益">同一時間一個品種增益</a>。</p>
 <p>任何狗都可能出現的心情圖示：</p>
 <div class="tw"><table><thead><tr>
 <th>圖示</th>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="給管理員">給管理員</h3>
 <p>有一個<strong>「夥伴登記（管理員）」</strong>面板：可以依玩家搜尋、查看上線/離線狀態、狗的數量，以及一個重新整理按鈕。還有一個即時的伺服器效能調整面板，說明請見 <a href="#26-伺服器微調管理員">26. 伺服器微調</a>一節。</p>
 <h2 id="23-沙盒選項">23. 沙盒選項</h2>
-<p>世界設定裡的<strong>「同伴犬」</strong>頁面。共有 47 個選項。</p>
+<p>世界設定裡的<strong>「同伴犬」</strong>頁面。共有 53 個選項。</p>
 <blockquote class="quote">在多人遊戲裡，起作用的是伺服器的設定：透過管理面板修改會立刻對所有人生效，並且會被儲存。在單人遊戲裡，這個畫面只有在遊戲以偵錯模式運行時才會打開（Steam 啟動選項裡加 <code>-debug</code>），而且同樣立刻生效。不開偵錯模式的話，單人遊戲要改這些選項的辦法是開一個新世界。</blockquote>
 <h3 id="馴服與生成">馴服與生成</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>跑動時撞到狗會把你絆倒，就像撞到殭屍一樣。關閉後你會直接穿過</td>
 </tr>
 </tbody></table></div>
+<h3 id="同伴隊伍">同伴隊伍</h3>
+<div class="tw"><table><thead><tr>
+<th>選項</th>
+<th>預設值</th>
+<th>作用</th>
+</tr></thead><tbody>
+<tr>
+<td>同伴隊伍</td>
+<td>開</td>
+<td>不只一個同伴同時跟著你。關閉時只有一個</td>
+</tr>
+<tr>
+<td>隊伍最大數量</td>
+<td>3</td>
+<td>隊伍成員的上限，從 1 到 4。在人多的伺服器上，建議設為 2</td>
+</tr>
+<tr>
+<td>每個隊伍名額所需的畜牧等級</td>
+<td>2</td>
+<td>0 級時一個名額，之後每隔這麼多級多一個。0 表示不需要技能</td>
+</tr>
+<tr>
+<td>隊伍成員之間的羈絆</td>
+<td>開</td>
+<td>親密度、主心骨和哀悼</td>
+</tr>
+<tr>
+<td>嫉妒</td>
+<td>開</td>
+<td>缺少關注的成員看到別的成員得到食物或撫摸時會緊張，並來到你身邊</td>
+</tr>
+<tr>
+<td>隊伍需要車輛座位</td>
+<td>關</td>
+<td>開啟時，只有找到空座位的才能上車；掛著的拖車加 4 個位置</td>
+</tr>
+</tbody></table></div>
 <h3 id="技能與活動">技能與活動</h3>
 <div class="tw"><table><thead><tr>
 <th>選項</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong>「我的狗死了。」</strong>死掉的狗不會復活。饑餓、口渴和沒有治療的疾病，只有在打開沙盒選項<strong>「疾病和疏忽可致死」</strong>時才會致死；預設是關閉的，生命值會停在 10%。馱袋和裡面的貨物會留在牠倒下的地方。</p>
 <p><strong>「裝了模組之後我的負重上限變了。」</strong> Companion Dogs 不會改動你的最大負重。伺服器上有一個遊戲本體自帶的細節：你的負重上限會被鎖在一個較低的值，無視力量屬性，直到角色第一次受到傷害為止。</p>
 <p><strong>「找不到甘草根、黃芪、黑胡桃殼和香葉天竺葵。」</strong>每種新藥草只在特定的月份和地形生長。甘草根和黃芪在 8 月到 11 月長在草地和農田；黑胡桃殼在 9 月到 11 月長在森林；香葉天竺葵在 5 月到 9 月長在城裡和拖車公園的草地上。其他時候去戰利品裡找。完整的表在<a href="#每種藥草去哪找">每種藥草去哪找</a>。</p>
+<p><strong>「更新之後進不了伺服器。」</strong>如果訊息是<em>「File doesn't match the one on the server」</em>，或者其他以<em>「File doesn't」</em>開頭的訊息，說明你的模組和伺服器的模組版本不同。遊戲不會翻譯這條訊息。幾乎總是伺服器或你還停留在模組的上一個版本：關掉遊戲，等 Steam 下載完；如果你是主機，等伺服器上的模組更新後再重新啟動伺服器。還要檢查 <code>Zomboid\mods</code> 資料夾裡有沒有訂閱版本之外的另一份模組副本。訊息裡提到的檔案幾乎從來不是罪魁禍首，那只是遊戲發現差異的地方。</p>
 <h2 id="25-從存檔移除模組先讀這個">25. 從存檔移除模組（先讀這個）</h2>
 <p><strong>從已經有狗的存檔裡移除 Companion Dogs，會讓不屬於模組的動物一起消失</strong>：圍欄裡的家畜、雞，以及地圖那片區域裡的其他動物。Project Zomboid 就是這樣儲存動物的，模組一旦被移除，就沒辦法再保護這些資料了。</p>
 <h3 id="為什麼會這樣">為什麼會這樣</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>只取消訂閱羅威納、杜賓、拉布拉多、巴哥犬（或任何其他品種），卻繼續玩基礎模組，也會造成同樣的問題，因為那個品種的狗依然記錄在存檔裡。</p>
 <h3 id="如果動物已經消失了">如果動物已經消失了</h3>
 <p><strong>現在就重新安裝模組，在繼續遊戲或存檔之前。</strong>動物很可能會回來。一旦遊戲把存檔覆蓋寫入，那個檔案就徹底遺失了，也沒有備份。</p>
-<p>如果回到原樣的是一整片區域（比如一整棟房子）的家具和戰利品，原因是留在地上的食盆。這塊地圖有備份：遊戲會把讀取失敗的檔案放在存檔的 <code>blam</code> 資料夾裡，旁邊還有一個 <code>_error.txt</code>。關掉遊戲、重新啟用模組，先備份存檔的 <code>map</code> 資料夾，再把 <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> 複製覆蓋到 <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>。重置之後你在那片區域做的改動會遺失。</p>
+<p>如果一塊地圖（比如一整棟房子）不見了或不再顯示，原因是留在地上的食盆。從遊戲 42.23 版開始，這塊地圖會保持不載入，站在上面的人會被移到旁邊。什麼都沒有遺失：關掉遊戲、重新啟用模組，那片區域就會恢復原樣。</p>
+<p>如果這是在 42.23 之前發生的，遊戲會把這塊地圖從頭重建，家具和戰利品都回到一開始的樣子。現在還能救回來：遊戲會把讀取失敗的檔案放在存檔的 <code>blam</code> 資料夾裡，旁邊還有一個 <code>_error.txt</code>。關掉遊戲、重新啟用模組，先備份存檔的 <code>map</code> 資料夾，再把 <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> 複製覆蓋到 <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>。重置之後你在那片區域做的改動會遺失。</p>
 <h3 id="怎樣安全地移除">怎樣安全地移除</h3>
 <p>步驟 1：保持所有附加模組開啟。確認你在這個存檔裡用過的每個品種附加模組，都在這個存檔的模組列表裡勾選著（<strong>「載入」</strong> &gt; 該存檔 &gt; <strong>「選擇模組...」</strong>）。停用一個附加模組，就已經會造成上面說的問題。</p>
 <p>步驟 2：處理掉這些狗。有兩種安全的方法：</p>

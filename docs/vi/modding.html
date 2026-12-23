@@ -440,6 +440,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#khẩu-phần" data-id="khẩu-phần">Khẩu phần</a>
 <a class="s3" href="#giới-tính-khi-sinh" data-id="giới-tính-khi-sinh">Giới tính khi sinh</a>
 <a class="s3" href="#giống-hung-dữ-aggression" data-id="giống-hung-dữ-aggression">Giống hung dữ: aggression</a>
+<a class="s3" href="#khối-pack" data-id="khối-pack">Khối pack</a>
 </div>
 </div>
 <div class="grp">
@@ -464,10 +465,15 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 </div>
 <div class="grp">
 <a class="s2" href="#10-moodle-của-giống" data-id="10-moodle-của-giống">10. Moodle của giống</a>
+<div class="sub">
+<a class="s3" href="#một-khoản-thưởng-xp-cho-chủ" data-id="một-khoản-thưởng-xp-cho-chủ">Một khoản thưởng XP cho chủ</a>
+<a class="s3" href="#một-tùy-chọn-trong-mục-cài-đặt" data-id="một-tùy-chọn-trong-mục-cài-đặt">Một tùy chọn trong mục Cài đặt</a>
+</div>
 </div>
 <div class="grp">
 <a class="s2" href="#11-hook" data-id="11-hook">11. Hook</a>
 <div class="sub">
+<a class="s3" href="#bầy" data-id="bầy">Bầy</a>
 <a class="s3" href="#mod-npc" data-id="mod-npc">Mod NPC</a>
 </div>
 </div>
@@ -737,6 +743,11 @@ if not (CD and CD.registerBreed and (CD.API_VERSION or 0) &gt;= 3) then return e
 <td><code>true</code> hoặc một bảng: mọi con trưởng thành không chủ của giống, chưa từng được thuần hóa, sẽ tấn công người chơi (API 12). Xem "Giống hung dữ" bên dưới.</td>
 </tr>
 <tr>
+<td><code>pack</code></td>
+<td>tắt</td>
+<td>cách con vật cư xử trong bầy của chủ (API 15). Xem "Khối pack" bên dưới.</td>
+</tr>
+<tr>
 <td><code>downedAnim</code></td>
 <td>false</td>
 <td>true khi model của bạn có <code>Rac_DownedLie</code>, <code>Rac_DownedRest</code> và <code>Rac_DownedUp</code>. Khi đó con vật hung dữ bị đánh bại nằm và thở trên các clip đó. Không có nó, con vật nằm trên <code>Rac_Dead</code>.</td>
@@ -1000,6 +1011,54 @@ sterileMale = true,</code></pre>
 <p>Đặt <code>canThump = false</code> cho cả ba loại con vật, sau helper hành vi, như con sói. Engine bật cờ này mặc định, và khi đó con vật bị tấn công, rất đói hoặc rất khát, hoặc bị căng thẳng nặng sẽ đập cửa và cửa sổ, còn con rất đói hoặc rất khát sẽ tìm đường xuyên qua chúng, nên cửa đóng có thể không chấm dứt cuộc rượt đuổi.</p>
 <p>Mọi trường đều được kiểm tra khi giống đăng ký, và mỗi vấn đề in một dòng log kèm khóa giống của bạn. Giá trị ngoài khoảng lùi về mặc định, và một tỷ lệ viết dưới dạng phần trăm (<code>warnChance = 40</code>) nhận một gợi ý rằng ý bạn là 0.4. Khóa lạ bị bỏ đi và dòng log liệt kê các khóa hợp lệ. Giá trị không phải <code>true</code>, <code>false</code> hay một bảng thì giữ giống ở trạng thái hiền.</p>
 <p>Mod nền cũ hơn API 12 bỏ qua trường này, và giống vẫn hiền.</p>
+<h3 id="khối-pack">Khối pack</h3>
+<p>Từ API 15, người chơi có thể dẫn nhiều bạn đồng hành ra ngoài một lúc, đó là bầy. Bảng <code>pack</code> không bắt buộc cho biết con vật của bạn cư xử thế nào trong bầy:</p>
+<pre><code>CD.registerBreed({ ...,
+    pack = { role = "none", avoidFights = true, followSlack = 1, hunts = true },
+})</code></pre>
+<p>Đó là khối của con mèo. Mọi trường đều không bắt buộc:</p>
+<div class="tw"><table><thead><tr>
+<th>Trường</th>
+<th>Giá trị</th>
+<th>Làm gì</th>
+</tr></thead><tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>"catch"</code>, <code>"bay"</code>, <code>"none"</code></td>
+<td>vai trò của nó trong một trận đánh theo bầy. <code>"catch"</code> cắn, <code>"bay"</code> chỉ giữ chân zombie, <code>"none"</code> đứng ngoài. Nếu thiếu, là <code>"catch"</code> cho giống có kỹ năng chiến đấu và <code>"none"</code> cho giống không có.</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>"ground"</code>, <code>"carried"</code></td>
+<td><code>"carried"</code> dành cho con vật nhỏ. Ở Đi theo, khi chủ đi bộ và nó tụt lại từ 4 ô trở lên, nó rời khỏi thế giới và đi cùng chủ, như chó ở trên xe. Nó trở lại mặt đất khi chủ đứng yên 8 giây. Bảng bầy hiện nó là được bế. Nếu thiếu, là <code>"ground"</code>.</td>
+</tr>
+<tr>
+<td><code>hunts</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>nó là kẻ săn của các giống đặt <code>prey</code>.</td>
+</tr>
+<tr>
+<td><code>prey</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>nó là con mồi của các giống đặt <code>hunts</code>. Kẻ săn và con mồi bắt đầu với độ thân thiết 0, và khi nó còn dưới 30, con mồi bị căng thẳng sau mỗi 10 phút trong game ở gần kẻ săn.</td>
+</tr>
+<tr>
+<td><code>avoidFights</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>khi có zombie trong vòng 6 ô quanh nó hoặc quanh chủ, nó lùi ra sau chủ và quay lại bằng cách đi theo bình thường.</td>
+</tr>
+<tr>
+<td><code>jealousy</code></td>
+<td>0 đến 1</td>
+<td>mức ghen tị nó cảm thấy. Nếu thiếu, là 1. Golden và Labrador dùng 0.2.</td>
+</tr>
+<tr>
+<td><code>followSlack</code></td>
+<td>0 đến 4</td>
+<td>số ô nó giữ phía sau chủ khi đi theo, cộng thêm vào cài đặt riêng của người chơi.</td>
+</tr>
+</tbody></table></div>
+<p>Một trường sai bị bỏ đi kèm một dòng trong log nêu tên nó, và giống vẫn được đăng ký. Bản gốc chạy cùng phép kiểm tra đó qua <code>CD.validateBreedPack(def)</code>. Bản gốc cũ hơn API 15 bỏ qua khối này, nên không cần chốt chặn riêng.</p>
 <h2 id="6-tắt-hẳn-một-hệ-thống">6. Tắt hẳn một hệ thống</h2>
 <p>Năm kỹ năng chính là năm hệ thống:</p>
 <div class="tw"><table><thead><tr>
@@ -1278,10 +1337,38 @@ end)</code></pre>
     end,
 }</code></pre>
 <p><code>condition</code> trả về cấp độ, hoặc 0 nghĩa là "không hiện". <code>apply</code> nhận số phút trong game kể từ lần gọi trước, nên hãy nhân hiệu ứng của bạn với <code>elapsedMin</code>.</p>
+<p>Phần mô tả có thể xuống dòng bằng <code>&lt;br&gt;</code>, và khung chú thích nở ra cho vừa.</p>
 <p>Moodle đổi trạng thái thay vì biến mất có ba trường tùy chọn. <code>tintFor(dog)</code> trả về màu nền dạng r, g, b, và nil giữ nguyên <code>tintR</code>/<code>tintG</code>/<code>tintB</code>. <code>nameText(player)</code> và <code>descText(player)</code> trả về chữ trong khung chú thích, và nil giữ nguyên chữ của <code>nameKey</code> và <code>descKey</code>. Great Dane dùng chúng cho moodle Lao tới, chuyển sang màu vàng và hiện số phút còn lại trong lúc hồi.</p>
 <p>Hãy kèm icon ở sáu kích cỡ, từ 32 đến 128 pixel. Giao diện chọn kích cỡ theo mức phóng của người chơi, và một kích cỡ thiếu sẽ hiện thành ô vuông rỗng. Icon xuất hiện ở dải riêng của mod, không nằm chung với các moodle gốc của game.</p>
+<p>Khi bầy được bật, bản gốc giữ mỗi lần chỉ một moodle giống được bật: giống mà chủ chọn ở mục Bầy, nếu không thì giống của con trọng tâm, nếu không nữa thì cái đầu tiên dùng được. Những cái khác không hiện và <code>apply</code> của chúng không chạy, và <code>onDeactivate</code> chạy khi moodle của bạn bị tắt theo cách này. Moodle không có <code>breed</code> không bị ảnh hưởng. Add-on của bạn không cần đổi gì: với <code>breed</code> đặt bằng khóa giống của bạn, như ở trên, mục Bầy cũng hiện biểu tượng của bạn để chủ chọn.</p>
+<h3 id="một-khoản-thưởng-xp-cho-chủ">Một khoản thưởng XP cho chủ</h3>
+<p>Từ API 14, một moodle có thể giúp chủ học một số kỹ năng nhanh hơn, như Golden Retriever và Husky làm. Hãy đăng ký khoản thưởng trong một file shared, để server biết nó:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.registerOwnerXPBoost("shadowsense", {
+        breed = "pug",
+        perks = function() return { Perks.Sneak, Perks.Lightfoot } end,
+        mult = function() return 1.2 end,
+    })
+end</code></pre>
+<p>Sau đó moodle chỉ bật và tắt nó:</p>
+<pre><code>apply = function(player, dog, elapsedMin)
+    CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", true)
+end,
+onDeactivate = function(player)
+    if player then
+        CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", false)
+    end
+end,</code></pre>
+<p>Server cho khoản thưởng dưới dạng XP thêm trong lúc moodle đang hiện, và chỉ khi có một con chó đang được chọn thuộc giống đó. Khi bầy được bật, bật khoản thưởng của một giống sẽ tắt khoản thưởng của các giống khác. Không có gì được ghi vào nhân vật, nên khoản thưởng kết thúc khi con chó rời đi, khi tải bản lưu và khi gỡ add-on. Sách kỹ năng dùng cùng ô hệ số nhân; cái cao hơn thắng và chúng không cộng dồn. <code>perks</code> là một hàm vì bản gốc đọc nó trong game, không phải lúc tải.</p>
+<p>Nếu một phiên bản cũ của add-on của bạn từng ghi khoản thưởng vào nhân vật bằng <code>addXpMultiplier</code>, hãy thêm <code>legacy = true</code>. Khi đó bản gốc xóa mục đó một lần cho mỗi nhân vật, chỉ ở các kỹ năng bạn liệt kê và chỉ tới hệ số nhân của bạn.</p>
+<h3 id="một-tùy-chọn-trong-mục-cài-đặt">Một tùy chọn trong mục Cài đặt</h3>
+<p>Từ API 14, một add-on có thể đặt nút bật/tắt của riêng nó trong mục Cài đặt, dưới "Tên thú cưng". Lựa chọn được lưu theo từng máy, cùng với các cài đặt khác. Hãy đăng ký nó trong một file client:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.Settings.registerToggle({ id = "pugShadow", onKey = "IGUI_PD_PugShadowOn", offKey = "IGUI_PD_PugShadowOff" })
+end</code></pre>
+<p>Đọc nó ở chỗ bạn dùng, bằng <code>CD.Settings.getToggle("pugShadow")</code>. Id nhận chữ cái, chữ số và <code>_</code>; <code>default = false</code> cho nó bắt đầu ở trạng thái tắt. Hai khóa văn bản là của bạn, trong mọi ngôn ngữ add-on của bạn có. Malinois dùng cái này để ẩn mũi tên dấu vết của nó.</p>
 <h2 id="11-hook">11. Hook</h2>
-<p>Hai danh sách hàm mà bản gốc gọi trên server. Hãy nối vào chúng từ một file shared.</p>
+<p>Các danh sách hàm mà bản gốc gọi trên server. Hãy nối vào chúng từ một file shared.</p>
 <p><code>CD.onHuntDelivered</code>, có từ API 2, được gọi ngay sau khi con vật thả con mồi xuống chân chủ:</p>
 <pre><code>CD.onHuntDelivered[#CD.onHuntDelivered + 1] = function(animal, owner)
     -- server side, so this is the right place to write mod data
@@ -1293,30 +1380,76 @@ end</code></pre>
 <p>Chu kỳ chăm sóc tính lại và ghi đè giá trị này mỗi vòng, nên mọi thứ ghi từ bên ngoài đều mất ở tick sau. Hãy dùng hook cho một điều kiện đến từ môi trường, như nóng, lạnh hay mưa.</p>
 <p>Trong nhiều người chơi, client không bao giờ ghi mod data. Một lần ghi từ phía client sẽ đè lên bản của server ở lần đồng bộ kế tiếp, và triệu chứng lộ ra sau đó vài phút, ở một chỗ chẳng liên quan. Hãy làm việc đó trong một file phía server, hoặc trong một trong các hook này.</p>
 <p>Các con số trong bảng <strong>SERVER TUNING</strong> là hằng số <code>CD.*</code> bình thường, và một add-on có thể gán một hằng từ file shared hoặc server lúc nạp. Từ API 9, bảng lấy giá trị đang có hiệu lực khi server nạp xong làm mặc định của núm đó: nó giữ nguyên cho tới khi admin gõ đè lên, nút reset quay về nó, và bảng hiện nó như mặc định. Trên mod nền cũ hơn, bảng ghi lại giá trị gốc mỗi lần khởi động. Hãy gán lúc nạp, không phải từ một sự kiện về sau, nếu không lần đổi tiếp theo ở bất kỳ núm nào sẽ đặt lại giá trị gốc.</p>
+<h3 id="bầy">Bầy</h3>
+<p>Từ API 15, bản gốc mở bầy cho các mod khác. Những lệnh đọc này chạy được cả trên server lẫn trên client:</p>
+<div class="tw"><table><thead><tr>
+<th>Hàm</th>
+<th>Trả về</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CD.packOf(player)</code></td>
+<td>các token trong bầy của người chơi, từ nhỏ đến lớn, dưới dạng bản sao</td>
+</tr>
+<tr>
+<td><code>CD.packFocusOf(player)</code></td>
+<td>token của con trọng tâm, hoặc <code>nil</code> khi bầy trống</td>
+</tr>
+<tr>
+<td><code>CD.packRole(animal)</code></td>
+<td><code>"catch"</code> hoặc <code>"bay"</code> trong lúc server cho thành viên đó cắn hoặc giữ chân, nếu không thì là vai trò của giống. Trên client luôn là vai trò của giống.</td>
+</tr>
+</tbody></table></div>
+<p>Token là con số bản gốc gán cho từng bạn đồng hành của một người chơi, chính là số trong <code>CD.data(animal).companionToken</code>.</p>
+<p>Hai danh sách hook, được gọi trên server:</p>
+<pre><code>CD.onPackChanged[#CD.onPackChanged + 1] = function(player, tokens)
+    -- the player's pack gained or lost a member; tokens is the new list
+end
+
+CD.onPackRole[#CD.onPackRole + 1] = function(animal, role, owner)
+    -- role is "catch", "bay", or nil when the member leaves the fight
+end</code></pre>
+<p><code>onPackChanged</code> đến từ một phép kiểm tra so sánh bầy của mọi người chơi online mỗi giây một lần. Một thay đổi hiện ra trong vòng một giây, và lần nhìn đầu tiên vào một người chơi vừa vào không tính là thay đổi.</p>
+<p><code>CD.packImport(player, tokens)</code> đưa vào bầy những bạn đồng hành người chơi đã có, trên server. Mỗi token vào bầy khi còn chỗ trống, và chỉ khi nó là một bạn đồng hành của người chơi đó. Nó trả về số con đã vào. Khi bầy bị tắt trong sandbox, nó không làm gì và trả về 0.</p>
+<p>Một mod có bầy riêng có thể tắt bầy của bản gốc trong lúc được cài, để người chơi không phải đổi sandbox. Hãy gọi nó từ một file shared, để nó chạy cả trên server lẫn trên client:</p>
+<pre><code>if CompanionDogs and CompanionDogs.packTakeover then
+    CompanionDogs.packTakeover("MyPackMod")
+end</code></pre>
+<p>Tác dụng giống như tắt tùy chọn <strong>"Bầy bạn đồng hành"</strong>: một con vật đang được chọn, với <strong>Chọn</strong> và <strong>Bỏ chọn</strong>, không có mục <strong>Bầy</strong> và không có bảng bầy, và <code>CD.packImport</code> trả về 0. Nếu một người chơi đã có hơn một thành viên, những con dư rời bầy và ở lại làm bạn đồng hành không được chọn. Không mất gì.</p>
+<p>Đối số đầu tiên là id của mod bạn; thứ gì không phải chuỗi khác rỗng sẽ bị từ chối và lời gọi trả về <code>false</code>. Để trả bầy lại, gọi <code>CompanionDogs.packTakeover("MyPackMod", false)</code>. Bầy vẫn tắt chừng nào còn mod nào giữ nó, và <code>CD.packTakenOver()</code> cho biết có mod nào đang giữ không.</p>
 <h3 id="mod-npc">Mod NPC</h3>
-<p>Phần này dành cho mod NPC, không phải cho add-on giống. Một số mod NPC dựng người của họ trên nền một con zombie, nên con chó thấy một con zombie và tấn công. Từ API 13, mod NPC có thể cho con chó biết ai là bạn, bằng danh sách <code>CompanionDogs.npcChecks</code>. Hãy thêm một hàm vào đó từ một file shared, để nó tồn tại cả trên server lẫn trên client:</p>
+<p>Phần này dành cho mod NPC, không phải cho add-on giống. Một mod NPC dựng người của họ trên nền một con zombie hoặc trên một <code>IsoPlayer</code> được đánh dấu bằng <code>setNpc(true)</code>. Từ API 13, mod NPC có thể cho con chó biết ai là bạn và ai là thù, bằng danh sách <code>CompanionDogs.npcChecks</code>. Từ API 14, danh sách này nhận cả NPC <code>IsoPlayer</code>. Hãy thêm một hàm vào đó từ một file shared, để nó tồn tại cả trên server lẫn trên client:</p>
 <pre><code>CompanionDogs = CompanionDogs or {}
 CompanionDogs.npcChecks = CompanionDogs.npcChecks or {}
 
-table.insert(CompanionDogs.npcChecks, function(zombie, owner)
-    if not zombie:getVariableBoolean("MyModNPC") then return nil end
-    local npc = MyMod.npcOf(zombie)
+table.insert(CompanionDogs.npcChecks, function(body, owner)
+    if not body:getVariableBoolean("MyModNPC") then return nil end
+    local npc = MyMod.npcOf(body)
     if not npc then return nil end
     if not owner then return true end
     return not MyMod.isHostileTo(npc, owner)
 end)</code></pre>
-<p>Hàm nhận con zombie và chủ của con chó, rồi trả về một trong ba câu trả lời:</p>
+<p>Hàm nhận thân của NPC và chủ của con chó, rồi trả về một trong ba câu trả lời:</p>
 <ul>
 <li><code>true</code>: bạn. Con chó để yên nó.</li>
-<li><code>false</code>: thù địch. Con chó đánh nó như mọi con zombie.</li>
-<li><code>nil</code>: không phải NPC của bạn. Con chó tiếp tục theo quy tắc thường lệ.</li>
+<li><code>false</code>: thù địch. Con chó đánh một NPC zombie như mọi con zombie. Một NPC <code>IsoPlayer</code> được tính là đang nhắm vào chủ, nên con chó tấn công nó vào lúc nó sẽ tấn công một zombie đang nhắm vào chủ: khi <strong>Tự bảo vệ</strong> được bật, ở chế độ Canh gác hoặc khi có lệnh tấn công. Vết cắn làm thân bị thương như vết cắn của chó hoang.</li>
+<li><code>nil</code>: không phải NPC của bạn. Zombie nhận các quy tắc thường lệ của con chó. NPC <code>IsoPlayer</code> được để yên.</li>
 </ul>
-<p>Câu trả lời đầu tiên khác <code>nil</code> sẽ quyết định. Con chó hỏi mỗi lần nó chọn mục tiêu hoặc kiểm tra lại mục tiêu đang có, nên điều này bao trùm chiến đấu, lính gác, cú lao tới và lệnh tấn công.</p>
+<p>Câu trả lời đầu tiên khác <code>nil</code> sẽ quyết định. Con chó hỏi mỗi lần nó chọn mục tiêu hoặc kiểm tra lại mục tiêu đang có, nên điều này bao trùm chiến đấu, lính gác và lệnh tấn công. Cú lao tới chỉ quật ngã zombie.</p>
 <p>Hai dòng đầu tạo danh sách khi mod của bạn nạp trước Companion Dogs. Không cài Companion Dogs thì không ai đọc danh sách và không có gì hỏng, nên không cần chốt chặn phiên bản.</p>
 <p><code>owner</code> là <code>nil</code> khi chủ đang ngoại tuyến. Hãy quyết định NPC của bạn là gì đối với một con chó không có chủ ở quanh. Trên client, <code>owner</code> là người chơi cục bộ.</p>
-<p>Hàm chạy cho mọi zombie gần một con chó, vài lần mỗi giây. Hãy giữ nó rẻ. Kiểm tra trước một biến hoặc một trường của riêng bạn, và chỉ gọi <code>getModData()</code> sau đó: nó tạo một bảng trên mọi zombie mà nó chạm tới.</p>
-<p>Trên server chuyên dụng, engine bỏ qua <code>setVariable</code> trên zombie, nên một biến do mod của bạn đặt sẽ không có trên server. Nếu mod của bạn chạy trên server, hãy nhận ra NPC của bạn bằng thứ mà server nắm giữ, như mod data ghi trên server hoặc một bảng của riêng bạn có khóa là con zombie.</p>
-<p>Nếu bạn chỉ cần con chó để yên mọi NPC của bạn, và chỉ trong chơi đơn, có một cách không cần code: đặt <code>NoZombieHandling</code> thành true trên thân bằng <code>setVariable</code>. Các mod khác cũng đọc cùng biến đó. Nó có giới hạn về server nêu trên, và con chó cũng bỏ qua cả NPC thù địch của bạn.</p>
+<p>Hàm chạy cho mọi zombie và mọi NPC <code>IsoPlayer</code> gần một con chó, vài lần mỗi giây. Hãy giữ nó rẻ. Kiểm tra trước một biến hoặc một trường của riêng bạn, và chỉ gọi <code>getModData()</code> sau đó: nó tạo một bảng trên mọi thân mà nó chạm tới.</p>
+<p>Trên server chuyên dụng, engine bỏ qua <code>setVariable</code> trên zombie, nên một biến do mod của bạn đặt sẽ không có trên server. Nếu mod của bạn chạy trên server, hãy nhận ra NPC của bạn bằng thứ mà server nắm giữ, như mod data ghi trên server hoặc một bảng của riêng bạn có khóa là thân đó.</p>
+<p>Nếu bạn chỉ cần con chó để yên mọi NPC zombie của bạn, và chỉ trong chơi đơn, có một cách không cần code: đặt <code>NoZombieHandling</code> thành true trên thân bằng <code>setVariable</code>. Các mod khác cũng đọc cùng biến đó. Nó có giới hạn về server nêu trên, và con chó cũng bỏ qua cả NPC thù địch của bạn.</p>
+<p>Chó hoang và sói nhắm vào người chơi. Từ API 14, chúng cũng nhắm vào các NPC <code>IsoPlayer</code> bạn liệt kê trong <code>CompanionDogs.npcSources</code>. Mỗi hàm ở đó trả về một mảng Lua chứa các NPC của bạn, hoặc <code>nil</code>:</p>
+<pre><code>CompanionDogs = CompanionDogs or {}
+CompanionDogs.npcSources = CompanionDogs.npcSources or {}
+
+table.insert(CompanionDogs.npcSources, function()
+    return MyMod.activeBodies()
+end)</code></pre>
+<p>Bản gốc gọi nó hai lần mỗi giây trên server, hoặc trong chơi đơn, và chỉ khi có một con chó hoang hoặc một con sói đang được tải. Nó bỏ qua mọi thân đã chết, ở ngoài thế giới hoặc không phải một <code>IsoPlayer</code> có <code>isNpc()</code> là true. Một NPC trong danh sách bị phát hiện, bị đuổi và bị cắn như một người chơi. Chó hoang không hỏi <code>npcChecks</code>: mọi NPC trong danh sách đều là con mồi của chúng.</p>
+<p>Trên server, phần của con chó trong cả hai danh sách chạy trên server, nên NPC của bạn phải tồn tại ở đó dưới dạng <code>IsoPlayer</code>. Cú loạng choạng, cú ngã và tiếng kêu của một vết cắn được gửi tới client của nạn nhân, nên một NPC chỉ tồn tại trên server nhận vết thương mà không có những thứ đó.</p>
+<p>Một NPC <code>IsoPlayer</code> không bao giờ làm chủ một con chó và không bao giờ được tính là chủ.</p>
 <h2 id="12-khóa-dịch-thuật">12. Khóa dịch thuật</h2>
 <p>Hãy kèm một <code>IG_UI.json</code> cho mỗi thư mục ngôn ngữ, trong <code>media/lua/shared/Translate/&lt;LANG&gt;/</code>. Bản gốc kèm mười bốn: EN, PTBR, CH, CN, DE, ES, FR, IT, JP, KO, RU, TH, UA, VI.</p>
 <p>Các khóa mà một giống cần:</p>
@@ -1463,6 +1596,10 @@ end)</code></pre>
 <tr>
 <td><strong>"Nó đánh nhau với zombie dù tôi đã tắt chiến đấu."</strong></td>
 <td>Mod nền nó đang chạy trên đó cũ hơn API 5. Mod nền đó không biết trường này và bỏ qua nó. Chốt kiểm tra phải chặn trên mod nền này, thay vì cứ nạp khi thiếu trường.</td>
+</tr>
+<tr>
+<td><strong>"Khoản thưởng XP vẫn còn sau khi tôi đổi chó, và sau khi tải lại."</strong></td>
+<td>Moodle gọi <code>addXpMultiplier</code>. Lệnh đó ghi vào bản lưu của nhân vật, tồn tại lâu hơn con chó và add-on, và không làm gì trên server chuyên dụng. Hãy dùng <code>CD.registerOwnerXPBoost</code> và <code>CD.setOwnerXP</code>.</td>
 </tr>
 </tbody></table></div>
 <hr>

@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-several-dogs-at-the-same-time" data-id="18-several-dogs-at-the-same-time">18. Several dogs at the same time</a>
 <div class="sub">
+<a class="s3" href="#pack-spots" data-id="pack-spots">Pack spots</a>
+<a class="s3" href="#the-focus" data-id="the-focus">The focus</a>
+<a class="s3" href="#orders-to-the-pack" data-id="orders-to-the-pack">Orders to the pack</a>
+<a class="s3" href="#walking-together" data-id="walking-together">Walking together</a>
+<a class="s3" href="#the-pack-panel" data-id="the-pack-panel">The pack panel</a>
+<a class="s3" href="#one-breed-buff-at-a-time" data-id="one-breed-buff-at-a-time">One breed buff at a time</a>
+<a class="s3" href="#fighting-as-a-pack" data-id="fighting-as-a-pack">Fighting as a pack</a>
+<a class="s3" href="#bonds-between-the-animals" data-id="bonds-between-the-animals">Bonds between the animals</a>
+<a class="s3" href="#species-together" data-id="species-together">Species together</a>
+<a class="s3" href="#passive-animals" data-id="passive-animals">Passive animals</a>
 <a class="s3" href="#the-my-companions-tab-the-registry" data-id="the-my-companions-tab-the-registry">The "My Companions" tab: the registry</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#the-skills-and-status-tab" data-id="the-skills-and-status-tab">The "Skills and Status" tab</a>
 <a class="s3" href="#the-commands-tab" data-id="the-commands-tab">The "Commands" tab</a>
+<a class="s3" href="#the-pack-tab" data-id="the-pack-tab">The "Pack" tab</a>
 <a class="s3" href="#the-my-companions-tab" data-id="the-my-companions-tab">The "My Companions" tab</a>
 <a class="s3" href="#the-settings-tab" data-id="the-settings-tab">The "Settings" tab</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#care-and-bonding" data-id="care-and-bonding">Care and bonding</a>
 <a class="s3" href="#vet-care" data-id="vet-care">Vet care</a>
 <a class="s3" href="#behaviour" data-id="behaviour">Behaviour</a>
+<a class="s3" href="#pack-of-companions" data-id="pack-of-companions">Pack of companions</a>
 <a class="s3" href="#skills-and-activities" data-id="skills-and-activities">Skills and activities</a>
 <a class="s3" href="#saddlebag" data-id="saddlebag">Saddlebag</a>
 <a class="s3" href="#puppies" data-id="puppies">Puppies</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Eases stress and raises loyalty</td>
 </tr>
 <tr>
+<td><strong>Focus on Rex</strong></td>
+<td>With 2 or more in the pack, moves the focus to it</td>
+</tr>
+<tr>
+<td><strong>Feed the pack</strong> / <strong>Water the pack</strong> / <strong>Pet them all</strong></td>
+<td>With 2 or more in the pack, a round over every member near you</td>
+</tr>
+<tr>
 <td><strong>Tell to stay</strong> / <strong>Tell to follow</strong></td>
 <td>Switches between the two modes</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>Attack nearest</strong></td>
 <td>Orders it to attack the closest zombie</td>
+</tr>
+<tr>
+<td><strong>Fighting style</strong> ▸</td>
+<td><strong>Automatic</strong>, <strong>Hold at bay only</strong> or <strong>Stay out of fights</strong></td>
 </tr>
 <tr>
 <td><strong>Charge</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Small dogs and puppies only</td>
 </tr>
 <tr>
+<td><strong>Dismiss Rex</strong></td>
+<td>It stays where it is and goes back to being passive</td>
+</tr>
+<tr>
 <td><strong>Release companion</strong></td>
 <td>It keeps its training and skills</td>
 </tr>
 </tbody></table></div>
+<p>On an animal of yours that is out of the pack, the option is <strong><span class="ig">Select Rex</span></strong>: it joins the pack and becomes the focus. With the pack full, it shows in red and does nothing, and the tooltip says what is missing. The names are the same with the pack on or off.</p>
 <blockquote class="quote quote-game"><span class="ig">Guard</span> is not in this menu. The command only exists in the radial menu, on the keybinding and on the button in the Commands tab.</blockquote>
 <h3 id="b-radial-menu-hold-q">b) Radial menu (hold Q)</h3>
 <p>The mod hooks into the game's emote menu. Hold Q and a new category shows up, named after your dog's breed and marked with a paw icon. The category only appears with an active dog nearby.</p>
 <p>The slices are: <strong>Come here</strong>, <strong>Follow</strong>, <strong>Stay</strong>, <strong>Guard</strong>, <strong>Alert</strong>, <strong>Quiet</strong>, <strong>Silent</strong>, <strong>Attack nearest</strong>, <strong>Hunt</strong> / <strong>Stop hunting</strong>, <strong>Bring</strong>, <strong>Status</strong>, <strong>Auto-protect: On</strong> / <strong>Auto-protect: Off</strong>, <strong>Pet</strong>, <strong>Tricks ▸</strong> and <strong>Open saddlebags</strong> (if it is wearing one). The Great Dane also has <strong>Charge</strong>.</p>
 <p>The cat has no Guard or Attack nearest, and the Pug has no Quiet or Silent.</p>
+<p>With 2 or more in the pack, the dog category takes the focus's name and loses the sentinel modes, and a <strong><span class="ig">Pack</span></strong> category shows up next to it, with the orders for everyone, the care for everyone, <strong>Tricks ▸</strong>, <strong>Charge</strong> and <strong>Hunt</strong> / <strong>Stop hunting</strong>. See <a href="#orders-to-the-pack">Orders to the pack</a>.</p>
 <p>Picking <strong>Tricks</strong> opens a third radial level with the four tricks and a <strong>Back</strong>. A trick you have not unlocked yet shows up with a red icon and the required level in its name, like <em><span class="ig">Distract (Obedience 3)</span></em>.</p>
 <p>Some commands also make your character gesture: calling raises a hand, telling it to stay does the stop gesture, ordering an attack points.</p>
 <h3 id="c-keybindings">c) Keybindings</h3>
-<p>There are 16 bindable actions and none of them comes with a key set. You set them up on the <strong><span class="ig">Settings</span></strong> tab of the dog window.</p>
+<p>There are 18 bindable actions and none of them comes with a key set. You set them up on the <strong><span class="ig">Settings</span></strong> tab of the dog window.</p>
 <div class="tw"><table><thead><tr>
 <th>Action</th>
 <th>What it does</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>Distract</strong></td>
 <td>Fires the trick</td>
 </tr>
+<tr>
+<td><strong>Switch pack focus</strong></td>
+<td>Moves the focus to the next member</td>
+</tr>
+<tr>
+<td><strong>Show or hide the pack panel</strong></td>
+<td>Turns the panel on and off</td>
+</tr>
 </tbody></table></div>
+<p>With 2 or more in the pack, the mode, sentinel, calling, attack, auto-protect, charge and hunting keys, and the Go to a spot and Distract tricks, talk to the whole pack. See <a href="#orders-to-the-pack">Orders to the pack</a>.</p>
 <p>If you pick a key that is already taken, the mod warns you: <em><span class="ig">F already used by: Stay</span></em>. With no key set, the button shows <em><span class="ig">Unbound</span></em>.</p>
 <h3 id="d-buttons-in-the-dog-window">d) Buttons in the dog window</h3>
 <p>The Commands tab has all of it as buttons. The full list is in <a href="#19-the-dog-window">The dog window</a>.</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>With <strong><span class="ig">Charge</span></strong>, which only the Great Dane has, it runs in a straight line at the zombie in front of you and knocks down the ones in its way. The order is on its sheet, in the <a href="breeds.html" class="xlink">breed manual</a>.</li>
 </ul>
 <p>It only attacks hostile zombies. Friendly NPCs from other mods (Bandits, A-Life) are spared.</p>
+<p>With 2 or more in the pack, the members spread out over the zombies. See <a href="#fighting-as-a-pack">Fighting as a pack</a>.</p>
 <h3 id="it-wont-bite-through-walls">It won't bite through walls</h3>
 <p>The dog only engages a zombie it can reach on foot. A zombie on the other side of a fence, or inside a closed room, is ignored. If it does try and gets stuck for two and a half seconds with no progress, it drops that target and ignores it for 12 seconds.</p>
 <h3 id="how-hard-it-hits">How hard it hits</h3>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-the-bowl-food-and-water-without-you">11. The bowl: food and water without you</h2>
-<p>With a bowl the active dog eats and drinks on its own.</p>
-<blockquote class="quote">Only the active dog feels hunger and thirst. See <a href="#18-several-dogs-at-the-same-time">Multiple dogs at once</a>.</blockquote>
+<p>With a bowl the dog eats and drinks on its own.</p>
 <h3 id="how-to-use-it">How to use it</h3>
 <ol>
 <li>Get a bowl (crafted or looted, see <a href="#21-mod-items">Mod items</a>).</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>With no bowl on its floor, it looks on the floor below and the one above and takes the stairs. If it cannot reach the bowl's floor, it gives up after 30 seconds and looks again.</li>
 <li>Each visit clears half the bar. It spends about 3 in-game minutes eating.</li>
 <li>While it is walking to the bowl or eating, it ignores zombies and everything else. Only an order from you interrupts it. A dog panicking from hunger leaves the panic when it eats.</li>
+<li>The mod's bowl serves one animal at a time, and the next one waits for it to finish. The trough serves several at once. A pack member that waits for another loses a little affinity with it.</li>
 </ul>
 <p>Above its head you see <strong><span class="ig">Going to eat</span></strong>, <strong><span class="ig">Eating</span></strong>, <strong><span class="ig">Going to drink</span></strong>, <strong><span class="ig">Drinking</span></strong>.</p>
 <blockquote class="quote">Eating from the bowl gives no loyalty.</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Item too heavy: <em><span class="ig">Caramelo could not carry Anvil.</span></em></li>
 <li>Item that does not exist in the game's loot tables: <em><span class="ig">Caramelo would not know where to look for that.</span></em></li>
 </ul>
+<p>With 2 or more in the pack, all four tricks can also go to the whole pack. See <a href="#orders-to-the-pack">Orders to the pack</a>.</p>
 <h2 id="14-hunting">14. Hunting</h2>
 <p>Hunt mode comes turned off and you switch it on per dog: radial menu, key, or the button in the Commands tab. <em><span class="ig">Caramelo Rex will hunt nearby game.</span></em></p>
 <h3 id="what-it-hunts">What it hunts</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>The <strong><span class="ig">Pause growth</span></strong> toggle freezes the puppy at that size while it is on. <em><span class="ig">Dogs that never grow up? Wish real life had that toggle :D</span></em></li>
 </ul>
 <h2 id="18-several-dogs-at-the-same-time">18. Several dogs at the same time</h2>
-<p>You can have several dogs, but only one goes out with you at a time: that is the <span class="ig">active</span> dog. The others are on standby.</p>
-<blockquote class="quote">This should change in a future version.</blockquote>
-<p>A passive dog is paused:</p>
+<p>With the <strong><span class="ig">Pack of companions</span></strong> sandbox option on, which is the default, more than one companion goes out with you at the same time. That group is the pack, and the bonded animals left out of it are the passive ones.</p>
+<p>With the option off, only one goes out with you at a time, the <span class="ig">active</span> dog, and the others are on standby. To switch, right click the dog → <strong><span class="ig">Select</span></strong>.</p>
+<h3 id="pack-spots">Pack spots</h3>
+<p>You start with one spot and gain another every 2 levels of Animal Care, up to the world cap:</p>
+<div class="tw"><table><thead><tr>
+<th>Animal Care</th>
+<th>Spots</th>
+</tr></thead><tbody>
+<tr>
+<td>0 or 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 or 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 or more</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>The cap starts at 3 and goes from 1 to 4 in the <strong><span class="ig">Max pack size</span></strong> option. The <strong><span class="ig">Animal Care levels per pack spot</span></strong> option changes the step; at 0 the skill stops counting and every spot under the cap is open from the start.</p>
+<p>To put an animal in the pack, right click it → <strong><span class="ig">Select Rex</span></strong>. You see <em><span class="ig">Caramelo Rex joined the pack.</span></em> and it becomes the focus. With the pack full, the warning says what is missing: <em><span class="ig">The pack is full. You need a higher Animal Care level.</span></em> or <em><span class="ig">The pack is full (3 at most in this world).</span></em> With the pack full, the option turns red and the same warning shows in the tooltip. To add another one, take someone out first, even with a single spot.</p>
+<p>To take one out, <strong><span class="ig">Dismiss Rex</span></strong>. It stays where it is and goes back to being passive, and the rest of the pack keeps following you. You can also take out a member that is not loaded, in the vehicle, in your arms or far away: from the right click on the pack panel, from the <strong>Pack</strong> tab or from the <strong>My Companions</strong> tab. It is left on Stay, wherever it is.</p>
+<p>Taming with the pack full works: the animal becomes yours, but stays where it is until you call it.</p>
+<p>If the number of spots drops (you lost a level or the server changed the sandbox), the last one to join leaves first. The focus never leaves this way.</p>
+<h3 id="the-focus">The focus</h3>
+<p>One pack member is the focus. The <strong>Status</strong> key opens its window, and the radial category named after the animal talks to it. With <strong><span class="ig">Order keys: focused animal only</span></strong>, the order keys also talk only to it. The orders in the <strong><span class="ig">Pack</span></strong> category still go to everyone.</p>
+<p>To switch, click its line on the <a href="#the-pack-panel">pack panel</a>, right click the member → <strong><span class="ig">Focus on Rex</span></strong>, or use the <strong><span class="ig">Switch pack focus</span></strong> key, which moves to the next one.</p>
+<h3 id="orders-to-the-pack">Orders to the pack</h3>
+<p>With 2 or more in the pack, the <strong>Come here</strong>, <strong>Follow</strong>, <strong>Stay</strong>, <strong>Guard</strong>, <strong>Bring</strong>, <strong>Attack nearest</strong>, <strong>Alert</strong>, <strong>Quiet</strong>, <strong>Silent</strong>, <strong>Auto-protect</strong>, <strong>Charge</strong>, <strong>Hunting</strong>, <strong>Go to a spot</strong> and <strong>Distract</strong> keys talk to the whole pack. The <strong><span class="ig">Order keys: whole pack</span></strong> button on the Settings tab switches to <strong><span class="ig">Order keys: focused animal only</span></strong>.</p>
+<p>The radial gets a <strong><span class="ig">Pack</span></strong> category, with the same orders plus <strong><span class="ig">Feed the pack</span></strong>, <strong><span class="ig">Water the pack</span></strong>, <strong><span class="ig">Pet them all</span></strong> and <strong>Tricks ▸</strong>, which opens the four tricks and a <strong>Back</strong>. From the context menu, an order goes only to the animal you clicked.</p>
+<p>An order that no breed in the pack knows does not show up: without a Great Dane, there is no <strong>Charge</strong>. When no member can carry it out right now, the slice turns grey with the reason, like <em><span class="ig">Distract (Obedience 3)</span></em>, and clicking it shows the reason without sending anything.</p>
+<p>Every member within 15 tiles of you hears the order, or half that on another floor. The answer comes in a single line, with who obeyed, who refused, who doesn't know it yet and how many were too far: <em><span class="ig">Distract: Rex obeyed; Bob doesn't know it yet; 1 out of earshot</span></em>. A member without the order's skill is left out of the line, and only the ones that actually did it count as <span class="ig">obeyed</span>. <strong>Bring</strong>, the alert, auto-protect, hunting and both <span class="ig">stop</span> orders reach any loaded member, even far away.</p>
+<p>The trick, charge and hunting orders have pack rules:</p>
+<ul>
+<li><strong>Go to a spot:</strong> you click the ground once, and each member gets a tile of its own: the clicked one, then the ones around it, up to 2 tiles away. A tile behind a wall, a window or a closed door does not count. With no tile left, the member counts as a refusal.</li>
+<li><strong>Distract:</strong> only one barks, the one farthest from you. Next time, the next one barks. With all of them on cooldown, the cooldown warning shows once.</li>
+<li><strong>Sniff out an item</strong> and <strong>Fetch an item while you sleep:</strong> every member that hears it memorizes the item in your hand. Fetch only counts for members wearing saddlebags. A missing, heavy or out-of-loot item gives a single warning, and nobody moves.</li>
+<li><strong><span class="ig">Stop tracking Hammer</span></strong> and <strong><span class="ig">Stop looking for Hammer</span>:</strong> they take the trick's place when any member holds a scent, and every member forgets it.</li>
+<li><strong>Charge:</strong> each member goes for a different zombie in front of you. Two only go for the same one when there are fewer zombies than members. A member on cooldown refuses.</li>
+<li><strong>Hunt</strong> / <strong>Stop hunting:</strong> the name follows the focus. It turns hunting on or off for every hunter in the pack.</li>
+</ul>
+<p><strong><span class="ig">Feed the pack</span></strong>, <strong><span class="ig">Water the pack</span></strong> and <strong><span class="ig">Pet them all</span></strong> run a round of the usual actions, one per member near you, starting with the one that needs it most. Members that do not need it are skipped, and if nobody does you see <em><span class="ig">No one in the pack needs that right now.</span></em></p>
+<h3 id="walking-together">Walking together</h3>
+<ul>
+<li>Each member follows at its own <strong><span class="ig">Following distance</span></strong>, and they do not pile up on the same tile.</li>
+<li>With you standing still for 8 seconds, the pack hangs around nearby: it walks, sniffs and lies down. When you start walking again, they go back to following.</li>
+<li>In a car, every member in Follow gets in with you. With the <strong><span class="ig">Pack needs vehicle seats</span></strong> option on, only the ones that find a free seat get in, and a hitched trailer adds 4 places. The ones that do not fit switch to Stay: <em><span class="ig">Caramelo Rex stays behind: no seat left in the vehicle.</span></em></li>
+<li>Only one member keeps the sentinel watch: the one with the best Scent among those within 15 tiles of you. Members farther away keep watch on their own.</li>
+</ul>
+<h3 id="the-pack-panel">The pack panel</h3>
+<p>With 2 or more in the pack, a panel shows up on the left side of the screen, and you can drag it anywhere. It comes back in the same place next time. The title shows <strong>Pack</strong> and how many are in it, like <strong><span class="ig">2/3</span></strong>. The level of the next spot is on the <strong>Pack</strong> tab.</p>
+<p>Each line has the breed's head, the name and the state: <strong><span class="ig">following</span></strong>, <strong><span class="ig">staying</span></strong>, <strong><span class="ig">guarding</span></strong>, <strong><span class="ig">in vehicle</span></strong>, <strong><span class="ig">carried</span></strong> or <strong><span class="ig">far away</span></strong>. Under the name are the bars for health, hunger, thirst and stress. The focus has a golden stripe on the edge and its name in gold. A member that is not loaded shows dimmed and without bars.</p>
+<p>Clicking a line moves the focus to that member, even far away. Clicking the focus's line opens its window. The tooltip on hover says what the click does. Dragging the panel fires nothing.</p>
+<p>Right click gives <strong>Follow</strong>, <strong>Stay</strong>, <strong>Come here</strong>, <strong>Bring</strong>, <strong><span class="ig">Focus on Rex</span></strong>, <strong>Status</strong> and <strong><span class="ig">Dismiss Rex</span></strong> for that member only. On a <strong><span class="ig">far away</span></strong>, <strong><span class="ig">in vehicle</span></strong> or <strong><span class="ig">carried</span></strong> line, only <strong><span class="ig">Focus on Rex</span></strong> and <strong><span class="ig">Dismiss Rex</span></strong> are left.</p>
+<p>The X on the title closes the panel. To open it again, use the <strong><span class="ig">Show or hide the pack panel</span></strong> key, the <strong><span class="ig">Pack panel: off</span></strong> button at the top of the <strong>Pack</strong> tab, or the same button on the Settings tab.</p>
+<p>The dog moodles merge the pack: one icon per type, at the level of the member that is worst off, with how many are like that in the corner and their names in the tooltip.</p>
+<h3 id="one-breed-buff-at-a-time">One breed buff at a time</h3>
+<p>With different breeds in the pack, only one breed moodle is active at a time. The others do not show up and have no effect. You pick which one on the <strong>Pack</strong> tab of the dog window (see <a href="#the-pack-tab">The "Pack" tab</a>). With no pick, or with the picked one far away or poorly cared for, the first one available counts. Switching the focus does not switch the buff. The care moodles, like hunger, thirst and the medicine ones, all keep working.</p>
+<p>The first pick is free. After a switch, the next one waits 30 in-game minutes: <em><span class="ig">Buff switch available in 20 min.</span></em> The wait still counts even if the picked breed leaves the pack.</p>
+<h3 id="fighting-as-a-pack">Fighting as a pack</h3>
+<ul>
+<li>Every member bites, and the pack spreads out: each one goes for the nearest zombie that no pack member is biting yet. Two only bite the same zombie when there are fewer zombies than members, and when another zombie shows up, one of the members sharing a zombie goes for it.</li>
+<li>A member on <strong><span class="ig">Hold at bay only</span></strong> holds the zombie at bay: it stays about 2 and a half tiles away and barks at it. With the sentinel on <strong>Alert</strong>, the bark is real noise and draws zombies. Holding at bay causes half the stress, earns 30% of the Combat XP and, if the zombie touches it, has a small chance of a wound.</li>
+<li>A biter that takes a held zombie from behind has a better chance to knock it down.</li>
+<li>Panic spreads from one member to the ones nearby, and a calm member with loyalty 60 or more calms its neighbours. If half the pack drops out of the fight, the rest falls back to you: <em><span class="ig">The pack is falling back to you.</span></em> While falling back, each one still bites a zombie that gets within 2 tiles of it or of you.</li>
+<li>When a member dies, the pack falls back to you for 20 seconds: <em><span class="ig">The pack lost one of its own and falls back to you.</span></em> While falling back, each one still bites a zombie that gets within 2 tiles of it or of you. An attack order overrides it.</li>
+</ul>
+<p>Each animal also has its own <strong><span class="ig">Fighting style</span></strong>, in the context menu:</p>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>What it does</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>The default</td>
+</tr>
+<tr>
+<td><strong>Hold at bay only</strong></td>
+<td>Never bites, only holds at bay</td>
+</tr>
+<tr>
+<td><strong>Stay out of fights</strong></td>
+<td>Only fights on an attack order</td>
+</tr>
+</tbody></table></div>
+<p>It also applies to an animal walking with you alone.</p>
+<h3 id="bonds-between-the-animals">Bonds between the animals</h3>
+<p>With the <strong><span class="ig">Bonds between pack members</span></strong> option on, which is the default, every pair of your animals has an affinity from 0 to 100. It starts like this:</p>
+<div class="tw"><table><thead><tr>
+<th>Pair</th>
+<th>Starting affinity</th>
+</tr></thead><tbody>
+<tr>
+<td>Mother, father, puppy, siblings or the couple that bred</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Same species</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Different species</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>Affinity goes up every 10 in-game minutes the two spend near each other, and a little more when they lie down together. Eating together, within the same hour, and coming out of a fight side by side, both unhurt, give a jump. With more than 40 tiles between them, it slowly goes down. Near 100, it rises slower and slower.</p>
+<p>With 3 or more in the pack, the member with the highest affinity total is the reference (on a tie, higher Obedience, then older). In a pack order it obeys first, and when it obeys the others refuse half as often. Its panic weighs more on its neighbours. The panel shows <strong><span class="ig">reference</span></strong>. If the reference dies, the pack spends 1 in-game day without one.</p>
+<p>While hanging around, they keep each other company. Two members that were more than 15 tiles apart sniff each other when they meet again. With affinity 40 or more, one licks the other when it is stressed or wounded, which eases its stress a little. With 50 or more, they lie down together and play chase.</p>
+<p>A puppy near an adult it has affinity 40 or more with gains XP in the skills where the adult is better.</p>
+<p>With the <strong><span class="ig">Jealousy</span></strong> option on, a member that went 2 in-game hours without food or petting from you and sees another one, within 10 tiles, get food or petting gets a little stressed, whines and, if it is in Follow, comes to your side. It happens at most once every half hour. The Golden and the Labrador feel it much less.</p>
+<p>When a member dies, every animal with affinity 25 or more with it grieves for 9 in-game minutes per point: at affinity 70, about 10 and a half hours. While grieving, it does not run, does not hang around, does not start fights and cries at night. It still bites a zombie that gets within 2 tiles of it or of you, and it obeys an attack order. Petting cuts the grief by 90 minutes. The panel shows <strong><span class="ig">grieving</span></strong>.</p>
+<h3 id="species-together">Species together</h3>
+<p>The cat joins the pack like any dog, but it does not fight. When a zombie gets within 6 tiles of it or of you, it falls back behind you and returns to following afterwards. It also follows 1 tile farther back than a dog.</p>
+<h3 id="passive-animals">Passive animals</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>Active dog</th>
-<th>Passive dog</th>
+<th>Pack member</th>
+<th>Passive</th>
 </tr></thead><tbody>
 <tr>
 <td>Follows you</td>
 <td>Yes</td>
-<td>No, it stays put where it is</td>
+<td>No, it stays around where you left it</td>
 </tr>
 <tr>
 <td>Feels hunger and thirst</td>
 <td>Yes</td>
-<td>No, and it does not build it up for later</td>
+<td>No, it is paused</td>
 </tr>
 <tr>
 <td>Eats from the bowl</td>
 <td>Yes</td>
-<td>No, and it does not need to</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Loses loyalty on its own</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Yes, if it is nearby</td>
 </tr>
 </tbody></table></div>
-<p>To switch, right click the dog → <strong><span class="ig">Select</span></strong>. The menu of a passive dog only shows what works on it.</p>
+<p>A passive animal does not need the bowl. Its menu only shows what works on it.</p>
 <h3 id="the-my-companions-tab-the-registry">The "My Companions" tab: the registry</h3>
 <p>It lists every dog bonded to you, with avatar, name, breed, sex, skills and the current state:</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>What it means</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>In pack</strong></td>
+<td>It is in your pack</td>
+</tr>
+<tr>
 <td><strong>Active</strong></td>
-<td>The dog you are using</td>
+<td>The dog you are using, with the pack off</td>
 </tr>
 <tr>
 <td><strong>Nearby</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>You have never been near it since bonding with it</td>
 </tr>
 </tbody></table></div>
-<p>Three buttons per dog: <strong>Bring</strong> | <strong>Status</strong> | <strong>Select</strong>.</p>
+<p>Three buttons per dog: <strong>Bring</strong> | <strong>Status</strong> | <strong>Select</strong>. On a pack member, the third one becomes <strong>Dismiss</strong>, which works even with it out of range. With the pack full, <strong>Select</strong> is disabled and the tooltip gives the reason in red.</p>
 <p><strong>Bring</strong> on a nearby dog is a simple teleport. On a dog that is away, it asks for confirmation (<em><span class="ig">Call Caramelo Rex back from afar? Your loud whistle will draw zombies.</span></em>) and makes the dog reappear with its skills, genes, name and saddlebags.</p>
 <p>Each dog has a cooldown of 2 in-game hours. Inside it: <em><span class="ig">Caramelo Rex was called recently, wait a while before calling again.</span></em></p>
 <blockquote class="quote">When a dog goes missing, the mod warns you: <em><span class="ig">Caramelo Rex has gone missing! Open My Companions (paw button) to call it back.</span></em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>Actions:</strong> Bring | Rename | Release</li>
 </ul>
 <p>Inside a vehicle, everything that needs the dog out in the world is disabled (<em><span class="ig">Not available while driving, your companion is riding with you.</span></em>) and the actions row becomes <strong>Feed | Rename | Give water</strong>.</p>
+<h3 id="the-pack-tab">The "Pack" tab</h3>
+<p>It only shows up with the <strong><span class="ig">Pack of companions</span></strong> option on, including in the window opened without a dog.</p>
+<ul>
+<li>At the top, the spots, like <strong><span class="ig">Spots 2/3</span></strong>, and the level of the next one. On the right, the <strong><span class="ig">Pack panel: on</span></strong> or <strong><span class="ig">Pack panel: off</span></strong> button shows or hides the <a href="#the-pack-panel">pack panel</a>. With fewer than 2 in the pack the panel does not show up, and the button's tooltip says so.</li>
+<li><strong><span class="ig">Buffs available in the pack</span>:</strong> one icon per breed in the pack that has a moodle, the same as the moodle on screen. The active one has a golden ring around it and the line <strong><span class="ig">Active: Courage (Rex)</span></strong> beside it. A dimmed icon is a breed whose animal is not close, healthy, loyal and well cared for right now. Clicking an icon picks that buff. The tooltip shows the name, the effect, who gives it and, after a switch, how many minutes are left until the next one. It disappears with breed moodles turned off in the sandbox.</li>
+<li>One line per member, with picture, name, breed, bars for health, hunger, thirst and stress, and the state. The focus has its name in gold. With nobody in the pack, the list says how to call one.</li>
+</ul>
+<p>The buttons act on the selected member: <strong>Focus on</strong>, <strong>Status</strong> and <strong>Dismiss</strong>. When the tab opens, the focus is already selected. To call an animal into the pack, right click it or use the <strong>My Companions</strong> tab.</p>
 <h3 id="the-my-companions-tab">The "My Companions" tab</h3>
-<p>See <a href="#18-several-dogs-at-the-same-time">Several dogs at the same time</a>.</p>
+<p>The registry of all your animals, including the ones far away and the missing ones, with <strong>Bring</strong>. See <a href="#18-several-dogs-at-the-same-time">Several dogs at the same time</a>.</p>
 <h3 id="the-settings-tab">The "Settings" tab</h3>
 <p>These options are per player and do not affect anyone else on the server:</p>
 <ul>
-<li><strong>Interface:</strong> <span class="ig">Status texts: on/off</span> (the floating warnings above the dog's head), <span class="ig">Mood image: on/off</span> (the dog moodles) and <span class="ig">Pet name: on/off</span> (the name above the dog and the <span class="ig">Owner: so-and-so</span> on other people's dogs).</li>
+<li><strong>Interface:</strong> <span class="ig">Status texts: on/off</span> (the floating warnings above the dog's head), <span class="ig">Mood image: on/off</span> (the dog moodles) and <span class="ig">Pet name: on/off</span> (the name above the dog and the <span class="ig">Owner: so-and-so</span> on other people's dogs). Right below sit <span class="ig">Order keys: whole pack/focused animal only</span> and <span class="ig">Pack panel: on/off</span>, explained in <a href="#18-several-dogs-at-the-same-time">Several dogs at the same time</a>.</li>
 <li><strong>Sound:</strong> master volume, mute, and separate sliders for <strong>Barking</strong>, <strong>Effects</strong> and <strong>Ambient</strong>.</li>
 <li><strong>Auto-feed:</strong> the <span class="ig">Eats when hunger/thirst reaches</span> slider.</li>
-<li><strong>Keybindings:</strong> the 16 actions, with <strong>Rebind</strong> and <strong>Clear</strong>.</li>
+<li><strong>Keybindings:</strong> the 18 actions, with <strong>Rebind</strong> and <strong>Clear</strong>.</li>
 </ul>
 <blockquote class="quote">If the barking bothers you, the <strong>Barking</strong> slider lowers only that, without turning off any mechanic.</blockquote>
 <h2 id="20-what-shows-up-on-screen">20. What shows up on screen</h2>
 <h3 id="dog-moodles">Dog moodles</h3>
-<p>Dog moodles sit to the left of the game's normal moodle column. Each breed has its own. Full detail in the <a href="breeds.html" class="xlink">breed manual</a>.</p>
+<p>Dog moodles sit to the left of the game's normal moodle column. Each breed has its own. Full detail in the <a href="breeds.html" class="xlink">breed manual</a>. With the pack, only one breed moodle is active at a time; see <a href="#one-breed-buff-at-a-time">One breed buff at a time</a>.</p>
 <p>The ones any dog can give:</p>
 <div class="tw"><table><thead><tr>
 <th>Icon</th>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="for-administrators">For administrators</h3>
 <p>There is a <strong><span class="ig">Companion registry (admin)</span></strong>: search by player, Online/Offline status, dog count and a Refresh button. There is also a live server performance tuning panel, described in section <a href="#26-server-tuning-admin">26. Server tuning</a>.</p>
 <h2 id="23-sandbox-options">23. Sandbox options</h2>
-<p>The <strong><span class="ig">Companion Dogs</span></strong> page in your world settings. There are 47 options.</p>
+<p>The <strong><span class="ig">Companion Dogs</span></strong> page in your world settings. There are 53 options.</p>
 <blockquote class="quote">In multiplayer the server's setting is the one that counts: from the admin panel the change applies at once, for everyone, and is stored. In single player that screen only opens with the game in debug mode (<code>-debug</code> in the Steam launch options), and there too it applies at once. Without debug, in single player, the way to change them is to start a new world.</blockquote>
 <h3 id="taming-and-spawning">Taming and spawning</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Running into the dog knocks you down, like bumping a zombie. Off, you walk through</td>
 </tr>
 </tbody></table></div>
+<h3 id="pack-of-companions">Pack of companions</h3>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr></thead><tbody>
+<tr>
+<td>Pack of companions</td>
+<td>On</td>
+<td>More than one companion with you at the same time. Off, just one</td>
+</tr>
+<tr>
+<td>Max pack size</td>
+<td>3</td>
+<td>Cap on pack members, from 1 to 4. On a busy server, 2 is recommended</td>
+</tr>
+<tr>
+<td>Animal Care levels per pack spot</td>
+<td>2</td>
+<td>One spot at level 0 and one more every this many levels. 0 removes the skill requirement</td>
+</tr>
+<tr>
+<td>Bonds between pack members</td>
+<td>On</td>
+<td>Affinity, reference and grief</td>
+</tr>
+<tr>
+<td>Jealousy</td>
+<td>On</td>
+<td>A needy member that sees another get food or petting gets stressed and comes to you</td>
+</tr>
+<tr>
+<td>Pack needs vehicle seats</td>
+<td>Off</td>
+<td>On, only the ones that find a free seat get in the vehicle; a hitched trailer adds 4</td>
+</tr>
+</tbody></table></div>
 <h3 id="skills-and-activities">Skills and activities</h3>
 <div class="tw"><table><thead><tr>
 <th>Option</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong><span class="ig">My dog died.</span></strong> A dead dog does not come back. Hunger, thirst and untreated illness only kill with the sandbox option <strong><span class="ig">Illness and neglect can kill</span></strong> on; by default it is off and health stops at 10%. The saddlebags and their cargo stay on the ground where it fell.</p>
 <p><strong><span class="ig">My carry capacity changed after installing the mod.</span></strong> Companion Dogs does not touch your maximum carry weight. On a server there is a base game detail: your capacity stays stuck at a low value, ignoring Strength, until the character takes first damage.</p>
 <p><strong><span class="ig">I can't find licorice root, astragalus, black walnut hull or rose geranium.</span></strong> Each new herb only grows in some months and terrains. Licorice root and astragalus grow from August to November, in Vegetation and Farmland; black walnut hull from September to November, in the forest; rose geranium from May to September, on grass in town and in trailer parks. Outside of that, look in loot. The full table is in <a href="#where-to-find-each-herb">Where to find each herb</a>.</p>
+<p><strong><span class="ig">I can't join the server after an update.</span></strong> If the message is <em><span class="ig">File doesn't match the one on the server</span></em>, or another one starting with <em><span class="ig">File doesn't</span></em>, your mods and the server's are on different versions. Almost always the server or you are still on the previous version of the mod: close the game, let Steam finish the download and, if you host, restart the server after the mod updates on it. Also check that there is no copy of the mod in the <code>Zomboid\mods</code> folder next to the subscribed one. The file named in the message is almost never the culprit: it is just where the game noticed the difference.</p>
 <h2 id="25-removing-the-mod-from-a-save-read-this-first">25. Removing the mod from a save (READ THIS FIRST)</h2>
 <p><strong>Removing Companion Dogs from a save that has dogs in it makes animals that are not from the mod disappear</strong>: the livestock in your pen, the chickens, whatever is in that part of the map. This is how Project Zomboid stores animals, and the mod cannot defend against it once it has been removed.</p>
 <h3 id="why-it-happens">Why it happens</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Unsubscribing from just the Rottweiler, the Doberman, the Labrador, the Pug (or any other) and playing on with the base mod causes the same problem: the dogs of that breed are still written in the save.</p>
 <h3 id="if-your-animals-already-vanished">If your animals already vanished</h3>
 <p><strong>Reinstall the mod right now, before playing on or saving.</strong> The animals will most likely come back. Once the game saves over it, the file is lost and there is no backup of it.</p>
-<p>If what went back to its original state was the furniture and the loot of an area, like a whole house, the cause is a bowl left on the ground. That piece of the map has a copy: the game keeps the file that failed in the save's <code>blam</code> folder, next to an <code>_error.txt</code>. With the game closed and the mod enabled again, back up the save's <code>map</code> folder and copy <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> over <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Whatever you changed in that area after the reset is lost.</p>
+<p>If a piece of the map, like a whole house, is gone or no longer shows up, the cause is a bowl left on the ground. Since version 42.23 of the game, that piece stays unloaded, and whoever was standing on it gets moved aside. Nothing is lost: close the game, enable the mod again and the area comes back as it was.</p>
+<p>If this happened before 42.23, the game rebuilt that piece from scratch, with the furniture and the loot from the start. You can still recover it: the game keeps the file that failed in the save's <code>blam</code> folder, next to an <code>_error.txt</code>. With the game closed and the mod enabled again, back up the save's <code>map</code> folder and copy <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> over <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Whatever you changed in that area after the reset is lost.</p>
 <h3 id="how-to-remove-it-safely">How to remove it safely</h3>
 <p>Step 1: keep every addon enabled. Check that every breed addon you have ever used in that save is ticked in that save's mod list (<strong><span class="ig">LOAD</span></strong> &gt; the save &gt; <strong><span class="ig">Choose Mods...</span></strong>). A disabled addon already causes the problem described above.</p>
 <p>Step 2: get rid of the dogs. Two safe ways:</p>

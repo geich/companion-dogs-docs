@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-varios-perros-a-la-vez" data-id="18-varios-perros-a-la-vez">18. Varios perros a la vez</a>
 <div class="sub">
+<a class="s3" href="#plazas-en-la-manada" data-id="plazas-en-la-manada">Plazas en la manada</a>
+<a class="s3" href="#el-foco" data-id="el-foco">El foco</a>
+<a class="s3" href="#órdenes-a-la-manada" data-id="órdenes-a-la-manada">Órdenes a la manada</a>
+<a class="s3" href="#caminar-juntos" data-id="caminar-juntos">Caminar juntos</a>
+<a class="s3" href="#el-panel-de-la-manada" data-id="el-panel-de-la-manada">El panel de la manada</a>
+<a class="s3" href="#una-bonificación-de-raza-a-la-vez" data-id="una-bonificación-de-raza-a-la-vez">Una bonificación de raza a la vez</a>
+<a class="s3" href="#pelea-en-manada" data-id="pelea-en-manada">Pelea en manada</a>
+<a class="s3" href="#vínculos-entre-los-animales" data-id="vínculos-entre-los-animales">Vínculos entre los animales</a>
+<a class="s3" href="#especies-juntas" data-id="especies-juntas">Especies juntas</a>
+<a class="s3" href="#los-pasivos" data-id="los-pasivos">Los pasivos</a>
 <a class="s3" href="#la-pestaña-mis-compañeros-el-registro" data-id="la-pestaña-mis-compañeros-el-registro">La pestaña "Mis Compañeros": el registro</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#pestaña-habilidades-y-estado" data-id="pestaña-habilidades-y-estado">Pestaña "Habilidades y estado"</a>
 <a class="s3" href="#pestaña-órdenes" data-id="pestaña-órdenes">Pestaña "Órdenes"</a>
+<a class="s3" href="#pestaña-manada" data-id="pestaña-manada">Pestaña "Manada"</a>
 <a class="s3" href="#pestaña-mis-compañeros" data-id="pestaña-mis-compañeros">Pestaña "Mis Compañeros"</a>
 <a class="s3" href="#pestaña-ajustes" data-id="pestaña-ajustes">Pestaña "Ajustes"</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#cuidado-y-vínculo" data-id="cuidado-y-vínculo">Cuidado y vínculo</a>
 <a class="s3" href="#cuidado-veterinario" data-id="cuidado-veterinario">Cuidado veterinario</a>
 <a class="s3" href="#comportamiento" data-id="comportamiento">Comportamiento</a>
+<a class="s3" href="#manada-de-compañeros" data-id="manada-de-compañeros">Manada de compañeros</a>
 <a class="s3" href="#habilidades-y-actividades" data-id="habilidades-y-actividades">Habilidades y actividades</a>
 <a class="s3" href="#alforja" data-id="alforja">Alforja</a>
 <a class="s3" href="#cachorros" data-id="cachorros">Cachorros</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Quita estrés y sube lealtad</td>
 </tr>
 <tr>
+<td><strong>Poner el foco en Rex</strong></td>
+<td>Con 2 o más en la manada, le pasa el foco a él</td>
+</tr>
+<tr>
+<td><strong>Alimentar a la manada</strong> / <strong>Dar agua a la manada</strong> / <strong>Acariciar a todos</strong></td>
+<td>Con 2 o más en la manada, una ronda por todos los miembros que están cerca de ti</td>
+</tr>
+<tr>
 <td><strong>Decirle que se quede</strong> / <strong>Decirle que siga</strong></td>
 <td>Cambia entre los dos modos</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>Atacar al más cercano</strong></td>
 <td>Le manda atacar al zombi más cercano</td>
+</tr>
+<tr>
+<td><strong>Forma de pelear</strong> ▸</td>
+<td><strong>Automático</strong>, <strong>Solo mantener a raya</strong> o <strong>No meterse en peleas</strong></td>
 </tr>
 <tr>
 <td><strong>Embestida</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Solo perro pequeño y cachorro</td>
 </tr>
 <tr>
+<td><strong>Deseleccionar a Rex</strong></td>
+<td>Se queda donde está y vuelve a ser pasivo</td>
+</tr>
+<tr>
 <td><strong>Liberar compañero</strong></td>
 <td>Se queda con el entrenamiento y las habilidades</td>
 </tr>
 </tbody></table></div>
+<p>En un animal tuyo que está fuera de la manada, la opción es <strong><span class="ig">Seleccionar a Rex</span></strong>: entra en la manada y pasa a ser el foco. Con la manada completa, aparece en rojo y no hace nada, y al pasar el ratón te dice qué falta. Los nombres son los mismos con la manada activada o desactivada.</p>
 <blockquote class="quote quote-game"><span class="ig">Vigilar</span> no sale en ese menú. La orden solo existe en el menú radial, en la tecla de atajo y en el botón de la pestaña Órdenes.</blockquote>
 <h3 id="b-menú-radial-mantener-q">b) Menú radial (mantener Q)</h3>
 <p>El mod entra en el menú de emotes del juego. Mantén Q y sale una categoría nueva con el nombre de la raza de tu perro y un icono de huella. La categoría solo sale con un perro activo cerca.</p>
 <p>Las porciones son: <strong>Ven aquí</strong>, <strong>Seguir</strong>, <strong>Quieto</strong>, <strong>Vigilar</strong>, <strong>Alerta</strong>, <strong>Silencioso</strong>, <strong>Mudo</strong>, <strong>Atacar al más cercano</strong>, <strong>Cazar</strong> / <strong>Dejar de cazar</strong>, <strong>Traer</strong>, <strong>Estado</strong>, <strong>Protección automática: activada</strong> / <strong>Protección automática: desactivada</strong>, <strong>Acariciar</strong>, <strong>Trucos ▸</strong> y <strong>Abrir alforjas</strong> (si lleva alforjas). El Gran danés tiene además la <strong>Embestida</strong>.</p>
 <p>El gato no tiene Vigilar ni Atacar al más cercano, y el Carlino no tiene Silencioso ni Mudo.</p>
+<p>Con 2 o más en la manada, la categoría del perro lleva el nombre del foco y pierde los modos del centinela, y a su lado aparece la categoría <strong><span class="ig">Manada</span></strong>, con las órdenes para todos, los cuidados para todos, <strong>Trucos ▸</strong>, <strong>Embestida</strong> y <strong>Cazar</strong> / <strong>Dejar de cazar</strong>. Mira <a href="#órdenes-a-la-manada">Órdenes a la manada</a>.</p>
 <p>Elegir <strong>Trucos</strong> abre un tercer nivel del radial con los cuatro trucos y un <strong>Volver</strong>. Un truco todavía bloqueado sale con icono rojo y el nivel que pide en el nombre, del estilo <em><span class="ig">Distraer (Obediencia 3)</span></em>.</p>
 <p>Algunas órdenes también hacen gesticular a tu personaje: llamar levanta la mano, mandar quedarse hace el gesto de parar, mandar atacar señala.</p>
 <h3 id="c-teclas-de-atajo">c) Teclas de atajo</h3>
-<p>Son 16 acciones asignables y ninguna viene con tecla puesta. Se configuran en la pestaña <strong><span class="ig">Ajustes</span></strong> de la ventana del perro.</p>
+<p>Son 18 acciones asignables y ninguna viene con tecla puesta. Se configuran en la pestaña <strong><span class="ig">Ajustes</span></strong> de la ventana del perro.</p>
 <div class="tw"><table><thead><tr>
 <th>Acción</th>
 <th>Qué hace</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>Distraer</strong></td>
 <td>Lanza el truco</td>
 </tr>
+<tr>
+<td><strong>Cambiar el foco de la manada</strong></td>
+<td>Le pasa el foco al siguiente miembro</td>
+</tr>
+<tr>
+<td><strong>Mostrar u ocultar el panel de la manada</strong></td>
+<td>Enciende y apaga el panel</td>
+</tr>
 </tbody></table></div>
+<p>Con 2 o más en la manada, las teclas de modo, de centinela, de llamada, de ataque, de protección automática, de embestida, de caza y de los trucos Ir a un punto y Distraer le hablan a toda la manada. Mira <a href="#órdenes-a-la-manada">Órdenes a la manada</a>.</p>
 <p>Si eliges una tecla ya usada, el mod avisa: <em><span class="ig">F ya está en uso por: Quieto</span></em>. Sin tecla puesta, el botón muestra <em><span class="ig">Sin asignar</span></em>.</p>
 <h3 id="d-botones-en-la-ventana-del-perro">d) Botones en la ventana del perro</h3>
 <p>La pestaña Órdenes lo tiene todo en botones. La lista completa está en <a href="#19-la-ventana-del-perro">La ventana del perro</a>.</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Con la <strong><span class="ig">Embestida</span></strong>, que solo tiene el Gran danés, corre en línea recta hasta el zombi que tienes delante y derriba a los que estén en el camino. Los detalles están en el <a href="breeds.html" class="xlink">manual de razas</a>.</li>
 </ul>
 <p>Solo ataca a zombis hostiles. Los NPC aliados de otros mods (Bandits, A-Life) quedan a salvo.</p>
+<p>Con 2 o más en la manada, los miembros se reparten entre los zombis. Mira <a href="#pelea-en-manada">Pelea en manada</a>.</p>
 <h3 id="no-muerde-a-través-de-la-pared">No muerde a través de la pared</h3>
 <p>El perro solo se enzarza con el zombi al que puede llegar a pie. Un zombi al otro lado de una valla o dentro de una habitación cerrada lo ignora. Si lo intenta y se queda dos segundos y medio sin avanzar, deja ese objetivo y lo ignora durante 12 segundos.</p>
 <h3 id="cuánto-daño-hace">Cuánto daño hace</h3>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-el-cuenco-comida-y-agua-sin-ti">11. El cuenco: comida y agua sin ti</h2>
-<p>Con el cuenco el perro activo come y bebe solo.</p>
-<blockquote class="quote">Solo el perro activo pasa hambre y sed. Mira <a href="#18-varios-perros-a-la-vez">Varios perros a la vez</a>.</blockquote>
+<p>Con el cuenco el perro come y bebe solo.</p>
 <h3 id="cómo-se-usa">Cómo se usa</h3>
 <ol>
 <li>Consigue un cuenco (receta o botín, mira <a href="#21-objetos-del-mod">Objetos del mod</a>).</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Sin cuenco en su piso, busca en el piso de abajo y en el de arriba y va por la escalera. Si no consigue llegar al piso del cuenco, se rinde a los 30 segundos y vuelve a buscar.</li>
 <li>Cada visita le quita media barra. Se pasa unos 3 minutos de juego comiendo.</li>
 <li>Mientras va al cuenco o come, ignora a los zombis y todo lo demás. Solo una orden tuya lo interrumpe. Un perro en pánico por hambre sale del pánico cuando come.</li>
+<li>El cuenco del mod sirve a un animal cada vez, y el siguiente espera a que termine. El comedero sirve a varios juntos. Un miembro de la manada que espera a otro pierde un poco de afinidad con él.</li>
 </ul>
 <p>Encima de su cabeza salen <strong><span class="ig">Yendo a comer</span></strong>, <strong><span class="ig">Comiendo</span></strong>, <strong><span class="ig">Yendo a beber</span></strong>, <strong><span class="ig">Bebiendo</span></strong>.</p>
 <blockquote class="quote">Comer del cuenco no da lealtad.</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Objeto demasiado pesado: <em><span class="ig">Caramelo no podría cargar Yunque.</span></em></li>
 <li>Objeto que no existe en las tablas de botín del juego: <em><span class="ig">Caramelo no sabría dónde buscar eso.</span></em></li>
 </ul>
+<p>Con 2 o más en la manada, los cuatro trucos también se pueden dar a toda la manada. Mira <a href="#órdenes-a-la-manada">Órdenes a la manada</a>.</p>
 <h2 id="14-caza">14. Caza</h2>
 <p>El modo Caza viene apagado y lo enciendes por perro: menú radial, tecla, o el botón de la pestaña Órdenes. <em><span class="ig">Caramelo Rex cazará presas cercanas.</span></em></p>
 <h3 id="qué-caza">Qué caza</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>El interruptor <strong><span class="ig">Pausar crecimiento</span></strong> congela al cachorro en ese tamaño mientras esté activado. <em><span class="ig">¿Perros que nunca crecen? Ojalá la vida real tuviera ese interruptor :D</span></em></li>
 </ul>
 <h2 id="18-varios-perros-a-la-vez">18. Varios perros a la vez</h2>
-<p>Puedes tener varios perros, pero solo uno sale contigo cada vez: es el perro <span class="ig">activo</span>. Los demás quedan en espera.</p>
-<blockquote class="quote">Esto debería cambiar en una versión futura.</blockquote>
-<p>Un perro pasivo queda en pausa:</p>
+<p>Con la opción de sandbox <strong><span class="ig">Manada de compañeros</span></strong> activada, que es lo predeterminado, más de un compañero sale contigo a la vez. Ese grupo es la manada, y los animales vinculados que quedan fuera de ella son los pasivos.</p>
+<p>Con la opción desactivada, solo uno sale contigo cada vez, el perro <span class="ig">activo</span>, y los demás quedan en espera. Para cambiar, clic derecho en el perro → <strong><span class="ig">Seleccionar</span></strong>.</p>
+<h3 id="plazas-en-la-manada">Plazas en la manada</h3>
+<p>Empiezas con una plaza y ganas otra cada 2 niveles de Cuidado de animales, hasta el tope del mundo:</p>
+<div class="tw"><table><thead><tr>
+<th>Cuidado de animales</th>
+<th>Plazas</th>
+</tr></thead><tbody>
+<tr>
+<td>0 o 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 o 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 o más</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>El tope viene en 3 y va de 1 a 4 en la opción <strong><span class="ig">Tamaño máximo de la manada</span></strong>. La opción <strong><span class="ig">Niveles de Cuidado de animales por plaza</span></strong> cambia el paso; en 0 la habilidad deja de contar y todas las plazas del tope quedan abiertas desde el principio.</p>
+<p>Para meter un animal en la manada, clic derecho en él → <strong><span class="ig">Seleccionar a Rex</span></strong>. Aparece <em><span class="ig">Caramelo Rex se unió a la manada.</span></em> y pasa a ser el foco. Con la manada completa, el aviso dice qué falta: <em><span class="ig">La manada está completa. Necesitas subir el nivel de Cuidado de animales.</span></em> o <em><span class="ig">La manada está completa (como máximo 3 en este mundo).</span></em> Con la manada completa, la opción sale en rojo y el mismo aviso aparece al pasar el ratón. Para meter otro, saca a alguien antes, aunque solo haya una plaza.</p>
+<p>Para sacar a uno, <strong><span class="ig">Deseleccionar a Rex</span></strong>. Se queda donde está y vuelve a ser pasivo, y el resto de la manada sigue contigo. También puedes sacar a uno que no está cargado, en el vehículo, en brazos o lejos: con clic derecho en el panel de la manada, desde la pestaña <strong>Manada</strong> o desde la pestaña <strong>Mis Compañeros</strong>. Queda en Quieto, donde esté.</p>
+<p>Domesticar con la manada completa funciona: el animal pasa a ser tuyo, pero se queda donde está hasta que lo llames.</p>
+<p>Si las plazas bajan (perdiste un nivel o el servidor cambió el sandbox), sale primero el último que entró. El foco nunca sale de esta forma.</p>
+<h3 id="el-foco">El foco</h3>
+<p>Un miembro de la manada es el foco. La tecla <strong>Estado</strong> abre su ventana, y la categoría del radial que lleva el nombre del animal le habla a él. Con <strong><span class="ig">Teclas de órdenes: solo el animal en foco</span></strong>, las teclas de órdenes también le hablan solo a él. Las órdenes de la categoría <strong><span class="ig">Manada</span></strong> siguen yendo a todos.</p>
+<p>Para cambiar, haz clic en su línea del <a href="#el-panel-de-la-manada">panel de la manada</a>, clic derecho en el miembro → <strong><span class="ig">Poner el foco en Rex</span></strong>, o la tecla <strong><span class="ig">Cambiar el foco de la manada</span></strong>, que pasa al siguiente.</p>
+<h3 id="órdenes-a-la-manada">Órdenes a la manada</h3>
+<p>Con 2 o más en la manada, las teclas de <strong>Ven aquí</strong>, <strong>Seguir</strong>, <strong>Quieto</strong>, <strong>Vigilar</strong>, <strong>Traer</strong>, <strong>Atacar al más cercano</strong>, <strong>Alerta</strong>, <strong>Silencioso</strong>, <strong>Mudo</strong>, <strong>Protección automática</strong>, <strong>Embestida</strong>, <strong>Caza</strong>, <strong>Ir a un punto</strong> y <strong>Distraer</strong> le hablan a toda la manada. El botón <strong><span class="ig">Teclas de órdenes: toda la manada</span></strong> de la pestaña Ajustes cambia a <strong><span class="ig">Teclas de órdenes: solo el animal en foco</span></strong>.</p>
+<p>El radial gana la categoría <strong><span class="ig">Manada</span></strong>, con las mismas órdenes y además <strong><span class="ig">Alimentar a la manada</span></strong>, <strong><span class="ig">Dar agua a la manada</span></strong>, <strong><span class="ig">Acariciar a todos</span></strong> y <strong>Trucos ▸</strong>, que abre los cuatro trucos y un <strong>Atrás</strong>. Desde el menú contextual, la orden vale solo para el animal en el que hiciste clic.</p>
+<p>Una orden que ninguna raza de la manada sabe hacer no aparece: sin un Gran danés, no hay <strong>Embestida</strong>. Cuando ningún miembro puede cumplirla ahora, la porción sale gris con el motivo, como <em><span class="ig">Distraer (Obediencia 3)</span></em>, y el clic muestra el motivo sin mandar nada.</p>
+<p>Oye la orden quien está a 15 casillas de ti o menos, o la mitad de eso en otra planta. La respuesta llega en una sola línea, con quién obedeció, quién se negó, quién todavía no lo sabe y cuántos estaban lejos: <em><span class="ig">Distraer: Rex obedeció; Bob todavía no lo sabe; 1 fuera del alcance de tu voz</span></em>. Quien no tiene la habilidad de la orden queda fuera de la línea, y solo cuenta como <span class="ig">obedeció</span> quien de verdad lo hizo. <strong>Traer</strong>, la alerta, la protección automática, la caza y los dos <span class="ig">dejar de</span> llegan a cualquier miembro cargado, aunque esté lejos.</p>
+<p>Las órdenes de truco, de embestida y de caza tienen reglas de manada:</p>
+<ul>
+<li><strong>Ir a un punto:</strong> haces clic en el suelo una vez, y cada uno recibe una casilla propia: la del clic, después las vecinas, hasta 2 casillas de ella. Una casilla detrás de una pared, una ventana o una puerta cerrada no cuenta. Sin casillas libres, el miembro cuenta como negativa.</li>
+<li><strong>Distraer:</strong> solo ladra uno, el que está más lejos de ti. La vez siguiente, ladra el siguiente. Con todos en recarga, el aviso de recarga aparece una vez.</li>
+<li><strong>Olfatear un objeto</strong> y <strong>Traer un objeto mientras duermes:</strong> todos los que oyen memorizan el objeto de tu mano. Traer solo vale para quien lleva alforjas. Un objeto que falta, pesado o fuera del botín da un solo aviso, y nadie se mueve.</li>
+<li><strong><span class="ig">Dejar de rastrear Martillo</span></strong> y <strong><span class="ig">Dejar de buscar Martillo</span>:</strong> aparecen en el lugar del truco cuando algún miembro guarda un olor, y todos lo olvidan.</li>
+<li><strong>Embestida:</strong> cada uno va a un zombi distinto delante de ti. Dos solo van al mismo cuando hay menos zombis que miembros. Quien está en recarga se niega.</li>
+<li><strong>Cazar</strong> / <strong>Dejar de cazar:</strong> el nombre sigue al foco. Activa o desactiva la caza en todos los cazadores de la manada.</li>
+</ul>
+<p><strong><span class="ig">Alimentar a la manada</span></strong>, <strong><span class="ig">Dar agua a la manada</span></strong> y <strong><span class="ig">Acariciar a todos</span></strong> hacen una ronda con las acciones de siempre, una por miembro cerca de ti, empezando por el que más lo necesita. El que no lo necesita se queda fuera, y si nadie lo necesita aparece <em><span class="ig">Nadie en la manada necesita eso ahora.</span></em></p>
+<h3 id="caminar-juntos">Caminar juntos</h3>
+<ul>
+<li>Cada miembro sigue con su propia <strong><span class="ig">Distancia al seguir</span></strong>, y no se amontonan en la misma casilla.</li>
+<li>Si te quedas quieto 8 segundos, la manada anda a sus anchas cerca: camina, olfatea y se tumba. Cuando vuelves a andar, vuelven a seguirte.</li>
+<li>En el coche, cada miembro en Seguir sube contigo. Con la opción <strong><span class="ig">La manada necesita asientos</span></strong> activada, solo sube quien encuentra un asiento libre, y un remolque enganchado suma 4 plazas. El que no cabe pasa a Quieto: <em><span class="ig">Caramelo Rex se queda: no queda sitio en el vehículo.</span></em></li>
+<li>Solo un miembro hace de centinela: el de mejor Olfato entre los que están a 15 casillas de ti o menos. Los que están más lejos vigilan por su cuenta.</li>
+</ul>
+<h3 id="el-panel-de-la-manada">El panel de la manada</h3>
+<p>Con 2 o más en la manada, aparece un panel en el lado izquierdo de la pantalla, que puedes arrastrar a donde quieras. La próxima vez vuelve al mismo sitio. El título muestra <strong>Manada</strong> y cuántos hay en ella, como <strong><span class="ig">2/3</span></strong>. El nivel de la siguiente plaza está en la pestaña <strong>Manada</strong>.</p>
+<p>Cada línea tiene la cabeza de la raza, el nombre y el estado: <strong><span class="ig">siguiendo</span></strong>, <strong><span class="ig">quieto</span></strong>, <strong><span class="ig">vigilando</span></strong>, <strong><span class="ig">en el vehículo</span></strong>, <strong><span class="ig">en brazos</span></strong> o <strong><span class="ig">lejos</span></strong>. Debajo del nombre van las barras de salud, hambre, sed y estrés. El foco tiene una franja dorada en el borde y el nombre en dorado. El que no está cargado aparece apagado y sin barras.</p>
+<p>Hacer clic en una línea pasa el foco a ese miembro, aunque esté lejos. Hacer clic en la línea del foco abre su ventana. Al pasar el ratón, la pista dice qué hace el clic. Arrastrar el panel no dispara nada.</p>
+<p>El clic derecho da <strong>Seguir</strong>, <strong>Quieto</strong>, <strong>Ven aquí</strong>, <strong>Traer</strong>, <strong><span class="ig">Poner el foco en Rex</span></strong>, <strong>Estado</strong> y <strong><span class="ig">Deseleccionar a Rex</span></strong> solo para él. En una línea <strong><span class="ig">lejos</span></strong>, <strong><span class="ig">en el vehículo</span></strong> o <strong><span class="ig">en brazos</span></strong>, quedan <strong><span class="ig">Poner el foco en Rex</span></strong> y <strong><span class="ig">Deseleccionar a Rex</span></strong>.</p>
+<p>La X del título cierra el panel. Para abrirlo de nuevo, usa la tecla <strong><span class="ig">Mostrar u ocultar el panel de la manada</span></strong>, el botón <strong><span class="ig">Panel de la manada: desactivado</span></strong> arriba en la pestaña <strong>Manada</strong> o el mismo botón en la pestaña Ajustes.</p>
+<p>Los moodles de perro juntan la manada: un icono por tipo, en el nivel del miembro que está peor, con cuántos están así en la esquina y los nombres al pasar el ratón.</p>
+<h3 id="una-bonificación-de-raza-a-la-vez">Una bonificación de raza a la vez</h3>
+<p>Con razas distintas en la manada, solo un moodle de raza está activo a la vez. Los demás no aparecen ni hacen efecto. Tú eliges cuál en la pestaña <strong>Manada</strong> de la ventana del perro (mira <a href="#pestaña-manada">Pestaña "Manada"</a>). Sin elección, o con el elegido lejos o mal cuidado, vale el primero que esté disponible. Cambiar el foco no cambia la bonificación. Los moodles de cuidado, como hambre, sed y los de medicamentos, siguen todos.</p>
+<p>La primera elección es libre. Después de un cambio, el siguiente espera 30 minutos de juego: <em><span class="ig">Podrás cambiar la bonificación en 20 min.</span></em> La espera sigue contando aunque la raza elegida salga de la manada.</p>
+<h3 id="pelea-en-manada">Pelea en manada</h3>
+<ul>
+<li>Todos los miembros muerden, y la manada se reparte: cada uno va por el zombi más cercano a él que ningún miembro de la manada esté mordiendo. Dos solo muerden al mismo zombi cuando hay menos zombis que miembros, y cuando llega otro zombi, uno de los que lo compartían va por él.</li>
+<li>El miembro que está en <strong><span class="ig">Solo mantener a raya</span></strong> lo mantiene a raya: se queda a unas 2 casillas y media del zombi y le ladra. Con el centinela en <strong>Alerta</strong>, el ladrido es ruido de verdad y atrae zombis. Mantener a raya estresa la mitad, da el 30% de la XP de Combate y, si el zombi lo alcanza, tiene una pequeña probabilidad de herida.</li>
+<li>El que muerde por detrás a un zombi mantenido a raya tiene más probabilidad de derribarlo.</li>
+<li>El pánico de un miembro pasa a los que están cerca, y un miembro tranquilo, con lealtad 60 o más, calma a sus vecinos. Si la mitad de la manada sale de la pelea, el resto se repliega hacia ti: <em><span class="ig">La manada se repliega hacia ti.</span></em> Durante el repliegue, cada uno todavía muerde al zombi que llega a 2 casillas de él o de ti.</li>
+<li>Cuando muere un miembro, la manada se repliega hacia ti durante 20 segundos: <em><span class="ig">La manada perdió a uno de los suyos y se repliega hacia ti.</span></em> Durante el repliegue, cada uno todavía muerde al zombi que llega a 2 casillas de él o de ti. La orden de atacar pasa por encima.</li>
+</ul>
+<p>Cada animal tiene además su propia <strong><span class="ig">Forma de pelear</span></strong>, en el menú contextual:</p>
+<div class="tw"><table><thead><tr>
+<th>Opción</th>
+<th>Qué hace</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Automático</strong></td>
+<td>Lo predeterminado</td>
+</tr>
+<tr>
+<td><strong>Solo mantener a raya</strong></td>
+<td>Nunca muerde, solo mantiene a raya</td>
+</tr>
+<tr>
+<td><strong>No meterse en peleas</strong></td>
+<td>Solo pelea con la orden de atacar</td>
+</tr>
+</tbody></table></div>
+<p>Vale también para el que anda solo contigo.</p>
+<h3 id="vínculos-entre-los-animales">Vínculos entre los animales</h3>
+<p>Con la opción <strong><span class="ig">Vínculos entre miembros de la manada</span></strong> activada, que es lo predeterminado, cada par de animales tuyos tiene una afinidad de 0 a 100. Empieza así:</p>
+<div class="tw"><table><thead><tr>
+<th>Par</th>
+<th>Afinidad inicial</th>
+</tr></thead><tbody>
+<tr>
+<td>Madre, padre, cachorro, hermanos o la pareja que se cruzó</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Misma especie</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Especies distintas</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>La afinidad sube cada 10 minutos de juego en que los dos están cerca el uno del otro, y un poco más cuando están tumbados juntos. Comer juntos, dentro de la misma hora, y salir enteros de una pelea codo con codo dan un salto. Con más de 40 casillas entre ellos, baja despacio. Cerca de 100, sube cada vez más despacio.</p>
+<p>Con 3 o más en la manada, el miembro con la mayor suma de afinidad es la referencia (en caso de empate, más Obediencia y después más edad). En una orden de manada obedece primero, y cuando obedece los demás se niegan la mitad de veces que de costumbre. Su pánico pesa más en los vecinos. En el panel aparece <strong><span class="ig">referencia</span></strong>. Si la referencia muere, la manada pasa 1 día de juego sin ninguna.</p>
+<p>A sus anchas, conviven. Dos miembros que estuvieron más de 15 casillas separados se olfatean cuando se reencuentran. Con afinidad 40 o más, uno lame al otro cuando está estresado o herido, lo que alivia un poco el estrés. Con 50 o más, se tumban juntos y juegan a perseguirse.</p>
+<p>Un cachorro cerca de un adulto con el que tiene afinidad 40 o más gana XP en las habilidades en que el adulto es mejor.</p>
+<p>Con la opción <strong><span class="ig">Celos</span></strong> activada, un miembro que pasó 2 horas de juego sin comida ni caricias tuyas y ve que otro, a 10 casillas o menos, recibe comida o caricias se estresa un poco, gimotea y, si está en Seguir, viene a tu lado. Pasa como mucho una vez cada media hora. El Golden y el Labrador lo sienten mucho menos.</p>
+<p>Cuando muere un miembro, cada animal con afinidad 25 o más con él queda de luto 9 minutos de juego por cada punto: con afinidad 70, unas 10 horas y media. De luto, no corre, no anda a sus anchas, no toma la iniciativa en la pelea y llora de noche. Aun así muerde al zombi que llega a 2 casillas de él o de ti, y obedece la orden de atacar. Las caricias acortan el luto en 90 minutos. En el panel aparece <strong><span class="ig">de luto</span></strong>.</p>
+<h3 id="especies-juntas">Especies juntas</h3>
+<p>El gato entra en la manada como cualquier perro, pero no pelea. Cuando un zombi llega a 6 casillas de él o de ti, se retira detrás de ti y vuelve a seguirte después. También sigue 1 casilla más lejos que un perro.</p>
+<h3 id="los-pasivos">Los pasivos</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>Perro activo</th>
-<th>Perro pasivo</th>
+<th>Miembro de la manada</th>
+<th>Pasivo</th>
 </tr></thead><tbody>
 <tr>
 <td>Te sigue</td>
 <td>Sí</td>
-<td>No, se queda donde está</td>
+<td>No, se queda por la zona donde lo dejaste</td>
 </tr>
 <tr>
 <td>Siente hambre y sed</td>
 <td>Sí</td>
-<td>No, y no lo acumula para después</td>
+<td>No, queda en pausa</td>
 </tr>
 <tr>
 <td>Come del cuenco</td>
 <td>Sí</td>
-<td>No, y no lo necesita</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Pierde lealtad solo</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Sí, si está cerca</td>
 </tr>
 </tbody></table></div>
-<p>Para cambiar, clic derecho en el perro → <strong><span class="ig">Seleccionar</span></strong>. El menú del perro pasivo solo muestra lo que funciona en él.</p>
+<p>El pasivo no necesita el cuenco. Su menú solo muestra lo que funciona en él.</p>
 <h3 id="la-pestaña-mis-compañeros-el-registro">La pestaña "Mis Compañeros": el registro</h3>
 <p>Lista todos los perros vinculados a ti, con avatar, nombre, raza, sexo, habilidades y el estado actual:</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>Qué significa</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>En la manada</strong></td>
+<td>Está en tu manada</td>
+</tr>
+<tr>
 <td><strong>Activo</strong></td>
-<td>Es el perro que estás usando</td>
+<td>Es el perro que estás usando, con la manada desactivada</td>
 </tr>
 <tr>
 <td><strong>Cerca</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Nunca te acercaste a él después de vincularlo</td>
 </tr>
 </tbody></table></div>
-<p>Tres botones por perro: <strong>Traer</strong> | <strong>Estado</strong> | <strong>Seleccionar</strong>.</p>
+<p>Tres botones por perro: <strong>Traer</strong> | <strong>Estado</strong> | <strong>Seleccionar</strong>. En un miembro de la manada, el tercero pasa a ser <strong>Deseleccionar</strong>, que funciona aunque esté fuera de alcance. Con la manada completa, <strong>Seleccionar</strong> queda deshabilitado y al pasar el ratón te da el motivo en rojo.</p>
 <p><strong>Traer</strong> en un perro cercano es un teletransporte simple. En un perro lejano pide confirmación (<em><span class="ig">¿Llamar a Caramelo Rex desde lejos? Tu silbido fuerte atraerá zombis.</span></em>) y hace que el perro reaparezca con habilidades, genes, nombre y alforja.</p>
 <p>Cada perro tiene un tiempo de espera de 2 horas de juego. Dentro de él: <em><span class="ig">Caramelo Rex fue llamado hace poco, espera un momento antes de volver a llamarlo.</span></em></p>
 <blockquote class="quote">Cuando un perro desaparece, el mod avisa: <em><span class="ig">¡Caramelo Rex ha desaparecido! Abre Mis Compañeros (botón de la pata) para llamarlo.</span></em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>Acciones:</strong> Traer | Renombrar | Liberar</li>
 </ul>
 <p>Dentro de un vehículo, todo lo que exige al perro en el mundo queda deshabilitado (<em><span class="ig">No disponible mientras conduces; tu compañero viaja contigo.</span></em>) y la línea de acciones pasa a ser <strong>Alimentar | Renombrar | Dar agua</strong>.</p>
+<h3 id="pestaña-manada">Pestaña "Manada"</h3>
+<p>Solo aparece con la opción <strong><span class="ig">Manada de compañeros</span></strong> activada, incluso en la ventana abierta sin perro.</p>
+<ul>
+<li>Arriba, las plazas, como <strong><span class="ig">Plazas 2/3</span></strong>, y el nivel de la siguiente. A la derecha, el botón <strong><span class="ig">Panel de la manada: activado</span></strong> o <strong><span class="ig">Panel de la manada: desactivado</span></strong> muestra u oculta el <a href="#el-panel-de-la-manada">panel de la manada</a>. Con menos de 2 en la manada el panel no aparece, y el botón lo avisa al pasar el ratón.</li>
+<li><strong><span class="ig">Bonificaciones disponibles en la manada</span>:</strong> un icono por cada raza de la manada que tiene moodle, igual al moodle de la pantalla. El activo tiene un anillo dorado alrededor y a su lado la línea <strong><span class="ig">Activo: Valentía (Rex)</span></strong>. Un icono apagado es una raza cuyo animal no está cerca, sano, leal y bien cuidado ahora. Hacer clic en un icono elige esa bonificación. Al pasar el ratón ves el nombre, el efecto, quién la da y, después de un cambio, cuántos minutos faltan para el siguiente. Desaparece con los moodles de raza desactivados en el sandbox.</li>
+<li>Una línea por miembro, con foto, nombre, raza, barras de salud, hambre, sed y estrés y el estado. El foco tiene el nombre en dorado. Sin nadie en la manada, la lista dice cómo llamar a uno.</li>
+</ul>
+<p>Los botones valen para el miembro seleccionado: <strong>Poner el foco en</strong>, <strong>Estado</strong> y <strong>Deseleccionar</strong>. Al abrir la pestaña, el foco ya viene seleccionado. Para llamar a un animal a la manada, usa el clic derecho en él o la pestaña <strong>Mis Compañeros</strong>.</p>
 <h3 id="pestaña-mis-compañeros">Pestaña "Mis Compañeros"</h3>
-<p>Mira <a href="#18-varios-perros-a-la-vez">Varios perros a la vez</a>.</p>
+<p>El registro de todos tus animales, incluso los lejanos y los perdidos, con <strong>Traer</strong>. Mira <a href="#18-varios-perros-a-la-vez">Varios perros a la vez</a>.</p>
 <h3 id="pestaña-ajustes">Pestaña "Ajustes"</h3>
 <p>Estas opciones son por jugador y no afectan a nadie más en el servidor:</p>
 <ul>
-<li><strong>Interfaz:</strong> <span class="ig">Textos de estado: activados/desactivados</span> (los avisos flotantes sobre la cabeza del perro), <span class="ig">Icono de ánimo: activado/desactivado</span> (los moodles de perro) y <span class="ig">Nombre de la mascota: activado/desactivado</span> (el nombre sobre el perro y el <span class="ig">Dueño: Fulano</span> de los demás).</li>
+<li><strong>Interfaz:</strong> <span class="ig">Textos de estado: activados/desactivados</span> (los avisos flotantes sobre la cabeza del perro), <span class="ig">Icono de ánimo: activado/desactivado</span> (los moodles de perro) y <span class="ig">Nombre de la mascota: activado/desactivado</span> (el nombre sobre el perro y el <span class="ig">Dueño: Fulano</span> de los demás). Justo debajo están <span class="ig">Teclas de órdenes: toda la manada/solo el animal en foco</span> y <span class="ig">Panel de la manada: activado/desactivado</span>, explicados en <a href="#18-varios-perros-a-la-vez">Varios perros a la vez</a>.</li>
 <li><strong>Sonido:</strong> volumen general, silenciar, y deslizadores aparte para <strong>Ladridos</strong>, <strong>Efectos</strong> y <strong>Ambiente</strong>.</li>
 <li><strong>Alimentación automática:</strong> el deslizador <span class="ig">Come cuando el hambre/sed alcanza</span>.</li>
-<li><strong>Atajos de teclado:</strong> las 16 acciones, con <strong>Reasignar</strong> y <strong>Borrar</strong>.</li>
+<li><strong>Atajos de teclado:</strong> las 18 acciones, con <strong>Reasignar</strong> y <strong>Borrar</strong>.</li>
 </ul>
 <blockquote class="quote">Si los ladridos molestan, el deslizador de <strong>Ladridos</strong> baja solo eso, sin apagar ninguna mecánica.</blockquote>
 <h2 id="20-lo-que-aparece-en-pantalla">20. Lo que aparece en pantalla</h2>
 <h3 id="moodles-de-perro">Moodles de perro</h3>
-<p>Los moodles de perro quedan a la izquierda de la columna normal de moodles del juego. Cada raza tiene el suyo. Detalle completo en el <a href="breeds.html" class="xlink">manual de razas</a>.</p>
+<p>Los moodles de perro quedan a la izquierda de la columna normal de moodles del juego. Cada raza tiene el suyo. Detalle completo en el <a href="breeds.html" class="xlink">manual de razas</a>. Con la manada, solo un moodle de raza está activo a la vez; mira <a href="#una-bonificación-de-raza-a-la-vez">Una bonificación de raza a la vez</a>.</p>
 <p>Los que puede dar cualquier perro:</p>
 <div class="tw"><table><thead><tr>
 <th>Icono</th>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="para-administradores">Para administradores</h3>
 <p>Hay un <strong><span class="ig">Registro de compañeros (admin)</span></strong>: búsqueda por jugador, estado En línea/Desconectado, recuento de perros y botón Actualizar. Hay también un panel de ajuste de rendimiento del servidor en vivo, descrito en la sección <a href="#26-ajuste-fino-del-servidor-admin">26. Ajuste fino del servidor</a>.</p>
 <h2 id="23-opciones-de-sandbox">23. Opciones de sandbox</h2>
-<p>Página <strong><span class="ig">Perros compañeros</span></strong> en los ajustes del mundo. Son 47 opciones.</p>
+<p>Página <strong><span class="ig">Perros compañeros</span></strong> en los ajustes del mundo. Son 53 opciones.</p>
 <blockquote class="quote">En multijugador manda la configuración del servidor: desde el panel de administración el cambio vale al momento, para todo el mundo, y queda guardado. En un jugador esa pantalla solo se abre con el juego en modo debug (<code>-debug</code> en las opciones de inicio de Steam), y ahí también vale al momento. Sin debug, en un jugador, la manera de cambiarlo es empezar un mundo nuevo.</blockquote>
 <h3 id="domesticación-y-aparición">Domesticación y aparición</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Chocar corriendo con el perro te tira, igual que chocar con un zombi. Desactivado, lo atraviesas</td>
 </tr>
 </tbody></table></div>
+<h3 id="manada-de-compañeros">Manada de compañeros</h3>
+<div class="tw"><table><thead><tr>
+<th>Opción</th>
+<th>Por defecto</th>
+<th>Qué hace</th>
+</tr></thead><tbody>
+<tr>
+<td>Manada de compañeros</td>
+<td>Activada</td>
+<td>Más de un compañero contigo a la vez. Desactivada, solo uno</td>
+</tr>
+<tr>
+<td>Tamaño máximo de la manada</td>
+<td>3</td>
+<td>Tope de miembros en la manada, de 1 a 4. En un servidor lleno, lo recomendado es 2</td>
+</tr>
+<tr>
+<td>Niveles de Cuidado de animales por plaza</td>
+<td>2</td>
+<td>Una plaza en el nivel 0 y otra más cada tantos niveles. 0 quita el requisito de habilidad</td>
+</tr>
+<tr>
+<td>Vínculos entre miembros de la manada</td>
+<td>Activada</td>
+<td>Afinidad, referencia y luto</td>
+</tr>
+<tr>
+<td>Celos</td>
+<td>Activada</td>
+<td>El miembro necesitado que ve a otro recibir comida o caricias se estresa y viene hacia ti</td>
+</tr>
+<tr>
+<td>La manada necesita asientos</td>
+<td>Desactivada</td>
+<td>Activada, solo sube al vehículo quien encuentra asiento libre; un remolque enganchado suma 4</td>
+</tr>
+</tbody></table></div>
 <h3 id="habilidades-y-actividades">Habilidades y actividades</h3>
 <div class="tw"><table><thead><tr>
 <th>Opción</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong><span class="ig">Mi perro murió.</span></strong> Un perro muerto no vuelve. El hambre, la sed y la enfermedad sin tratar solo matan con la opción de sandbox <strong><span class="ig">Las enfermedades y el descuido pueden matar</span></strong> activada; por defecto viene desactivada y la vida se para en el 10%. Las alforjas y la carga se quedan en el suelo donde cayó.</p>
 <p><strong><span class="ig">Mi capacidad de carga cambió después de instalar el mod.</span></strong> Companion Dogs no toca tu peso máximo. En servidor hay un detalle del juego base: tu capacidad se queda clavada en un valor bajo, ignorando la Fuerza, hasta que el personaje recibe el primer daño.</p>
 <p><strong><span class="ig">No encuentro regaliz, astrágalo, nogal negro ni geranio rosa.</span></strong> Cada hierba nueva solo crece en algunos meses y terrenos. El regaliz y el astrágalo salen de agosto a noviembre, en Vegetación y Tierra de cultivo; el nogal negro de septiembre a noviembre, en el bosque; el geranio rosa de mayo a septiembre, en el césped de la ciudad y de los parques de caravanas. Fuera de eso, busca en el botín. La tabla completa está en <a href="#dónde-encontrar-cada-hierba">Dónde encontrar cada hierba</a>.</p>
+<p><strong><span class="ig">No puedo entrar al servidor después de actualizar.</span></strong> Si el mensaje es <em><span class="ig">File doesn't match the one on the server</span></em>, u otro que empiece por <em><span class="ig">File doesn't</span></em>, tus mods y los del servidor están en versiones distintas. El juego no traduce ese mensaje. Casi siempre uno de los dos, el servidor o tú, sigue en la versión anterior del mod: cierra el juego, deja que Steam termine la descarga y, si tú alojas la partida, reinicia el servidor cuando el mod se haya actualizado en él. Comprueba también que no haya una copia del mod en la carpeta <code>Zomboid\mods</code> junto a la suscrita. El archivo que cita el mensaje casi nunca es el culpable: es solo donde el juego notó la diferencia.</p>
 <h2 id="25-quitar-el-mod-de-una-partida-lee-antes">25. Quitar el mod de una partida (LEE ANTES)</h2>
 <p><strong>Sacar Companion Dogs de una partida que tiene perros hace desaparecer animales que no son del mod</strong>: el ganado del corral, las gallinas, lo que haya en esa región del mapa. Así es como Project Zomboid guarda a los animales, y el mod no puede defenderse una vez que lo quitas.</p>
 <h3 id="por-qué-pasa">Por qué pasa</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Desuscribirse solo del Rottweiler, el Doberman, el Labrador, el Carlino (o de cualquier otro) y seguir jugando con el mod base causa el mismo problema, porque los perros de esa raza siguen grabados en la partida.</p>
 <h3 id="si-los-animales-ya-desaparecieron">Si los animales ya desaparecieron</h3>
 <p><strong>Reinstala el mod ahora, antes de seguir jugando o de guardar.</strong> Lo más probable es que los animales vuelvan. Después de que el juego guarde encima, el archivo está perdido y no hay copia de seguridad.</p>
-<p>Si lo que volvió al estado original fueron los muebles y el botín de una zona, como una casa entera, la causa es un cuenco que quedó en el suelo. Ese trozo del mapa tiene copia: el juego guarda el archivo que falló en la carpeta <code>blam</code> de la partida, junto a un <code>_error.txt</code>. Con el juego cerrado y el mod activado de nuevo, haz una copia de la carpeta <code>map</code> de la partida y copia <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> encima de <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Lo que cambiaste en esa zona después del reinicio se pierde.</p>
+<p>Si un trozo del mapa, como una casa entera, desapareció o ya no aparece, la causa es un cuenco que quedó en el suelo. Desde la versión 42.23 del juego, ese trozo se queda sin cargar, y quien estaba encima es llevado a un lado. No se ha perdido nada: cierra el juego, activa el mod de nuevo y la zona vuelve a estar como estaba.</p>
+<p>Si esto pasó antes de la 42.23, el juego rehízo el trozo desde cero, con los muebles y el botín del principio. Todavía se puede recuperar: el juego guarda el archivo que falló en la carpeta <code>blam</code> de la partida, junto a un <code>_error.txt</code>. Con el juego cerrado y el mod activado de nuevo, haz una copia de la carpeta <code>map</code> de la partida y copia <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> encima de <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Lo que cambiaste en esa zona después del reinicio se pierde.</p>
 <h3 id="cómo-quitarlo-con-seguridad">Cómo quitarlo con seguridad</h3>
 <p>Paso 1: deja todos los addons activados. Comprueba que todo addon de raza que hayas usado en esa partida esté marcado en la lista de mods de esa partida (<strong><span class="ig">CARGAR</span></strong> &gt; la partida &gt; <strong><span class="ig">Elegir mods...</span></strong>). Un addon desactivado ya causa el problema de arriba.</p>
 <p>Paso 2: quítate los perros de encima. Dos formas seguras:</p>

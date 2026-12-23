@@ -440,6 +440,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#식단" data-id="식단">식단</a>
 <a class="s3" href="#태어날-때의-성별" data-id="태어날-때의-성별">태어날 때의 성별</a>
 <a class="s3" href="#적대적-품종-aggression" data-id="적대적-품종-aggression">적대적 품종: aggression</a>
+<a class="s3" href="#pack-블록" data-id="pack-블록">pack 블록</a>
 </div>
 </div>
 <div class="grp">
@@ -464,10 +465,15 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 </div>
 <div class="grp">
 <a class="s2" href="#10-품종-무들" data-id="10-품종-무들">10. 품종 무들</a>
+<div class="sub">
+<a class="s3" href="#주인을-위한-경험치-보너스" data-id="주인을-위한-경험치-보너스">주인을 위한 경험치 보너스</a>
+<a class="s3" href="#설정-탭의-옵션" data-id="설정-탭의-옵션">설정 탭의 옵션</a>
+</div>
 </div>
 <div class="grp">
 <a class="s2" href="#11-훅" data-id="11-훅">11. 훅</a>
 <div class="sub">
+<a class="s3" href="#무리" data-id="무리">무리</a>
 <a class="s3" href="#npc-모드" data-id="npc-모드">NPC 모드</a>
 </div>
 </div>
@@ -737,6 +743,11 @@ if not (CD and CD.registerBreed and (CD.API_VERSION or 0) &gt;= 3) then return e
 <td><code>true</code> 또는 테이블. 주인이 없고 한 번도 길들여진 적 없는 그 품종의 성체가 모두 플레이어를 공격합니다(API 12). 아래 "적대적 품종"을 보세요.</td>
 </tr>
 <tr>
+<td><code>pack</code></td>
+<td>꺼짐</td>
+<td>주인의 무리 안에서 동물이 어떻게 행동하는지(API 15). 아래 "pack 블록"을 보세요.</td>
+</tr>
+<tr>
 <td><code>downedAnim</code></td>
 <td>false</td>
 <td>모델에 <code>Rac_DownedLie</code>, <code>Rac_DownedRest</code>, <code>Rac_DownedUp</code>이 있을 때 true. 그러면 쓰러진 적대적 동물이 이 클립으로 누워서 숨을 쉽니다. 없으면 <code>Rac_Dead</code>로 눕습니다.</td>
@@ -1000,6 +1011,54 @@ sterileMale = true,</code></pre>
 <p>늑대처럼, 세 동물 타입 모두에 동작 헬퍼 다음에 <code>canThump = false</code>를 넣으세요. 엔진은 기본으로 이 값을 켜 두고, 그러면 공격받은 동물, 몹시 배고프거나 목마른 동물, 스트레스가 심한 동물이 문과 창문을 두드리며, 몹시 배고프거나 목마른 동물은 그 사이로 경로를 잡습니다. 그래서 닫힌 문이 추격을 끝내지 못할 수 있습니다.</p>
 <p>모든 필드는 품종이 등록될 때 검사되고, 문제마다 여러분의 품종 키가 붙은 줄이 로그에 찍힙니다. 범위 밖의 값은 기본값으로 떨어지고, 백분율로 적은 확률(<code>warnChance = 40</code>)에는 0.4를 뜻한 것이라는 힌트가 붙습니다. 모르는 키는 버려지고, 그 줄이 유효한 키를 나열합니다. <code>true</code>도 <code>false</code>도 테이블도 아닌 값이면 품종은 온순하게 남습니다.</p>
 <p>API 12보다 낡은 베이스는 이 필드를 무시하고, 품종은 온순하게 남습니다.</p>
+<h3 id="pack-블록">pack 블록</h3>
+<p>API 15부터 플레이어는 동반자 여러 마리를 한꺼번에 데리고 나갈 수 있습니다. 이것이 무리입니다. 선택 사항인 <code>pack</code> 테이블은 여러분의 동물이 무리 안에서 어떻게 행동하는지 정합니다:</p>
+<pre><code>CD.registerBreed({ ...,
+    pack = { role = "none", avoidFights = true, followSlack = 1, hunts = true },
+})</code></pre>
+<p>이것은 고양이의 블록입니다. 모든 필드는 선택 사항입니다:</p>
+<div class="tw"><table><thead><tr>
+<th>필드</th>
+<th>값</th>
+<th>하는 일</th>
+</tr></thead><tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>"catch"</code>, <code>"bay"</code>, <code>"none"</code></td>
+<td>무리 싸움에서 맡는 역할. <code>"catch"</code>는 물고, <code>"bay"</code>는 좀비를 견제만 하며, <code>"none"</code>은 빠져 있습니다. 없으면 전투 스킬이 있는 품종은 <code>"catch"</code>, 없는 품종은 <code>"none"</code>입니다.</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>"ground"</code>, <code>"carried"</code></td>
+<td><code>"carried"</code>는 작은 동물용입니다. 따라와 상태에서 주인이 걷고 동물이 4칸 이상 뒤처지면, 월드에서 빠져 주인과 함께 이동합니다. 차 안의 개와 같습니다. 주인이 8초 동안 멈추면 땅으로 돌아옵니다. 무리 패널에는 안겨 있음으로 나옵니다. 없으면 <code>"ground"</code>입니다.</td>
+</tr>
+<tr>
+<td><code>hunts</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>prey</code>를 설정한 품종의 포식자입니다.</td>
+</tr>
+<tr>
+<td><code>prey</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>hunts</code>를 설정한 품종의 먹잇감입니다. 포식자와 먹잇감은 친밀도 0에서 시작하고, 친밀도가 30 미만인 동안 먹잇감은 포식자 가까이에서 보내는 게임 시간 10분마다 스트레스를 받습니다.</td>
+</tr>
+<tr>
+<td><code>avoidFights</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>자신이나 주인에게서 6칸 안에 좀비가 있으면 주인 뒤로 물러났다가 평소의 따라오기로 돌아옵니다.</td>
+</tr>
+<tr>
+<td><code>jealousy</code></td>
+<td>0에서 1</td>
+<td>느끼는 질투의 정도. 없으면 1입니다. 골든과 래브라도는 0.2를 씁니다.</td>
+</tr>
+<tr>
+<td><code>followSlack</code></td>
+<td>0에서 4</td>
+<td>따라올 때 주인 뒤에 두는 칸 수로, 플레이어 자신의 설정에 더해집니다.</td>
+</tr>
+</tbody></table></div>
+<p>잘못된 필드는 이름을 밝힌 줄을 로그에 남기고 버려지며, 품종은 그대로 등록됩니다. 베이스는 <code>CD.validateBreedPack(def)</code>로 같은 검사를 합니다. API 15보다 오래된 베이스는 이 블록을 무시하므로 따로 가드를 둘 필요가 없습니다.</p>
 <h2 id="6-시스템-하나를-통째로-끄기">6. 시스템 하나를 통째로 끄기</h2>
 <p>스킬 다섯 개가 곧 시스템 다섯 개입니다.</p>
 <div class="tw"><table><thead><tr>
@@ -1278,10 +1337,38 @@ end)</code></pre>
     end,
 }</code></pre>
 <p><code>condition</code>은 단계를 돌려주고, 안 보일 때는 0을 돌려줍니다. <code>apply</code>는 지난 호출 이후의 게임 내 분을 받으므로, 효과에 <code>elapsedMin</code>을 곱하세요.</p>
+<p>설명은 <code>&lt;br&gt;</code>로 줄을 나눌 수 있고, 말풍선은 그 줄에 맞춰 커집니다.</p>
 <p>사라지는 대신 상태가 바뀌는 무들에는 선택 필드가 세 개 있습니다. <code>tintFor(dog)</code>는 배경색을 r, g, b로 돌려주고, nil이면 <code>tintR</code>/<code>tintG</code>/<code>tintB</code>를 그대로 씁니다. <code>nameText(player)</code>와 <code>descText(player)</code>는 말풍선 글을 돌려주고, nil이면 <code>nameKey</code>와 <code>descKey</code>의 글을 그대로 씁니다. 그레이트 데인은 돌진 무들에 이 셋을 써서, 재충전 중에는 노란색이 되고 남은 분을 보여 줍니다.</p>
 <p>아이콘은 32픽셀부터 128픽셀까지 여섯 크기로 실으세요. 인터페이스가 플레이어의 배율에 따라 크기를 고르고, 없는 크기는 빈 사각형으로 나옵니다. 아이콘은 바닐라 무들 사이가 아니라 모드 자체의 줄에 나타납니다.</p>
+<p>무리가 켜져 있으면 베이스는 품종 무들을 한 번에 하나만 활성으로 둡니다. 주인이 무리 탭에서 고른 품종, 없으면 초점 동물의 품종, 그것도 없으면 처음으로 쓸 수 있는 품종입니다. 나머지는 표시되지 않고 그 <code>apply</code>도 돌지 않으며, 여러분의 무들이 이렇게 꺼지면 <code>onDeactivate</code>가 돕니다. <code>breed</code>가 없는 무들은 영향을 받지 않습니다. 애드온은 바꿀 것이 없습니다. 위처럼 <code>breed</code>에 여러분의 품종 키를 넣어 두면, 무리 탭에도 아이콘이 나와 주인이 고를 수 있습니다.</p>
+<h3 id="주인을-위한-경험치-보너스">주인을 위한 경험치 보너스</h3>
+<p>API 14부터 무들은 주인이 몇몇 스킬을 더 빨리 배우게 할 수 있습니다. 골든 리트리버와 허스키가 그렇게 합니다. 서버가 알 수 있도록 보너스는 shared 파일에서 등록하세요:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.registerOwnerXPBoost("shadowsense", {
+        breed = "pug",
+        perks = function() return { Perks.Sneak, Perks.Lightfoot } end,
+        mult = function() return 1.2 end,
+    })
+end</code></pre>
+<p>그러면 무들은 그것을 켜고 끄기만 합니다:</p>
+<pre><code>apply = function(player, dog, elapsedMin)
+    CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", true)
+end,
+onDeactivate = function(player)
+    if player then
+        CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", false)
+    end
+end,</code></pre>
+<p>서버는 무들이 떠 있는 동안, 그리고 그 품종의 활성 반려견이 있을 때만 보너스를 추가 경험치로 줍니다. 무리가 켜져 있으면 한 품종의 보너스를 켜면 다른 품종의 보너스는 꺼집니다. 캐릭터에는 아무것도 쓰지 않으므로, 보너스는 개가 떠날 때, 세이브를 불러올 때, 애드온을 뺄 때 끝납니다. 스킬 책도 같은 배율 칸을 쓰며, 높은 쪽이 이기고 둘은 겹치지 않습니다. <code>perks</code>가 함수인 이유는 베이스가 로드할 때가 아니라 게임 중에 읽기 때문입니다.</p>
+<p>예전 버전의 애드온이 <code>addXpMultiplier</code>로 보너스를 캐릭터에 썼다면 <code>legacy = true</code>를 더하세요. 그러면 베이스가 캐릭터마다 한 번, 여러분이 나열한 스킬에서만, 여러분의 배율까지만 그 항목을 지웁니다.</p>
+<h3 id="설정-탭의-옵션">설정 탭의 옵션</h3>
+<p>API 14부터 애드온은 설정 탭의 "반려동물 이름" 아래에 자기만의 켜기/끄기 버튼을 둘 수 있습니다. 선택은 컴퓨터마다 따로이고 다른 설정과 함께 저장됩니다. client 파일에서 등록하세요:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.Settings.registerToggle({ id = "pugShadow", onKey = "IGUI_PD_PugShadowOn", offKey = "IGUI_PD_PugShadowOff" })
+end</code></pre>
+<p>쓰는 곳에서 <code>CD.Settings.getToggle("pugShadow")</code>로 읽으세요. id에는 글자, 숫자, <code>_</code>를 쓸 수 있습니다. <code>default = false</code>이면 꺼진 상태로 시작합니다. 텍스트 키 두 개는 여러분의 것이며, 애드온이 담는 모든 언어로 넣어야 합니다. 말리누아는 이것으로 냄새 화살표를 숨깁니다.</p>
 <h2 id="11-훅">11. 훅</h2>
-<p>베이스가 서버에서 호출하는 함수 목록 둘입니다. shared 파일에서 덧붙이세요.</p>
+<p>베이스가 서버에서 호출하는 함수 목록입니다. shared 파일에서 덧붙이세요.</p>
 <p>API 2부터 있는 <code>CD.onHuntDelivered</code>는 동물이 사냥감을 주인 발치에 내려놓은 직후에 호출됩니다.</p>
 <pre><code>CD.onHuntDelivered[#CD.onHuntDelivered + 1] = function(animal, owner)
     -- server side, so this is the right place to write mod data
@@ -1293,30 +1380,76 @@ end</code></pre>
 <p>유지 관리는 주기마다 값을 다시 계산해 덮어쓰므로, 바깥에서 쓴 것은 다음 틱에 사라집니다. 더위나 추위나 비처럼 환경에서 오는 조건에는 이 훅을 쓰세요.</p>
 <p>멀티플레이에서 클라이언트는 모드 데이터를 절대 쓰지 않습니다. 클라이언트 쪽에서 쓴 값은 다음 동기화에 서버의 사본을 덮어쓰고, 증상은 몇 분 뒤 상관없는 곳에서 나타납니다. 그 일은 서버 파일에서 하거나 이 훅 안에서 하세요.</p>
 <p><strong>SERVER TUNING</strong> 패널의 숫자들은 평범한 <code>CD.*</code> 상수이고, 애드온은 로드 시점에 shared나 server 파일에서 하나를 대입할 수 있습니다. API 9부터 패널은 서버가 로드를 마친 시점에 유효한 값을 그 조절값의 기본값으로 삼습니다. 관리자가 덮어쓸 때까지 유지되고, 리셋 버튼은 그 값으로 돌아가며, 패널도 그것을 기본값으로 보여 줍니다. 더 오래된 베이스에서는 패널이 부팅할 때마다 출고값을 다시 써 넣었습니다. 로드 시점에 대입하고 나중의 이벤트에서는 하지 마세요. 그러지 않으면 어느 조절값이든 다음에 바뀌는 순간 출고값으로 돌아갑니다.</p>
+<h3 id="무리">무리</h3>
+<p>API 15부터 베이스는 무리를 다른 모드에 공개합니다. 다음 읽기 함수는 서버와 클라이언트 양쪽에서 작동합니다:</p>
+<div class="tw"><table><thead><tr>
+<th>함수</th>
+<th>돌려주는 것</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CD.packOf(player)</code></td>
+<td>플레이어 무리의 토큰, 작은 것부터, 복사본으로</td>
+</tr>
+<tr>
+<td><code>CD.packFocusOf(player)</code></td>
+<td>초점 동물의 토큰, 무리가 비어 있으면 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>CD.packRole(animal)</code></td>
+<td>서버가 그 구성원에게 물게 하거나 견제하게 하는 동안은 <code>"catch"</code> 또는 <code>"bay"</code>, 아니면 품종의 역할. 클라이언트에서는 항상 품종의 역할입니다.</td>
+</tr>
+</tbody></table></div>
+<p>토큰은 베이스가 플레이어의 동반자마다 붙이는 번호로, <code>CD.data(animal).companionToken</code>에 있는 그것입니다.</p>
+<p>서버에서 호출되는 훅 목록 둘:</p>
+<pre><code>CD.onPackChanged[#CD.onPackChanged + 1] = function(player, tokens)
+    -- the player's pack gained or lost a member; tokens is the new list
+end
+
+CD.onPackRole[#CD.onPackRole + 1] = function(animal, role, owner)
+    -- role is "catch", "bay", or nil when the member leaves the fight
+end</code></pre>
+<p><code>onPackChanged</code>는 온라인 플레이어 모두의 무리를 1초에 한 번 비교하는 검사에서 나옵니다. 변화는 1초 안에 나타나고, 방금 들어온 플레이어를 처음 볼 때는 변화로 치지 않습니다.</p>
+<p><code>CD.packImport(player, tokens)</code>는 플레이어가 이미 가진 동반자를 서버에서 무리에 넣습니다. 토큰마다 빈자리가 있는 동안, 그리고 그 플레이어의 동반자일 때만 들어갑니다. 들어간 수를 돌려줍니다. 샌드박스에서 무리가 꺼져 있으면 아무것도 하지 않고 0을 돌려줍니다.</p>
+<p>자기만의 무리가 있는 모드는 설치되어 있는 동안 베이스의 무리를 끌 수 있으므로, 플레이어가 샌드박스를 바꿀 필요가 없습니다. 서버와 클라이언트 양쪽에서 돌도록 shared 파일에서 호출하세요:</p>
+<pre><code>if CompanionDogs and CompanionDogs.packTakeover then
+    CompanionDogs.packTakeover("MyPackMod")
+end</code></pre>
+<p>효과는 <strong>"동료 무리"</strong> 옵션을 끈 것과 같습니다. 활성 동물은 하나이고 <strong>선택</strong>과 <strong>선택 해제</strong>가 있으며, <strong>무리</strong> 탭도 무리 패널도 없고, <code>CD.packImport</code>는 0을 돌려줍니다. 이미 구성원이 둘 이상이던 플레이어라면 남는 구성원은 무리에서 빠져 비활성 동반자로 남습니다. 잃는 것은 없습니다.</p>
+<p>첫 번째 인수는 여러분 모드의 id입니다. 비어 있지 않은 문자열이 아니면 거부되고 호출은 <code>false</code>를 돌려줍니다. 무리를 돌려주려면 <code>CompanionDogs.packTakeover("MyPackMod", false)</code>를 호출하세요. 어느 모드든 무리를 쥐고 있는 동안 무리는 꺼져 있고, <code>CD.packTakenOver()</code>로 쥐고 있는 모드가 있는지 알 수 있습니다.</p>
 <h3 id="npc-모드">NPC 모드</h3>
-<p>이 부분은 품종 애드온이 아니라 NPC 모드를 위한 것입니다. 어떤 NPC 모드는 사람을 좀비 위에 만들기 때문에, 개는 좀비를 보고 공격합니다. API 13부터 NPC 모드는 <code>CompanionDogs.npcChecks</code> 목록으로 누가 친구인지 개에게 알려 줄 수 있습니다. shared 파일에서 여기에 함수를 덧붙이세요. 그래야 서버와 클라이언트 양쪽에 있습니다.</p>
+<p>이 부분은 품종 애드온이 아니라 NPC 모드를 위한 것입니다. NPC 모드는 사람을 좀비 위에, 또는 <code>setNpc(true)</code>로 표시한 <code>IsoPlayer</code> 위에 만듭니다. API 13부터 NPC 모드는 <code>CompanionDogs.npcChecks</code> 목록으로 누가 친구이고 누가 적인지 개에게 알려 줄 수 있습니다. API 14부터는 이 목록에 <code>IsoPlayer</code> NPC도 넘어옵니다. shared 파일에서 여기에 함수를 덧붙이세요. 그래야 서버와 클라이언트 양쪽에 있습니다:</p>
 <pre><code>CompanionDogs = CompanionDogs or {}
 CompanionDogs.npcChecks = CompanionDogs.npcChecks or {}
 
-table.insert(CompanionDogs.npcChecks, function(zombie, owner)
-    if not zombie:getVariableBoolean("MyModNPC") then return nil end
-    local npc = MyMod.npcOf(zombie)
+table.insert(CompanionDogs.npcChecks, function(body, owner)
+    if not body:getVariableBoolean("MyModNPC") then return nil end
+    local npc = MyMod.npcOf(body)
     if not npc then return nil end
     if not owner then return true end
     return not MyMod.isHostileTo(npc, owner)
 end)</code></pre>
-<p>함수는 좀비와 개의 주인을 받고, 세 가지 대답 중 하나를 돌려줍니다.</p>
+<p>함수는 NPC의 몸과 개의 주인을 받고, 세 가지 대답 중 하나를 돌려줍니다:</p>
 <ul>
 <li><code>true</code>: 친구. 개가 건드리지 않습니다.</li>
-<li><code>false</code>: 적대. 개가 여느 좀비처럼 싸웁니다.</li>
-<li><code>nil</code>: 여러분의 NPC가 아님. 개는 평소 규칙대로 갑니다.</li>
+<li><code>false</code>: 적대. 개는 좀비 NPC와 여느 좀비처럼 싸웁니다. <code>IsoPlayer</code> NPC는 주인을 노리는 것으로 치므로, 개는 주인을 노리는 좀비를 공격할 때 그것을 공격합니다. <strong>자동 보호</strong>가 켜져 있을 때, 경계/수비 모드일 때, 공격 명령일 때입니다. 무는 것은 들개가 무는 것처럼 몸에 상처를 입힙니다.</li>
+<li><code>nil</code>: 여러분의 NPC가 아님. 좀비에게는 개의 평소 규칙이 적용됩니다. <code>IsoPlayer</code> NPC는 내버려 둡니다.</li>
 </ul>
-<p><code>nil</code>이 아닌 첫 대답이 결정합니다. 개는 대상을 고를 때와 이미 가진 대상을 확인할 때마다 묻습니다. 그래서 전투, 보초, 돌진, 공격 명령이 모두 여기에 걸립니다.</p>
+<p><code>nil</code>이 아닌 첫 대답이 결정합니다. 개는 대상을 고를 때와 이미 가진 대상을 확인할 때마다 묻습니다. 그래서 전투, 보초, 공격 명령이 모두 여기에 걸립니다. 돌진은 좀비만 넘어뜨립니다.</p>
 <p>첫 두 줄은 여러분의 모드가 Companion Dogs보다 먼저 로드될 때 목록을 만듭니다. Companion Dogs가 설치되어 있지 않으면 아무도 목록을 읽지 않고 아무것도 깨지지 않으므로, 버전 가드는 없습니다.</p>
 <p>주인이 오프라인이면 <code>owner</code>는 <code>nil</code>입니다. 주인이 곁에 없는 개에게 여러분의 NPC가 무엇인지 정하세요. 클라이언트에서 <code>owner</code>는 로컬 플레이어입니다.</p>
-<p>함수는 개 근처의 모든 좀비에 대해 1초에 여러 번 돕니다. 가볍게 유지하세요. 여러분 자신의 변수나 필드를 먼저 검사하고, <code>getModData()</code>는 그다음에만 부르세요. 그것은 건드리는 모든 좀비에 테이블을 하나씩 만듭니다.</p>
-<p>데디케이티드 서버에서 엔진은 좀비에 대한 <code>setVariable</code>을 무시하므로, 여러분의 모드가 설정한 변수는 서버에 없습니다. 여러분의 모드가 서버에서 돈다면, 서버가 들고 있는 것으로 NPC를 알아보세요. 서버에서 쓴 모드 데이터나, 좀비를 키로 삼은 여러분 자신의 테이블 같은 것입니다.</p>
-<p>개가 여러분의 NPC 전부를 내버려 두기만 하면 되고, 그것도 싱글플레이에서만이라면 코드 없는 방법이 있습니다. <code>setVariable</code>로 몸에 <code>NoZombieHandling</code>을 true로 설정하세요. 다른 모드도 같은 변수를 읽습니다. 위의 서버 한계가 그대로 있고, 개가 여러분의 적대적 NPC도 무시합니다.</p>
+<p>함수는 개 근처의 모든 좀비와 모든 <code>IsoPlayer</code> NPC에 대해 1초에 여러 번 돕니다. 가볍게 유지하세요. 여러분 자신의 변수나 필드를 먼저 검사하고, <code>getModData()</code>는 그다음에만 부르세요. 그것은 건드리는 모든 몸에 테이블을 하나씩 만듭니다.</p>
+<p>데디케이티드 서버에서 엔진은 좀비에 대한 <code>setVariable</code>을 무시하므로, 여러분의 모드가 설정한 변수는 서버에 없습니다. 여러분의 모드가 서버에서 돈다면, 서버가 들고 있는 것으로 NPC를 알아보세요. 서버에서 쓴 모드 데이터나, 몸을 키로 삼은 여러분 자신의 테이블 같은 것입니다.</p>
+<p>개가 여러분의 좀비 NPC 전부를 내버려 두기만 하면 되고, 그것도 싱글플레이에서만이라면 코드 없는 방법이 있습니다. <code>setVariable</code>로 몸에 <code>NoZombieHandling</code>을 true로 설정하세요. 다른 모드도 같은 변수를 읽습니다. 위의 서버 한계가 그대로 있고, 개가 여러분의 적대적 NPC도 무시합니다.</p>
+<p>들개와 늑대는 플레이어를 노립니다. API 14부터는 <code>CompanionDogs.npcSources</code>에 나열한 <code>IsoPlayer</code> NPC도 노립니다. 거기 있는 함수는 각각 여러분의 NPC를 담은 Lua 배열이나 <code>nil</code>을 돌려줍니다:</p>
+<pre><code>CompanionDogs = CompanionDogs or {}
+CompanionDogs.npcSources = CompanionDogs.npcSources or {}
+
+table.insert(CompanionDogs.npcSources, function()
+    return MyMod.activeBodies()
+end)</code></pre>
+<p>베이스는 이것을 서버에서, 또는 싱글플레이에서 1초에 두 번 호출하며, 들개나 늑대가 로드되어 있는 동안만 호출합니다. 죽었거나, 월드 밖에 있거나, <code>isNpc()</code>가 true인 <code>IsoPlayer</code>가 아닌 몸은 건너뜁니다. 목록의 NPC는 플레이어처럼 발견되고, 쫓기고, 물립니다. 들개는 <code>npcChecks</code>에 묻지 않습니다. 목록의 NPC는 모두 들개의 먹잇감입니다.</p>
+<p>서버에서는 두 목록의 개 쪽이 서버에서 돌기 때문에, NPC는 서버에 <code>IsoPlayer</code>로 있어야 합니다. 물렸을 때의 비틀거림, 넘어짐, 비명은 피해자의 클라이언트로 가므로, 서버에만 있는 NPC는 그것들 없이 상처만 입습니다.</p>
+<p><code>IsoPlayer</code> NPC는 개의 주인이 되지 않고, 주인으로 치지도 않습니다.</p>
 <h2 id="12-번역-키">12. 번역 키</h2>
 <p>언어 폴더마다 <code>IG_UI.json</code> 하나씩을 <code>media/lua/shared/Translate/&lt;LANG&gt;/</code> 아래에 실으세요. 베이스는 열네 개를 싣습니다. EN, PTBR, CH, CN, DE, ES, FR, IT, JP, KO, RU, TH, UA, VI.</p>
 <p>품종에 필요한 키입니다.</p>
@@ -1463,6 +1596,10 @@ end)</code></pre>
 <tr>
 <td><strong>"전투를 껐는데도 좀비와 싸웠다."</strong></td>
 <td>돌아가고 있는 베이스가 API 5보다 낡았습니다. 그 베이스는 이 필드를 몰라서 무시합니다. 가드가 필드 없이 로드되게 두지 말고 그런 베이스에서 막아야 합니다.</td>
+</tr>
+<tr>
+<td><strong>"개를 바꾼 뒤에도, 다시 불러온 뒤에도 경험치 보너스가 남아요."</strong></td>
+<td>무들이 <code>addXpMultiplier</code>를 호출합니다. 이것은 캐릭터의 세이브에 쓰여 개와 애드온보다 오래 남고, 데디케이티드 서버에서는 아무것도 하지 않습니다. <code>CD.registerOwnerXPBoost</code>와 <code>CD.setOwnerXP</code>를 쓰세요.</td>
 </tr>
 </tbody></table></div>
 <hr>

@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-mehrere-hunde-gleichzeitig" data-id="18-mehrere-hunde-gleichzeitig">18. Mehrere Hunde gleichzeitig</a>
 <div class="sub">
+<a class="s3" href="#plätze-im-rudel" data-id="plätze-im-rudel">Plätze im Rudel</a>
+<a class="s3" href="#der-fokus" data-id="der-fokus">Der Fokus</a>
+<a class="s3" href="#befehle-an-das-rudel" data-id="befehle-an-das-rudel">Befehle an das Rudel</a>
+<a class="s3" href="#gemeinsam-unterwegs" data-id="gemeinsam-unterwegs">Gemeinsam unterwegs</a>
+<a class="s3" href="#die-rudelanzeige" data-id="die-rudelanzeige">Die Rudelanzeige</a>
+<a class="s3" href="#ein-rassenbonus-auf-einmal" data-id="ein-rassenbonus-auf-einmal">Ein Rassenbonus auf einmal</a>
+<a class="s3" href="#kampf-im-rudel" data-id="kampf-im-rudel">Kampf im Rudel</a>
+<a class="s3" href="#bindungen-zwischen-den-tieren" data-id="bindungen-zwischen-den-tieren">Bindungen zwischen den Tieren</a>
+<a class="s3" href="#arten-zusammen" data-id="arten-zusammen">Arten zusammen</a>
+<a class="s3" href="#die-passiven-tiere" data-id="die-passiven-tiere">Die passiven Tiere</a>
 <a class="s3" href="#der-reiter-meine-gefährten-das-register" data-id="der-reiter-meine-gefährten-das-register">Der Reiter "Meine Gefährten": das Register</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#reiter-fähigkeiten-und-status" data-id="reiter-fähigkeiten-und-status">Reiter "Fähigkeiten und Status"</a>
 <a class="s3" href="#reiter-befehle" data-id="reiter-befehle">Reiter "Befehle"</a>
+<a class="s3" href="#reiter-rudel" data-id="reiter-rudel">Reiter "Rudel"</a>
 <a class="s3" href="#reiter-meine-gefährten" data-id="reiter-meine-gefährten">Reiter "Meine Gefährten"</a>
 <a class="s3" href="#reiter-einstellungen" data-id="reiter-einstellungen">Reiter "Einstellungen"</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#pflege-und-bindung" data-id="pflege-und-bindung">Pflege und Bindung</a>
 <a class="s3" href="#tierarztpflege" data-id="tierarztpflege">Tierarztpflege</a>
 <a class="s3" href="#verhalten" data-id="verhalten">Verhalten</a>
+<a class="s3" href="#rudel-aus-begleitern" data-id="rudel-aus-begleitern">Rudel aus Begleitern</a>
 <a class="s3" href="#fähigkeiten-und-aktivitäten" data-id="fähigkeiten-und-aktivitäten">Fähigkeiten und Aktivitäten</a>
 <a class="s3" href="#satteltaschen" data-id="satteltaschen">Satteltaschen</a>
 <a class="s3" href="#welpen" data-id="welpen">Welpen</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Baut Stress ab und hebt die Loyalität</td>
 </tr>
 <tr>
+<td><strong>Fokus auf Rex</strong></td>
+<td>Ab 2 Tieren im Rudel legt es den Fokus auf ihn</td>
+</tr>
+<tr>
+<td><strong>Rudel füttern</strong> / <strong>Rudel tränken</strong> / <strong>Alle streicheln</strong></td>
+<td>Ab 2 Tieren im Rudel eine Runde für jedes Mitglied in deiner Nähe</td>
+</tr>
+<tr>
 <td><strong>Bleiben lassen</strong> / <strong>Folgen lassen</strong></td>
 <td>Wechselt zwischen den beiden Modi</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>Nächsten angreifen</strong></td>
 <td>Schickt ihn auf den nächsten Zombie</td>
+</tr>
+<tr>
+<td><strong>Kampfstil</strong> ▸</td>
+<td><strong>Automatisch</strong>, <strong>Nur stellen</strong> oder <strong>Kämpfen fernbleiben</strong></td>
 </tr>
 <tr>
 <td><strong>Ansturm</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Nur kleine Hunde und Welpen</td>
 </tr>
 <tr>
+<td><strong>Rex abwählen</strong></td>
+<td>Er bleibt, wo er ist, und wird wieder passiv</td>
+</tr>
+<tr>
 <td><strong>Begleiter freilassen</strong></td>
 <td>Er behält Training und Fähigkeiten</td>
 </tr>
 </tbody></table></div>
+<p>Bei einem deiner Tiere, das nicht im Rudel ist, heißt die Option <strong><span class="ig">Rex auswählen</span></strong>: Es tritt dem Rudel bei und bekommt den Fokus. Ist das Rudel voll, erscheint sie rot und tut nichts, und der Tooltip sagt, was fehlt. Die Namen sind dieselben, ob das Rudel an oder aus ist.</p>
 <blockquote class="quote quote-game"><span class="ig">Bewachen</span> steht nicht in diesem Menü. Den Befehl gibt es nur im Radialmenü, auf einer Taste und als Schaltfläche im Reiter Befehle.</blockquote>
 <h3 id="b-radialmenü-q-halten">b) Radialmenü (Q halten)</h3>
 <p>Der Mod hängt sich in das Emote-Menü des Spiels. Halte Q, und es erscheint eine neue Kategorie mit dem Rassennamen deines Hundes und einem Pfotensymbol. Die Kategorie taucht nur auf, wenn ein aktiver Hund in der Nähe ist.</p>
 <p>Die Segmente sind: <strong>Komm her</strong>, <strong>Folgen</strong>, <strong>Bleib</strong>, <strong>Bewachen</strong>, <strong>Alarm</strong>, <strong>Leise</strong>, <strong>Still</strong>, <strong>Nächsten angreifen</strong>, <strong>Jagen</strong> / <strong>Jagd beenden</strong>, <strong>Bring</strong>, <strong>Status</strong>, <strong>Auto-Schutz: An</strong> / <strong>Auto-Schutz: Aus</strong>, <strong>Streicheln</strong>, <strong>Kunststücke ▸</strong> und <strong>Satteltaschen öffnen</strong> (wenn er Taschen trägt). Die Deutsche Dogge hat außerdem <strong>Ansturm</strong>.</p>
 <p>Die Katze hat weder Bewachen noch Nächsten angreifen, und der Mops hat weder Leise noch Still.</p>
+<p>Ab 2 Tieren im Rudel trägt die Kategorie des Hundes den Namen des Fokus und verliert die Modi des Wachdiensts, und daneben erscheint die Kategorie <strong><span class="ig">Rudel</span></strong> mit den Befehlen für alle, der Pflege für alle, <strong>Kunststücke ▸</strong>, <strong>Ansturm</strong> und <strong>Jagen</strong> / <strong>Jagd beenden</strong>. Siehe <a href="#befehle-an-das-rudel">Befehle an das Rudel</a>.</p>
 <p><strong>Kunststücke</strong> öffnet eine dritte Ebene des Radials mit den vier Kunststücken und einem <strong>Zurück</strong>. Ein noch nicht freigeschaltetes Kunststück steht mit rotem Symbol da und trägt die verlangte Stufe im Namen, etwa <em><span class="ig">Ablenken (Gehorsam 3)</span></em>.</p>
 <p>Manche Befehle lassen deine Figur auch gestikulieren: Rufen hebt die Hand, Bleiben macht das Stoppzeichen, Angreifen zeigt hin.</p>
 <h3 id="c-tastenkürzel">c) Tastenkürzel</h3>
-<p>Es gibt 16 belegbare Aktionen, und keine kommt mit einer voreingestellten Taste. Du belegst sie im Reiter <strong><span class="ig">Einstellungen</span></strong> des Hundefensters.</p>
+<p>Es gibt 18 belegbare Aktionen, und keine kommt mit einer voreingestellten Taste. Du belegst sie im Reiter <strong><span class="ig">Einstellungen</span></strong> des Hundefensters.</p>
 <div class="tw"><table><thead><tr>
 <th>Aktion</th>
 <th>Was sie tut</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>Ablenken</strong></td>
 <td>Löst das Kunststück aus</td>
 </tr>
+<tr>
+<td><strong>Rudelfokus wechseln</strong></td>
+<td>Legt den Fokus auf das nächste Mitglied</td>
+</tr>
+<tr>
+<td><strong>Rudelanzeige ein- oder ausblenden</strong></td>
+<td>Schaltet die Anzeige ein und aus</td>
+</tr>
 </tbody></table></div>
+<p>Ab 2 Tieren im Rudel sprechen die Tasten für Modus, Wachdienst, Rufen, Angriff, Auto-Schutz, Ansturm und Jagd sowie die der Kunststücke Zu einer Stelle gehen und Ablenken mit dem ganzen Rudel. Siehe <a href="#befehle-an-das-rudel">Befehle an das Rudel</a>.</p>
 <p>Wählst du eine Taste, die schon belegt ist, warnt der Mod: <em><span class="ig">F wird bereits verwendet von: Bleib</span></em>. Ohne belegte Taste zeigt die Schaltfläche <em><span class="ig">Nicht belegt</span></em>.</p>
 <h3 id="d-schaltflächen-im-hundefenster">d) Schaltflächen im Hundefenster</h3>
 <p>Der Reiter Befehle hat alles als Schaltfläche. Die vollständige Liste steht in <a href="#19-das-hundefenster">Das Hundefenster</a>.</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Mit <strong><span class="ig">Ansturm</span></strong>, den nur die Deutsche Dogge hat, rennt sie in gerader Linie auf den Zombie vor dir zu und wirft die auf dem Weg um. Die Einzelheiten stehen im <a href="breeds.html" class="xlink">Rassenhandbuch</a>.</li>
 </ul>
 <p>Er greift nur feindliche Zombies an. Verbündete NPCs aus anderen Mods (Bandits, A-Life) bleiben verschont.</p>
+<p>Ab 2 Tieren im Rudel verteilen sich die Mitglieder auf die Zombies. Siehe <a href="#kampf-im-rudel">Kampf im Rudel</a>.</p>
 <h3 id="er-beißt-nicht-durch-wände">Er beißt nicht durch Wände</h3>
 <p>Der Hund geht nur auf Zombies los, die er zu Fuß erreichen kann. Ein Zombie hinter einem Zaun oder in einem geschlossenen Raum wird ignoriert. Bleibt er es trotzdem zweieinhalb Sekunden ohne Fortschritt, gibt er das Ziel auf und lässt es 12 Sekunden lang links liegen.</p>
 <h3 id="wie-viel-schaden-er-macht">Wie viel Schaden er macht</h3>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-der-napf-futter-und-wasser-ohne-dich">11. Der Napf: Futter und Wasser ohne dich</h2>
-<p>Mit dem Napf frisst und trinkt der aktive Hund von allein.</p>
-<blockquote class="quote">Nur der aktive Hund bekommt Hunger und Durst. Siehe <a href="#18-mehrere-hunde-gleichzeitig">Mehrere Hunde gleichzeitig</a>.</blockquote>
+<p>Mit dem Napf frisst und trinkt der Hund von allein.</p>
 <h3 id="so-benutzt-du-ihn">So benutzt du ihn</h3>
 <ol>
 <li>Besorg dir einen Napf (Rezept oder Fundstück, siehe <a href="#21-die-gegenstände-des-mods">Gegenstände des Mods</a>).</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Ohne Napf auf seiner Etage sucht er eine Etage tiefer und eine höher und nimmt die Treppe. Kommt er nicht auf die Etage des Napfs, gibt er nach 30 Sekunden auf und sucht neu.</li>
 <li>Jeder Besuch nimmt die halbe Leiste. Er frisst etwa 3 Spielminuten lang.</li>
 <li>Auf dem Weg zum Napf und beim Fressen ignoriert er Zombies und alles andere. Nur ein Befehl von dir unterbricht ihn. Ein Hund, der aus Hunger in Panik ist, kommt beim Fressen wieder heraus.</li>
+<li>Der Napf des Mods bedient ein Tier nach dem anderen, und das nächste wartet, bis es fertig ist. Der Futtertrog bedient mehrere zugleich. Ein Rudelmitglied, das auf ein anderes wartet, verliert ein wenig Zuneigung zu ihm.</li>
 </ul>
 <p>Über seinem Kopf erscheinen <strong><span class="ig">Geht fressen</span></strong>, <strong><span class="ig">Frisst</span></strong>, <strong><span class="ig">Geht trinken</span></strong>, <strong><span class="ig">Trinkt</span></strong>.</p>
 <blockquote class="quote">Aus dem Napf zu fressen bringt keine Loyalität.</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Zu schwerer Gegenstand: <em><span class="ig">Caramelo könnte Amboss nicht tragen.</span></em></li>
 <li>Gegenstand, den es in den Fundtabellen des Spiels nicht gibt: <em><span class="ig">Caramelo wüsste nicht, wo er danach suchen soll.</span></em></li>
 </ul>
+<p>Ab 2 Tieren im Rudel lassen sich alle vier Kunststücke auch an das ganze Rudel geben. Siehe <a href="#befehle-an-das-rudel">Befehle an das Rudel</a>.</p>
 <h2 id="14-jagd">14. Jagd</h2>
 <p>Der Jagdmodus ist ausgeschaltet, und du schaltest ihn pro Hund ein: Radialmenü, Taste oder die Schaltfläche im Reiter Befehle. <em><span class="ig">Caramelo Rex jagt Wild in der Nähe.</span></em></p>
 <h3 id="was-er-jagt">Was er jagt</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Der Schalter <strong><span class="ig">Wachstum anhalten</span></strong> friert den Welpen in dieser Größe ein, solange er an ist. <em><span class="ig">Hunde, die nie erwachsen werden? Hätte ich im echten Leben auch gern :D</span></em></li>
 </ul>
 <h2 id="18-mehrere-hunde-gleichzeitig">18. Mehrere Hunde gleichzeitig</h2>
-<p>Du kannst mehrere Hunde haben, aber nur einer geht mit dir raus: der <span class="ig">aktive</span> Hund. Die anderen warten.</p>
-<blockquote class="quote">Das soll sich in einer künftigen Version ändern.</blockquote>
-<p>Ein passiver Hund ist pausiert:</p>
+<p>Mit der Sandbox-Option <strong><span class="ig">Rudel aus Begleitern</span></strong> eingeschaltet, was der Standard ist, geht mehr als ein Begleiter gleichzeitig mit dir raus. Diese Gruppe ist das Rudel, und die verbundenen Tiere, die nicht dazugehören, sind die passiven.</p>
+<p>Ist die Option aus, geht nur einer auf einmal mit dir raus, der <span class="ig">aktive</span> Hund, und die anderen warten. Zum Wechseln: Rechtsklick auf den Hund → <strong><span class="ig">Auswählen</span></strong>.</p>
+<h3 id="plätze-im-rudel">Plätze im Rudel</h3>
+<p>Du fängst mit einem Platz an und bekommst alle 2 Stufen Tierpflege einen weiteren dazu, bis zur Obergrenze der Welt:</p>
+<div class="tw"><table><thead><tr>
+<th>Tierpflege</th>
+<th>Plätze</th>
+</tr></thead><tbody>
+<tr>
+<td>0 oder 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 oder 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 oder mehr</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>Die Obergrenze steht auf 3 und geht in der Option <strong><span class="ig">Maximale Rudelgröße</span></strong> von 1 bis 4. Die Option <strong><span class="ig">Tierpflege-Stufen pro Rudelplatz</span></strong> ändert den Schritt; bei 0 zählt die Fertigkeit nicht mehr, und alle Plätze bis zur Obergrenze sind von Anfang an offen.</p>
+<p>Um ein Tier ins Rudel zu holen: Rechtsklick darauf → <strong><span class="ig">Rex auswählen</span></strong>. Es erscheint <em><span class="ig">Caramelo Rex ist dem Rudel beigetreten.</span></em>, und er bekommt den Fokus. Ist das Rudel voll, sagt der Hinweis, was fehlt: <em><span class="ig">Das Rudel ist voll. Du brauchst eine höhere Tierpflege-Stufe.</span></em> oder <em><span class="ig">Das Rudel ist voll (höchstens 3 in dieser Welt).</span></em> Bei vollem Rudel wird die Option rot, und derselbe Hinweis steht im Tooltip. Um ein weiteres aufzunehmen, nimm vorher eines heraus, auch wenn es nur einen Platz gibt.</p>
+<p>Zum Herausnehmen: <strong><span class="ig">Rex abwählen</span></strong>. Er bleibt, wo er ist, und wird wieder passiv, und der Rest des Rudels bleibt bei dir. Du kannst auch ein Mitglied herausnehmen, das nicht geladen ist, im Fahrzeug, auf dem Arm oder weit weg: per Rechtsklick in der Rudelanzeige, im Reiter <strong>Rudel</strong> oder im Reiter <strong>Meine Gefährten</strong>. Es steht dann auf Bleiben, wo immer es ist.</p>
+<p>Zähmen bei vollem Rudel funktioniert: Das Tier gehört dann dir, bleibt aber, wo es ist, bis du es rufst.</p>
+<p>Sinkt die Zahl der Plätze (du hast eine Stufe verloren oder der Server hat die Sandbox geändert), geht zuerst das Tier, das zuletzt dazukam. Der Fokus geht auf diese Weise nie.</p>
+<h3 id="der-fokus">Der Fokus</h3>
+<p>Ein Rudelmitglied ist der Fokus. Die Taste <strong>Status</strong> öffnet sein Fenster, und mit ihm spricht die Kategorie im Radialmenü, die den Namen des Tiers trägt. Mit <strong><span class="ig">Befehlstasten: nur das fokussierte Tier</span></strong> sprechen auch die Befehlstasten nur mit ihm. Die Befehle der Kategorie <strong><span class="ig">Rudel</span></strong> gehen weiter an alle.</p>
+<p>Zum Wechseln: Klick auf seine Zeile in der <a href="#die-rudelanzeige">Rudelanzeige</a>, Rechtsklick auf das Mitglied → <strong><span class="ig">Fokus auf Rex</span></strong>, oder die Taste <strong><span class="ig">Rudelfokus wechseln</span></strong>, die zum nächsten springt.</p>
+<h3 id="befehle-an-das-rudel">Befehle an das Rudel</h3>
+<p>Ab 2 Tieren im Rudel sprechen die Tasten <strong>Komm her</strong>, <strong>Folgen</strong>, <strong>Bleib</strong>, <strong>Bewachen</strong>, <strong>Bring</strong>, <strong>Nächsten angreifen</strong>, <strong>Alarm</strong>, <strong>Leise</strong>, <strong>Still</strong>, <strong>Auto-Schutz</strong>, <strong>Ansturm</strong>, <strong>Jagd</strong>, <strong>Zu einer Stelle gehen</strong> und <strong>Ablenken</strong> mit dem ganzen Rudel. Die Schaltfläche <strong><span class="ig">Befehlstasten: ganzes Rudel</span></strong> im Reiter Einstellungen schaltet um auf <strong><span class="ig">Befehlstasten: nur das fokussierte Tier</span></strong>.</p>
+<p>Das Radialmenü bekommt die Kategorie <strong><span class="ig">Rudel</span></strong> mit denselben Befehlen und dazu <strong><span class="ig">Rudel füttern</span></strong>, <strong><span class="ig">Rudel tränken</span></strong>, <strong><span class="ig">Alle streicheln</span></strong> und <strong>Kunststücke ▸</strong>, das die vier Kunststücke und ein <strong>Zurück</strong> öffnet. Über das Kontextmenü gilt ein Befehl nur für das Tier, das du angeklickt hast.</p>
+<p>Ein Befehl, den keine Rasse im Rudel kann, erscheint nicht: ohne Deutsche Dogge kein <strong>Ansturm</strong>. Kann gerade kein Mitglied ihn ausführen, wird das Segment grau und zeigt den Grund, etwa <em><span class="ig">Ablenken (Gehorsam 3)</span></em>, und ein Klick zeigt den Grund, ohne etwas zu senden.</p>
+<p>Den Befehl hört, wer bis zu 15 Felder von dir entfernt ist, oder die Hälfte davon auf einem anderen Stockwerk. Die Antwort kommt in einer einzigen Zeile, mit wer gehorcht hat, wer sich geweigert hat, wer es noch nicht kann und wie viele zu weit weg waren: <em><span class="ig">Ablenken: Rex hat gehorcht; Bob kann es noch nicht; 1 außer Hörweite</span></em>. Wer die Fähigkeit des Befehls nicht hat, taucht in der Zeile nicht auf, und als <span class="ig">gehorcht</span> zählt nur, wer es wirklich getan hat. <strong>Bring</strong>, der Alarm, der Auto-Schutz, die Jagd und die beiden <span class="ig">beenden</span> erreichen jedes geladene Mitglied, auch weit weg.</p>
+<p>Die Befehle für Kunststücke, Ansturm und Jagd haben eigene Rudelregeln:</p>
+<ul>
+<li><strong>Zu einer Stelle gehen:</strong> Du klickst einmal auf den Boden, und jedes Mitglied bekommt ein eigenes Feld: das angeklickte, dann die daneben, bis zu 2 Felder davon entfernt. Ein Feld hinter einer Wand, einem Fenster oder einer geschlossenen Tür zählt nicht. Ist kein Feld mehr frei, zählt das Mitglied als Weigerung.</li>
+<li><strong>Ablenken:</strong> Nur eines bellt, das am weitesten von dir entfernte. Beim nächsten Mal bellt das nächste. Sind alle in der Abklingzeit, erscheint der Hinweis zur Abklingzeit einmal.</li>
+<li><strong>Gegenstand erschnüffeln</strong> und <strong>Einen Gegenstand holen, während du schläfst:</strong> Alle, die es hören, merken sich den Gegenstand in deiner Hand. Holen gilt nur für Mitglieder mit Satteltaschen. Ein fehlender, schwerer oder nicht im Loot vorkommender Gegenstand gibt einen einzigen Hinweis, und keines bewegt sich.</li>
+<li><strong><span class="ig">Hammer nicht mehr suchen</span></strong> und <strong><span class="ig">Suche nach Hammer beenden</span>:</strong> Sie stehen an der Stelle des Kunststücks, sobald ein Mitglied einen Geruch gespeichert hat, und alle vergessen ihn.</li>
+<li><strong>Ansturm:</strong> Jedes Mitglied geht auf einen anderen Zombie vor dir. Zwei gehen nur dann auf denselben, wenn es weniger Zombies als Mitglieder gibt. Wer in der Abklingzeit ist, weigert sich.</li>
+<li><strong>Jagen</strong> / <strong>Jagd beenden:</strong> Der Name folgt dem Fokus. Schaltet die Jagd bei allen Jägern des Rudels ein oder aus.</li>
+</ul>
+<p><strong><span class="ig">Rudel füttern</span></strong>, <strong><span class="ig">Rudel tränken</span></strong> und <strong><span class="ig">Alle streicheln</span></strong> machen eine Runde mit den üblichen Aktionen, eine pro Mitglied in deiner Nähe, angefangen bei dem, der es am nötigsten hat. Wer es nicht braucht, wird übersprungen, und braucht es niemand, erscheint <em><span class="ig">Gerade braucht niemand im Rudel das.</span></em></p>
+<h3 id="gemeinsam-unterwegs">Gemeinsam unterwegs</h3>
+<ul>
+<li>Jedes Mitglied folgt mit seinem eigenen <strong><span class="ig">Folgeabstand</span></strong>, und sie drängen sich nicht auf demselben Feld.</li>
+<li>Stehst du 8 Sekunden still, macht es sich das Rudel in der Nähe bequem: Es läuft herum, schnüffelt und legt sich hin. Sobald du weitergehst, folgen sie wieder.</li>
+<li>Im Auto steigt jedes Mitglied im Modus Folgen mit dir ein. Mit der Option <strong><span class="ig">Rudel braucht Fahrzeugsitze</span></strong> eingeschaltet steigt nur ein, wer einen freien Sitz findet, und ein angehängter Anhänger bringt 4 Plätze dazu. Wer nicht passt, wechselt auf Bleiben: <em><span class="ig">Caramelo Rex bleibt zurück: kein Platz mehr im Fahrzeug.</span></em></li>
+<li>Nur ein Mitglied hält den Wachdienst: das mit dem besten Spürsinn unter denen, die bis zu 15 Felder von dir entfernt sind. Wer weiter weg ist, wacht für sich allein.</li>
+</ul>
+<h3 id="die-rudelanzeige">Die Rudelanzeige</h3>
+<p>Ab 2 Tieren im Rudel erscheint links auf dem Bildschirm eine Anzeige, die du hinziehen kannst, wohin du willst. Beim nächsten Mal steht sie wieder an derselben Stelle. Der Titel zeigt <strong>Rudel</strong> und wie viele darin sind, etwa <strong><span class="ig">2/3</span></strong>. Die Stufe für den nächsten Platz steht im Reiter <strong>Rudel</strong>.</p>
+<p>Jede Zeile hat den Kopf der Rasse, den Namen und den Zustand: <strong><span class="ig">folgt</span></strong>, <strong><span class="ig">bleibt</span></strong>, <strong><span class="ig">bewacht</span></strong>, <strong><span class="ig">im Fahrzeug</span></strong>, <strong><span class="ig">getragen</span></strong> oder <strong><span class="ig">weit weg</span></strong>. Unter dem Namen stehen die Leisten für Gesundheit, Hunger, Durst und Stress. Der Fokus hat einen goldenen Streifen am Rand und den Namen in Gold. Wer nicht geladen ist, erscheint blass und ohne Leisten.</p>
+<p>Ein Klick auf eine Zeile legt den Fokus auf dieses Mitglied, auch wenn es weit weg ist. Ein Klick auf die Zeile des Fokus öffnet sein Fenster. Der Tooltip beim Darüberfahren sagt, was der Klick tut. Das Ziehen der Anzeige löst nichts aus.</p>
+<p>Der Rechtsklick bietet <strong>Folgen</strong>, <strong>Bleib</strong>, <strong>Komm her</strong>, <strong>Bring</strong>, <strong><span class="ig">Fokus auf Rex</span></strong>, <strong>Status</strong> und <strong><span class="ig">Rex abwählen</span></strong> nur für dieses Tier. In einer Zeile <strong><span class="ig">weit weg</span></strong>, <strong><span class="ig">im Fahrzeug</span></strong> oder <strong><span class="ig">getragen</span></strong> bleiben nur <strong><span class="ig">Fokus auf Rex</span></strong> und <strong><span class="ig">Rex abwählen</span></strong>.</p>
+<p>Das X im Titel schließt die Anzeige. Um sie wieder zu öffnen, nimm die Taste <strong><span class="ig">Rudelanzeige ein- oder ausblenden</span></strong>, die Schaltfläche <strong><span class="ig">Rudelanzeige: aus</span></strong> oben im Reiter <strong>Rudel</strong> oder dieselbe Schaltfläche im Reiter Einstellungen.</p>
+<p>Die Hunde-Moodles fassen das Rudel zusammen: ein Symbol pro Art, auf der Stufe des Mitglieds, dem es am schlechtesten geht, mit der Zahl der Betroffenen in der Ecke und den Namen im Tooltip.</p>
+<h3 id="ein-rassenbonus-auf-einmal">Ein Rassenbonus auf einmal</h3>
+<p>Mit verschiedenen Rassen im Rudel ist immer nur ein Rassen-Moodle aktiv. Die anderen erscheinen nicht und wirken nicht. Welches, wählst du im Reiter <strong>Rudel</strong> des Hundefensters (siehe <a href="#reiter-rudel">Reiter "Rudel"</a>). Ohne Wahl, oder wenn das gewählte Tier weit weg oder schlecht versorgt ist, gilt das erste verfügbare. Ein Wechsel des Fokus wechselt den Bonus nicht. Die Pflege-Moodles, wie Hunger, Durst und die der Medikamente, bleiben alle.</p>
+<p>Die erste Wahl ist frei. Nach einem Wechsel wartet der nächste 30 Spielminuten: <em><span class="ig">Bonuswechsel in 20 Min. möglich.</span></em> Die Wartezeit läuft weiter, auch wenn die gewählte Rasse das Rudel verlässt.</p>
+<h3 id="kampf-im-rudel">Kampf im Rudel</h3>
+<ul>
+<li>Alle Mitglieder beißen, und das Rudel verteilt sich: Jedes geht auf den nächsten Zombie, den noch kein Rudelmitglied beißt. Zwei beißen nur dann denselben Zombie, wenn es weniger Zombies als Mitglieder gibt, und kommt ein weiterer Zombie dazu, geht eines der Mitglieder, die sich einen geteilt haben, auf ihn.</li>
+<li>Ein Mitglied auf <strong><span class="ig">Nur stellen</span></strong> stellt den Zombie: Es bleibt etwa 2 und ein halbes Feld von ihm entfernt und bellt ihn an. Mit dem Wachdienst auf <strong>Alarm</strong> ist das Bellen echter Lärm und lockt Zombies an. Stellen bringt halb so viel Stress, gibt 30% der Kampf-XP und hat, wenn der Zombie herankommt, eine kleine Chance auf eine Wunde.</li>
+<li>Wer einen gestellten Zombie von hinten beißt, hat eine höhere Chance, ihn umzuwerfen.</li>
+<li>Die Panik eines Mitglieds geht auf die in der Nähe über, und ein ruhiges Mitglied mit Loyalität 60 oder mehr beruhigt seine Nachbarn. Steigt die Hälfte des Rudels aus dem Kampf aus, zieht sich der Rest zu dir zurück: <em><span class="ig">Das Rudel zieht sich zu dir zurück.</span></em> Auf dem Rückzug beißt jedes Mitglied noch einen Zombie, der bis auf 2 Felder an es oder an dich herankommt.</li>
+<li>Stirbt ein Mitglied, zieht sich das Rudel für 20 Sekunden zu dir zurück: <em><span class="ig">Das Rudel hat eines der Seinen verloren und zieht sich zu dir zurück.</span></em> Auf dem Rückzug beißt jedes Mitglied noch einen Zombie, der bis auf 2 Felder an es oder an dich herankommt. Der Angriffsbefehl geht vor.</li>
+</ul>
+<p>Jedes Tier hat außerdem seinen eigenen <strong><span class="ig">Kampfstil</span></strong> im Kontextmenü:</p>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>Was sie tut</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Automatisch</strong></td>
+<td>Der Standard</td>
+</tr>
+<tr>
+<td><strong>Nur stellen</strong></td>
+<td>Beißt nie, stellt nur</td>
+</tr>
+<tr>
+<td><strong>Kämpfen fernbleiben</strong></td>
+<td>Kämpft nur auf den Angriffsbefehl</td>
+</tr>
+</tbody></table></div>
+<p>Das gilt auch für ein Tier, das allein mit dir unterwegs ist.</p>
+<h3 id="bindungen-zwischen-den-tieren">Bindungen zwischen den Tieren</h3>
+<p>Mit der Option <strong><span class="ig">Bindungen im Rudel</span></strong> eingeschaltet, was der Standard ist, hat jedes Paar deiner Tiere eine Zuneigung von 0 bis 100. Sie beginnt so:</p>
+<div class="tw"><table><thead><tr>
+<th>Paar</th>
+<th>Anfangszuneigung</th>
+</tr></thead><tbody>
+<tr>
+<td>Mutter, Vater, Welpe, Geschwister oder das Paar, das sich gepaart hat</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Gleiche Art</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Verschiedene Arten</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>Die Zuneigung steigt alle 10 Spielminuten, die die beiden nahe beieinander verbringen, und etwas mehr, wenn sie zusammen liegen. Gemeinsam fressen, innerhalb derselben Stunde, und Seite an Seite heil aus einem Kampf kommen geben einen Sprung. Mit mehr als 40 Feldern zwischen ihnen sinkt sie langsam. Nahe 100 steigt sie immer langsamer.</p>
+<p>Ab 3 Tieren im Rudel ist das Mitglied mit der höchsten Summe an Zuneigung das Bezugstier (bei Gleichstand mehr Gehorsam, dann höheres Alter). Bei einem Rudelbefehl gehorcht es zuerst, und wenn es gehorcht, weigern sich die anderen halb so oft. Seine Panik wiegt bei den Nachbarn schwerer. In der Anzeige steht <strong><span class="ig">Bezugstier</span></strong>. Stirbt das Bezugstier, ist das Rudel 1 Spieltag lang ohne eines.</p>
+<p>Wenn sie es sich bequem machen, leben sie miteinander. Zwei Mitglieder, die mehr als 15 Felder getrennt waren, beschnuppern sich beim Wiedersehen. Mit Zuneigung 40 oder mehr leckt eines das andere, wenn es gestresst oder verletzt ist, was den Stress etwas lindert. Mit 50 oder mehr legen sie sich zusammen hin und spielen Fangen.</p>
+<p>Ein Welpe in der Nähe eines Erwachsenen, mit dem er Zuneigung 40 oder mehr hat, bekommt XP in den Fähigkeiten, in denen der Erwachsene besser ist.</p>
+<p>Mit der Option <strong><span class="ig">Eifersucht</span></strong> eingeschaltet wird ein Mitglied, das 2 Spielstunden lang weder Futter noch Streicheln von dir bekam und sieht, wie ein anderes bis zu 10 Felder entfernt Futter oder Streicheln bekommt, etwas gestresst, winselt und kommt, wenn es auf Folgen steht, an deine Seite. Das passiert höchstens einmal pro halbe Stunde. Golden und Labrador empfinden das viel weniger.</p>
+<p>Stirbt ein Mitglied, trauert jedes Tier mit Zuneigung 25 oder mehr zu ihm 9 Spielminuten pro Punkt: bei Zuneigung 70 etwa 10 Stunden und 30 Minuten. Beim Trauern rennt es nicht, macht es sich nicht bequem, ergreift im Kampf nicht die Initiative und weint nachts. Es beißt trotzdem einen Zombie, der bis auf 2 Felder an es oder an dich herankommt, und gehorcht dem Angriffsbefehl. Streicheln verkürzt die Trauer um 90 Minuten. In der Anzeige steht <strong><span class="ig">trauert</span></strong>.</p>
+<h3 id="arten-zusammen">Arten zusammen</h3>
+<p>Die Katze kommt ins Rudel wie jeder Hund, kämpft aber nicht. Kommt ein Zombie bis auf 6 Felder an sie oder an dich heran, zieht sie sich hinter dich zurück und folgt danach wieder. Sie folgt außerdem 1 Feld weiter hinten als ein Hund.</p>
+<h3 id="die-passiven-tiere">Die passiven Tiere</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>Aktiver Hund</th>
-<th>Passiver Hund</th>
+<th>Rudelmitglied</th>
+<th>Passiv</th>
 </tr></thead><tbody>
 <tr>
 <td>Folgt dir</td>
 <td>Ja</td>
-<td>Nein, er bleibt stehen, wo er ist</td>
+<td>Nein, es bleibt in der Gegend, wo du es gelassen hast</td>
 </tr>
 <tr>
 <td>Wird hungrig und durstig</td>
 <td>Ja</td>
-<td>Nein, und es staut sich auch nichts auf</td>
+<td>Nein, es ist pausiert</td>
 </tr>
 <tr>
 <td>Frisst aus dem Napf</td>
 <td>Ja</td>
-<td>Nein, und er braucht es auch nicht</td>
+<td>Nein</td>
 </tr>
 <tr>
 <td>Verliert von allein Loyalität</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Ja, wenn er in der Nähe ist</td>
 </tr>
 </tbody></table></div>
-<p>Zum Wechseln: Rechtsklick auf den Hund → <strong><span class="ig">Auswählen</span></strong>. Das Menü eines passiven Hundes zeigt nur das, was bei ihm auch funktioniert.</p>
+<p>Ein passives Tier braucht den Napf nicht. Sein Menü zeigt nur das, was bei ihm auch funktioniert.</p>
 <h3 id="der-reiter-meine-gefährten-das-register">Der Reiter "Meine Gefährten": das Register</h3>
 <p>Listet alle mit dir verbundenen Hunde auf, mit Avatar, Name, Rasse, Geschlecht, Fähigkeiten und dem aktuellen Zustand:</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>Was er bedeutet</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>Im Rudel</strong></td>
+<td>Ist in deinem Rudel</td>
+</tr>
+<tr>
 <td><strong>Aktiv</strong></td>
-<td>Der Hund, den du gerade führst</td>
+<td>Der Hund, den du gerade führst, bei ausgeschaltetem Rudel</td>
 </tr>
 <tr>
 <td><strong>In der Nähe</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Du warst nach dem Verbinden nie in seiner Nähe</td>
 </tr>
 </tbody></table></div>
-<p>Drei Schaltflächen pro Hund: <strong>Bring</strong> | <strong>Status</strong> | <strong>Auswählen</strong>.</p>
+<p>Drei Schaltflächen pro Hund: <strong>Bring</strong> | <strong>Status</strong> | <strong>Auswählen</strong>. Bei einem Rudelmitglied wird die dritte zu <strong>Abwählen</strong>, das auch funktioniert, wenn es außer Reichweite ist. Bei vollem Rudel ist <strong>Auswählen</strong> gesperrt, und der Tooltip nennt den Grund in Rot.</p>
 <p><strong>Bring</strong> ist bei einem Hund in der Nähe ein simpler Teleport. Bei einem entfernten Hund fragt es nach (<em><span class="ig">Caramelo Rex aus der Ferne zurückrufen? Dein lauter Pfiff lockt Zombies an.</span></em>) und lässt den Hund wieder auftauchen, mit Fähigkeiten, Genen, Namen und Satteltaschen.</p>
 <p>Jeder Hund hat eine Abklingzeit von 2 Spielstunden. Solange sie läuft: <em><span class="ig">Caramelo Rex wurde vor Kurzem gerufen, warte eine Weile bis zum nächsten Ruf.</span></em></p>
 <blockquote class="quote">Verschwindet ein Hund, meldet der Mod: <em><span class="ig">Caramelo Rex wird vermisst! Öffne Meine Gefährten (Pfoten-Schaltfläche), um ihn zurückzurufen.</span></em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>Aktionen:</strong> Bring | Umbenennen | Freilassen</li>
 </ul>
 <p>Im Fahrzeug ist alles ausgegraut, was den Hund draußen in der Welt braucht (<em><span class="ig">Beim Fahren nicht verfügbar, dein Begleiter fährt mit.</span></em>), und aus der Aktionszeile wird <strong>Füttern | Umbenennen | Wasser geben</strong>.</p>
+<h3 id="reiter-rudel">Reiter "Rudel"</h3>
+<p>Erscheint nur, wenn die Option <strong><span class="ig">Rudel aus Begleitern</span></strong> eingeschaltet ist, auch im Fenster, das ohne Hund geöffnet wurde.</p>
+<ul>
+<li>Oben die Plätze, etwa <strong><span class="ig">Plätze 2/3</span></strong>, und die Stufe für den nächsten. Rechts blendet die Schaltfläche <strong><span class="ig">Rudelanzeige: an</span></strong> oder <strong><span class="ig">Rudelanzeige: aus</span></strong> die <a href="#die-rudelanzeige">Rudelanzeige</a> ein oder aus. Mit weniger als 2 im Rudel erscheint die Anzeige nicht, und der Tooltip der Schaltfläche sagt es.</li>
+<li><strong><span class="ig">Verfügbare Boni im Rudel</span>:</strong> ein Symbol pro Rasse im Rudel, die ein Moodle hat, genau wie das Moodle auf dem Bildschirm. Das aktive hat einen goldenen Ring und daneben die Zeile <strong><span class="ig">Aktiv: Mut (Rex)</span></strong>. Ein blasses Symbol ist eine Rasse, deren Tier gerade nicht nah, gesund, treu und gut versorgt ist. Ein Klick auf ein Symbol wählt diesen Bonus. Der Tooltip zeigt Namen, Wirkung, wer ihn gibt und, nach einem Wechsel, wie viele Minuten bis zum nächsten fehlen. Die Leiste verschwindet, wenn die Rassen-Moodles in der Sandbox aus sind.</li>
+<li>Eine Zeile pro Mitglied, mit Foto, Name, Rasse, Leisten für Gesundheit, Hunger, Durst und Stress und dem Zustand. Der Fokus hat den Namen in Gold. Ist niemand im Rudel, sagt die Liste, wie man eines ruft.</li>
+</ul>
+<p>Die Schaltflächen gelten für das gewählte Mitglied: <strong>Fokus auf</strong>, <strong>Status</strong> und <strong>Abwählen</strong>. Beim Öffnen des Reiters ist der Fokus schon ausgewählt. Um ein Tier ins Rudel zu rufen, nimm den Rechtsklick darauf oder den Reiter <strong>Meine Gefährten</strong>.</p>
 <h3 id="reiter-meine-gefährten">Reiter "Meine Gefährten"</h3>
-<p>Siehe <a href="#18-mehrere-hunde-gleichzeitig">Mehrere Hunde gleichzeitig</a>.</p>
+<p>Das Register aller deiner Tiere, auch der entfernten und der vermissten, mit <strong>Bring</strong>. Siehe <a href="#18-mehrere-hunde-gleichzeitig">Mehrere Hunde gleichzeitig</a>.</p>
 <h3 id="reiter-einstellungen">Reiter "Einstellungen"</h3>
 <p>Diese Optionen gelten pro Spieler und betreffen sonst niemanden auf dem Server:</p>
 <ul>
-<li><strong>Oberfläche:</strong> <span class="ig">Statustexte: an/aus</span> (die schwebenden Hinweise über dem Kopf des Hundes), <span class="ig">Stimmungsbild: an/aus</span> (die Hunde-Moodles) und <span class="ig">Name des Tiers: an/aus</span> (der Name über dem Hund und das <span class="ig">Besitzer: Soundso</span> bei den Hunden der anderen).</li>
+<li><strong>Oberfläche:</strong> <span class="ig">Statustexte: an/aus</span> (die schwebenden Hinweise über dem Kopf des Hundes), <span class="ig">Stimmungsbild: an/aus</span> (die Hunde-Moodles) und <span class="ig">Name des Tiers: an/aus</span> (der Name über dem Hund und das <span class="ig">Besitzer: Soundso</span> bei den Hunden der anderen). Gleich darunter stehen <span class="ig">Befehlstasten: ganzes Rudel/nur das fokussierte Tier</span> und <span class="ig">Rudelanzeige: an/aus</span>, erklärt in <a href="#18-mehrere-hunde-gleichzeitig">Mehrere Hunde gleichzeitig</a>.</li>
 <li><strong>Ton:</strong> Gesamtlautstärke, stumm, und getrennte Regler für <strong>Bellen</strong>, <strong>Effekte</strong> und <strong>Umgebung</strong>.</li>
 <li><strong>Selbstfütterung:</strong> der Regler <span class="ig">Frisst, wenn Hunger/Durst erreicht</span>.</li>
-<li><strong>Tastenbelegung:</strong> die 16 Aktionen, mit <strong>Neu belegen</strong> und <strong>Löschen</strong>.</li>
+<li><strong>Tastenbelegung:</strong> die 18 Aktionen, mit <strong>Neu belegen</strong> und <strong>Löschen</strong>.</li>
 </ul>
 <blockquote class="quote">Wenn dich das Bellen stört, senkt der Regler <strong>Bellen</strong> nur das, ohne irgendeine Mechanik abzuschalten.</blockquote>
 <h2 id="20-was-auf-dem-bildschirm-erscheint">20. Was auf dem Bildschirm erscheint</h2>
 <h3 id="hunde-moodles">Hunde-Moodles</h3>
-<p>Die Hunde-Moodles stehen links neben der normalen Moodle-Spalte des Spiels. Jede Rasse hat ihr eigenes. Alle Details im <a href="breeds.html" class="xlink">Rassenhandbuch</a>.</p>
+<p>Die Hunde-Moodles stehen links neben der normalen Moodle-Spalte des Spiels. Jede Rasse hat ihr eigenes. Alle Details im <a href="breeds.html" class="xlink">Rassenhandbuch</a>. Mit dem Rudel ist immer nur ein Rassen-Moodle aktiv; siehe <a href="#ein-rassenbonus-auf-einmal">Ein Rassenbonus auf einmal</a>.</p>
 <p>Die, die jeder Hund bekommen kann:</p>
 <div class="tw"><table><thead><tr>
 <th>Symbol</th>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="für-administratoren">Für Administratoren</h3>
 <p>Es gibt ein <strong><span class="ig">Gefährtenregister (Admin)</span></strong>: Suche nach Spieler, Status Online/Offline, Anzahl der Hunde und eine Schaltfläche zum Aktualisieren. Dazu kommt ein Panel für die Server-Performance im laufenden Betrieb, beschrieben im Abschnitt <a href="#26-server-feinabstimmung-admin">26. Server-Feinabstimmung</a>.</p>
 <h2 id="23-sandbox-optionen">23. Sandbox-Optionen</h2>
-<p>Die Seite <strong><span class="ig">Companion Dogs</span></strong> in den Welteinstellungen. Es sind 47 Optionen.</p>
+<p>Die Seite <strong><span class="ig">Companion Dogs</span></strong> in den Welteinstellungen. Es sind 53 Optionen.</p>
 <blockquote class="quote">Im Mehrspieler zählt die Einstellung des Servers: Über das Admin-Panel gilt die Änderung sofort, für alle, und sie wird gespeichert. Im Einzelspieler öffnet sich dieser Bildschirm nur mit dem Spiel im Debug-Modus (<code>-debug</code> in den Steam-Startoptionen), und auch dort gilt sie sofort. Ohne Debug bleibt im Einzelspieler nur der Weg über eine neue Welt.</blockquote>
 <h3 id="zähmen-und-spawns">Zähmen und Spawns</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Rennst du in den Hund, wirft es dich um, wie beim Rempeln eines Zombies. Aus läufst du hindurch</td>
 </tr>
 </tbody></table></div>
+<h3 id="rudel-aus-begleitern">Rudel aus Begleitern</h3>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>Standard</th>
+<th>Was sie bewirkt</th>
+</tr></thead><tbody>
+<tr>
+<td>Rudel aus Begleitern</td>
+<td>An</td>
+<td>Mehr als ein Begleiter gleichzeitig bei dir. Aus: nur einer</td>
+</tr>
+<tr>
+<td>Maximale Rudelgröße</td>
+<td>3</td>
+<td>Obergrenze für Rudelmitglieder, von 1 bis 4. Auf einem vollen Server sind 2 empfohlen</td>
+</tr>
+<tr>
+<td>Tierpflege-Stufen pro Rudelplatz</td>
+<td>2</td>
+<td>Ein Platz auf Stufe 0 und ein weiterer alle so viele Stufen. 0 hebt die Fertigkeitsbedingung auf</td>
+</tr>
+<tr>
+<td>Bindungen im Rudel</td>
+<td>An</td>
+<td>Zuneigung, Bezugstier und Trauer</td>
+</tr>
+<tr>
+<td>Eifersucht</td>
+<td>An</td>
+<td>Ein bedürftiges Mitglied, das ein anderes Futter oder Streicheln bekommen sieht, wird gestresst und kommt zu dir</td>
+</tr>
+<tr>
+<td>Rudel braucht Fahrzeugsitze</td>
+<td>Aus</td>
+<td>An: Nur wer einen freien Sitz findet, steigt ins Fahrzeug; ein angehängter Anhänger bringt 4 dazu</td>
+</tr>
+</tbody></table></div>
 <h3 id="fähigkeiten-und-aktivitäten">Fähigkeiten und Aktivitäten</h3>
 <div class="tw"><table><thead><tr>
 <th>Option</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong><span class="ig">Mein Hund ist gestorben.</span></strong> Ein toter Hund kommt nicht zurück. Hunger, Durst und unbehandelte Krankheit töten nur, wenn die Sandbox-Option <strong><span class="ig">Krankheit und Vernachlässigung können tödlich sein</span></strong> an ist; standardmäßig ist sie aus, und das Leben bleibt bei 10% stehen. Die Satteltaschen und die Ladung bleiben am Boden liegen, wo er gefallen ist.</p>
 <p><strong><span class="ig">Meine Tragfähigkeit hat sich nach der Installation des Mods geändert.</span></strong> Companion Dogs rührt dein Maximalgewicht nicht an. Auf dem Server gibt es eine Eigenheit des Grundspiels: Deine Kapazität bleibt auf einem niedrigen Wert eingefroren, ohne Rücksicht auf Stärke, bis der Charakter den ersten Schaden nimmt.</p>
 <p><strong><span class="ig">Ich finde kein Süßholz, keinen Astragalus, keine Schwarznussschale und keine Rosengeranie.</span></strong> Jedes neue Kraut wächst nur in bestimmten Monaten und in bestimmtem Gelände. Süßholz und Astragalus wachsen von August bis November, in Vegetation und Ackerland; die Schwarznussschale von September bis November, im Wald; die Rosengeranie von Mai bis September, auf Gras in der Stadt und im Trailer Park. Außerhalb davon such im Loot. Die ganze Tabelle steht unter <a href="#wo-man-jedes-kraut-findet">Wo man jedes Kraut findet</a>.</p>
+<p><strong><span class="ig">Nach einem Update komme ich nicht auf den Server.</span></strong> Lautet die Meldung <em><span class="ig">File doesn't match the one on the server</span></em> oder eine andere, die mit <em><span class="ig">File doesn't</span></em> beginnt, sind deine Mods und die des Servers auf verschiedenen Versionen. Das Spiel übersetzt diese Meldung nicht. Fast immer ist der Server oder du noch auf der vorigen Version des Mods: Schließ das Spiel, lass Steam den Download beenden und, wenn du hostest, starte den Server neu, nachdem der Mod dort aktualisiert wurde. Prüf auch, ob neben der abonnierten Kopie noch eine Kopie des Mods im Ordner <code>Zomboid\mods</code> liegt. Die in der Meldung genannte Datei ist fast nie schuld: Dort hat das Spiel den Unterschied nur bemerkt.</p>
 <h2 id="25-den-mod-aus-einem-spielstand-entfernen-vorher-lesen">25. Den Mod aus einem Spielstand entfernen (VORHER LESEN)</h2>
 <p><strong>Nimmst du Companion Dogs aus einem Spielstand mit Hunden heraus, verschwinden auch Tiere, die nicht zum Mod gehören</strong>: das Vieh im Gehege, die Hühner, alles in dieser Region der Karte. So legt Project Zomboid Tiere ab, und der Mod kann sich nach seiner Entfernung nicht mehr dagegen wehren.</p>
 <h3 id="warum-das-passiert">Warum das passiert</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Nur den Rottweiler, den Dobermann, den Labrador oder den Mops (oder irgendeinen anderen) abzubestellen und mit dem Basis-Mod weiterzuspielen, verursacht dasselbe Problem, weil die Hunde dieser Rasse weiterhin im Spielstand stehen.</p>
 <h3 id="wenn-die-tiere-schon-weg-sind">Wenn die Tiere schon weg sind</h3>
 <p><strong>Installiere den Mod sofort wieder, bevor du weiterspielst oder speicherst.</strong> Die Tiere kommen wahrscheinlich zurück. Sobald das Spiel darüber gespeichert hat, ist die Datei verloren, und ein Backup davon gibt es nicht.</p>
-<p>Wenn stattdessen die Möbel und die Beute eines Bereichs, etwa eines ganzen Hauses, in den Originalzustand zurückgefallen sind, liegt es an einem Napf auf dem Boden. Für dieses Kartenstück gibt es eine Kopie: Das Spiel legt die fehlerhafte Datei im Ordner <code>blam</code> des Spielstands ab, neben einer <code>_error.txt</code>. Schließ das Spiel, schalte den Mod wieder an, sichere den Ordner <code>map</code> des Spielstands und kopiere <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> über <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Was du nach dem Zurücksetzen in diesem Bereich geändert hast, geht verloren.</p>
+<p>Wenn ein Stück der Karte, etwa ein ganzes Haus, verschwunden ist oder nicht mehr erscheint, liegt es an einem Napf auf dem Boden. Seit Version 42.23 des Spiels bleibt dieses Stück ungeladen, und wer darauf stand, wird zur Seite versetzt. Es ist nichts verloren: Schließ das Spiel, schalte den Mod wieder an, und der Bereich ist wieder wie vorher.</p>
+<p>Wenn das vor 42.23 passiert ist, hat das Spiel das Stück neu erzeugt, mit den Möbeln und der Beute vom Anfang. Du kannst es noch retten: Das Spiel legt die fehlerhafte Datei im Ordner <code>blam</code> des Spielstands ab, neben einer <code>_error.txt</code>. Schließ das Spiel, schalte den Mod wieder an, sichere den Ordner <code>map</code> des Spielstands und kopiere <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> über <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Was du nach dem Zurücksetzen in diesem Bereich geändert hast, geht verloren.</p>
 <h3 id="so-entfernst-du-ihn-sicher">So entfernst du ihn sicher</h3>
 <p>Schritt 1: Lass alle Addons an. Prüfe, dass jedes Rassen-Addon, das du in diesem Spielstand jemals benutzt hast, in dessen Mod-Liste angehakt ist (<strong><span class="ig">LADEN</span></strong> &gt; der Spielstand &gt; <strong><span class="ig">Mods wählen...</span></strong>). Schon ein abgeschaltetes Addon löst das oben beschriebene Problem aus.</p>
 <p>Schritt 2: Werde die Hunde los. Es gibt zwei sichere Wege:</p>

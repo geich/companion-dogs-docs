@@ -440,6 +440,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#飲食" data-id="飲食">飲食</a>
 <a class="s3" href="#出生時的性別" data-id="出生時的性別">出生時的性別</a>
 <a class="s3" href="#敵對品種aggression" data-id="敵對品種aggression">敵對品種：aggression</a>
+<a class="s3" href="#pack-區塊" data-id="pack-區塊">pack 區塊</a>
 </div>
 </div>
 <div class="grp">
@@ -464,10 +465,15 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 </div>
 <div class="grp">
 <a class="s2" href="#10-品種-moodle" data-id="10-品種-moodle">10. 品種 moodle</a>
+<div class="sub">
+<a class="s3" href="#給主人的經驗加成" data-id="給主人的經驗加成">給主人的經驗加成</a>
+<a class="s3" href="#設定標籤頁裡的一個選項" data-id="設定標籤頁裡的一個選項">設定標籤頁裡的一個選項</a>
+</div>
 </div>
 <div class="grp">
 <a class="s2" href="#11-掛鉤" data-id="11-掛鉤">11. 掛鉤</a>
 <div class="sub">
+<a class="s3" href="#隊伍" data-id="隊伍">隊伍</a>
 <a class="s3" href="#npc-模組" data-id="npc-模組">NPC 模組</a>
 </div>
 </div>
@@ -737,6 +743,11 @@ if not (CD and CD.registerBreed and (CD.API_VERSION or 0) &gt;= 3) then return e
 <td><code>true</code> 或一張表：這個品種每一隻沒有主人、從沒被馴服過的成年動物都會攻擊玩家（API 12）。見下面的「敵對品種」。</td>
 </tr>
 <tr>
+<td><code>pack</code></td>
+<td>關</td>
+<td>動物在主人隊伍裡的表現（API 15）。見下面的「pack 區塊」。</td>
+</tr>
+<tr>
 <td><code>downedAnim</code></td>
 <td>false</td>
 <td>你的模型有 <code>Rac_DownedLie</code>、<code>Rac_DownedRest</code> 和 <code>Rac_DownedUp</code> 時設為 true。被擊敗的敵對動物就會用這些片段躺著呼吸。不設的話，牠躺在 <code>Rac_Dead</code> 上。</td>
@@ -1000,6 +1011,54 @@ sterileMale = true,</code></pre>
 <p>像狼一樣，在三個動物類型上、行為輔助函式之後設定 <code>canThump = false</code>。引擎預設開著它，這時被攻擊過、非常餓或非常渴、或壓力很大的動物會撞門和窗，非常餓或非常渴的動物還會規劃穿過門窗的路徑，所以關上的門不一定能結束追擊。</p>
 <p>每個欄位都會在品種註冊時檢查，每個問題都會在日誌裡印一行帶著你品種鍵的記錄。超出範圍的值會退回預設值，寫成百分比的機率（<code>warnChance = 40</code>）會得到一個提示，說明要寫的是 0.4。不認識的鍵會被丟掉，那一行會列出有效的鍵。不是 <code>true</code>、<code>false</code> 或表的值會讓品種保持溫順。</p>
 <p>比 API 12 更舊的基礎版會忽略這個欄位，品種保持溫順。</p>
+<h3 id="pack-區塊">pack 區塊</h3>
+<p>從 API 15 起，玩家可以一次帶好幾個同伴出門，這就是隊伍。可選的 <code>pack</code> 表說明你的動物在隊伍裡怎麼表現：</p>
+<pre><code>CD.registerBreed({ ...,
+    pack = { role = "none", avoidFights = true, followSlack = 1, hunts = true },
+})</code></pre>
+<p>這是貓的那一塊。每個欄位都是可選的：</p>
+<div class="tw"><table><thead><tr>
+<th>欄位</th>
+<th>取值</th>
+<th>作用</th>
+</tr></thead><tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>"catch"</code>、<code>"bay"</code>、<code>"none"</code></td>
+<td>牠在隊伍戰鬥中的角色。<code>"catch"</code> 撕咬，<code>"bay"</code> 只牽制殭屍，<code>"none"</code> 置身事外。不設時，有戰鬥技能的品種是 <code>"catch"</code>，沒有的是 <code>"none"</code>。</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>"ground"</code>、<code>"carried"</code></td>
+<td><code>"carried"</code> 用於小型動物。在跟隨模式下，主人走路時牠落後 4 格或更多，就會離開世界，隨主人同行，就像車裡的狗。主人站著不動 8 秒後，牠回到地面。隊伍面板把牠顯示為被抱著。不設時是 <code>"ground"</code>。</td>
+</tr>
+<tr>
+<td><code>hunts</code></td>
+<td><code>true</code>、<code>false</code></td>
+<td>牠是設定了 <code>prey</code> 的品種的捕食者。</td>
+</tr>
+<tr>
+<td><code>prey</code></td>
+<td><code>true</code>、<code>false</code></td>
+<td>牠是設定了 <code>hunts</code> 的品種的獵物。捕食者和獵物的親密度從 0 開始，只要還低於 30，獵物在捕食者附近每待 10 個遊戲分鐘就會增加壓力。</td>
+</tr>
+<tr>
+<td><code>avoidFights</code></td>
+<td><code>true</code>、<code>false</code></td>
+<td>牠或主人 6 格以內有殭屍時，牠會退到主人身後，再按正常的跟隨回來。</td>
+</tr>
+<tr>
+<td><code>jealousy</code></td>
+<td>0 到 1</td>
+<td>牠感受到多少嫉妒。不設時是 1。金毛和拉布拉多用 0.2。</td>
+</tr>
+<tr>
+<td><code>followSlack</code></td>
+<td>0 到 4</td>
+<td>跟隨時牠在主人身後多保持的格數，加在玩家自己的設定之上。</td>
+</tr>
+</tbody></table></div>
+<p>錯誤的欄位會被丟掉，日誌裡留一行寫明它的名字，品種照樣註冊。基礎版透過 <code>CD.validateBreedPack(def)</code> 跑同樣的檢查。比 API 15 更舊的基礎版會忽略這一塊，所以它不需要自己的守衛。</p>
 <h2 id="6-整套關掉一個系統">6. 整套關掉一個系統</h2>
 <p>五項技能就是五套系統：</p>
 <div class="tw"><table><thead><tr>
@@ -1278,10 +1337,38 @@ end)</code></pre>
     end,
 }</code></pre>
 <p><code>condition</code> 回傳等級，0 表示「不顯示」。<code>apply</code> 收到距離上次呼叫過去的遊戲分鐘數，所以要把你的效果乘上 <code>elapsedMin</code>。</p>
+<p>描述可以用 <code>&lt;br&gt;</code> 換行，氣泡會撐大來容納它們。</p>
 <p>會改變狀態而不是消失的 moodle，有三個可選欄位。<code>tintFor(dog)</code> 以 r, g, b 傳回背景色，傳回 nil 就保留 <code>tintR</code>/<code>tintG</code>/<code>tintB</code>。<code>nameText(player)</code> 和 <code>descText(player)</code> 傳回氣泡裡的文字，傳回 nil 就保留 <code>nameKey</code> 和 <code>descKey</code> 的文字。大丹犬的衝撞 moodle 就用了這三個欄位，冷卻期間變成黃色並顯示剩餘分鐘。</p>
 <p>圖示要提供六種尺寸，從 32 到 128 像素。介面按玩家的縮放挑尺寸，缺一個尺寸就會顯示成一個空方塊。圖示出現在模組自己那一條裡，不和原版 moodle 混在一起。</p>
+<p>隊伍開啟時，基礎版同一時間只讓一個品種 moodle 生效：主人在隊伍標籤頁裡選的品種，沒選就是焦點動物的品種，再不然就是第一個可用的。其他的不顯示，它們的 <code>apply</code> 也不執行，而你的 moodle 被這樣關掉時會執行 <code>onDeactivate</code>。沒有 <code>breed</code> 的 moodle 不受影響。你的附加模組不需要改：像上面那樣把 <code>breed</code> 設成你的品種鍵，隊伍標籤頁也會顯示你的圖示供主人選擇。</p>
+<h3 id="給主人的經驗加成">給主人的經驗加成</h3>
+<p>從 API 14 起，moodle 可以讓主人更快學會某些技能，就像金毛尋回犬和哈士奇那樣。在一個 shared 檔案裡註冊這個加成，讓伺服器知道它：</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.registerOwnerXPBoost("shadowsense", {
+        breed = "pug",
+        perks = function() return { Perks.Sneak, Perks.Lightfoot } end,
+        mult = function() return 1.2 end,
+    })
+end</code></pre>
+<p>然後 moodle 只負責開關它：</p>
+<pre><code>apply = function(player, dog, elapsedMin)
+    CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", true)
+end,
+onDeactivate = function(player)
+    if player then
+        CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", false)
+    end
+end,</code></pre>
+<p>moodle 顯示期間，伺服器以額外經驗的形式發放加成，而且只在有一隻該品種的當前同伴時。隊伍開啟時，打開一個品種的加成會關掉其他品種的加成。不會往角色身上寫任何東西，所以狗離開時、讀檔時、移除附加模組時，加成都會結束。技能書用的是同一個倍率欄位；高的那個生效，兩者不疊加。<code>perks</code> 是一個函式，因為基礎版在遊戲中讀取它，而不是在載入時。</p>
+<p>如果你的附加模組的舊版本用 <code>addXpMultiplier</code> 把加成寫進了角色，加上 <code>legacy = true</code>。基礎版會對每個角色清除那筆記錄一次，只針對你列出的技能，而且最多清到你的倍率為止。</p>
+<h3 id="設定標籤頁裡的一個選項">設定標籤頁裡的一個選項</h3>
+<p>從 API 14 起，附加模組可以在設定標籤頁裡放一個自己的開關按鈕，位置在「寵物名字」下面。這個選擇按機器儲存，和其他設定存在一起。在一個客戶端檔案裡註冊它：</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.Settings.registerToggle({ id = "pugShadow", onKey = "IGUI_PD_PugShadowOn", offKey = "IGUI_PD_PugShadowOff" })
+end</code></pre>
+<p>在用到它的地方用 <code>CD.Settings.getToggle("pugShadow")</code> 讀取。id 可以用字母、數字和 <code>_</code>； <code>default = false</code> 讓它一開始是關的。兩個文字鍵歸你，你的附加模組帶的每種語言都要有。馬林諾斯犬用它來隱藏自己的氣味箭頭。</p>
 <h2 id="11-掛鉤">11. 掛鉤</h2>
-<p>兩個函式清單，基礎版在伺服器上呼叫它們。從一個 shared 檔案往裡追加。</p>
+<p>一些函式清單，基礎版在伺服器上呼叫它們。從一個 shared 檔案往裡追加。</p>
 <p><code>CD.onHuntDelivered</code> 從 API 2 開始有，在動物把獵物放到主人腳邊之後立刻被呼叫：</p>
 <pre><code>CD.onHuntDelivered[#CD.onHuntDelivered + 1] = function(animal, owner)
     -- server side, so this is the right place to write mod data
@@ -1293,30 +1380,76 @@ end</code></pre>
 <p>照料週期每一輪都會重算並覆寫這個值，所以從外面寫進去的東西下一個 tick 就沒了。掛鉤適合用在來自環境的條件上，比如炎熱、寒冷或者下雨。</p>
 <p>在多人模式裡，客戶端永遠不寫 mod data。客戶端這邊的一次寫入會在下一次同步時覆寫伺服器的副本，而症狀要過幾分鐘才在一個不相干的地方冒出來。請在伺服器檔案裡做這件事，或者用這些掛鉤。</p>
 <p><strong>SERVER TUNING</strong>面板裡的數字都是普通的 <code>CD.*</code> 常數，附加模組可以在載入時從 shared 或伺服器檔案裡給其中一個賦值。從 API 9 起，面板把伺服器載入完成那一刻生效的值當作那個旋鈕的預設值：它一直保持到管理員手動改寫，重設按鈕回到它，面板也把它顯示為預設值。在更舊的基礎模組上，面板每次啟動都會把出廠值寫回去。要在載入時賦值，不要在之後的事件裡賦，否則下一次改動任何旋鈕都會把出廠值放回來。</p>
+<h3 id="隊伍">隊伍</h3>
+<p>從 API 15 起，基礎版把隊伍開放給其他模組。下面這些讀取在伺服器和客戶端上都能用：</p>
+<div class="tw"><table><thead><tr>
+<th>函式</th>
+<th>回傳</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CD.packOf(player)</code></td>
+<td>玩家隊伍裡的 token，從小到大，是一份副本</td>
+</tr>
+<tr>
+<td><code>CD.packFocusOf(player)</code></td>
+<td>焦點的 token，隊伍為空時是 <code>nil</code></td>
+</tr>
+<tr>
+<td><code>CD.packRole(animal)</code></td>
+<td>伺服器讓這個成員撕咬或牽制期間是 <code>"catch"</code> 或 <code>"bay"</code>，否則是品種的角色。在客戶端上永遠是品種的角色。</td>
+</tr>
+</tbody></table></div>
+<p>token 是基礎版給玩家每個同伴的編號，也就是 <code>CD.data(animal).companionToken</code> 裡的那個。</p>
+<p>兩個鉤子清單，在伺服器上呼叫：</p>
+<pre><code>CD.onPackChanged[#CD.onPackChanged + 1] = function(player, tokens)
+    -- the player's pack gained or lost a member; tokens is the new list
+end
+
+CD.onPackRole[#CD.onPackRole + 1] = function(animal, role, owner)
+    -- role is "catch", "bay", or nil when the member leaves the fight
+end</code></pre>
+<p><code>onPackChanged</code> 來自一個檢查，它每秒一次比較每個在線玩家的隊伍。變化會在一秒內出現，而對剛加入的玩家的第一次查看不算變化。</p>
+<p><code>CD.packImport(player, tokens)</code> 在伺服器上把玩家已經擁有的同伴放進隊伍。每個 token 在還有空名額時加入，而且只有它是這個玩家的同伴時才行。它回傳加入的數量。沙盒裡關閉隊伍時，它什麼都不做，回傳 0。</p>
+<p>有自己隊伍的模組可以在安裝期間關掉基礎版的隊伍，這樣玩家不用改沙盒。在一個 shared 檔案裡呼叫它，讓它在伺服器和客戶端上都執行：</p>
+<pre><code>if CompanionDogs and CompanionDogs.packTakeover then
+    CompanionDogs.packTakeover("MyPackMod")
+end</code></pre>
+<p>效果和關閉<strong>「同伴隊伍」</strong>選項一樣：一隻當前同伴，有<strong>選擇</strong>和<strong>取消選擇</strong>，沒有<strong>隊伍</strong>標籤頁，也沒有隊伍面板，<code>CD.packImport</code> 回傳 0。如果某個玩家已經有不只一個成員，多出來的會離開隊伍，留下來做被動同伴。什麼都不會丟。</p>
+<p>第一個參數是你的模組 id；任何不是非空字串的東西都會被拒絕，呼叫回傳 <code>false</code>。要把隊伍交還，呼叫 <code>CompanionDogs.packTakeover("MyPackMod", false)</code>。只要還有任何模組佔著它，隊伍就保持關閉， <code>CD.packTakenOver()</code> 會告訴你是否有模組佔著。</p>
 <h3 id="npc-模組">NPC 模組</h3>
-<p>這部分是給 NPC 模組看的，不是給品種附加模組。有些 NPC 模組把他們的人物建立在殭屍之上，所以狗看到的是殭屍，就會攻擊。從 API 13 起，NPC 模組可以用清單 <code>CompanionDogs.npcChecks</code> 告訴狗誰是朋友。從一個 shared 檔案往裡加一個函式，這樣它在伺服器和客戶端都存在：</p>
+<p>這部分是給 NPC 模組看的，不是給品種附加模組。NPC 模組把他們的人物建立在殭屍之上，或是建立在用 <code>setNpc(true)</code> 標記的 <code>IsoPlayer</code> 上。從 API 13 起，NPC 模組可以用清單 <code>CompanionDogs.npcChecks</code> 告訴狗誰是朋友、誰是敵人。從 API 14 起，這個清單也會收到 <code>IsoPlayer</code> NPC。從一個 shared 檔案往裡加一個函式，這樣它在伺服器和客戶端都存在：</p>
 <pre><code>CompanionDogs = CompanionDogs or {}
 CompanionDogs.npcChecks = CompanionDogs.npcChecks or {}
 
-table.insert(CompanionDogs.npcChecks, function(zombie, owner)
-    if not zombie:getVariableBoolean("MyModNPC") then return nil end
-    local npc = MyMod.npcOf(zombie)
+table.insert(CompanionDogs.npcChecks, function(body, owner)
+    if not body:getVariableBoolean("MyModNPC") then return nil end
+    local npc = MyMod.npcOf(body)
     if not npc then return nil end
     if not owner then return true end
     return not MyMod.isHostileTo(npc, owner)
 end)</code></pre>
-<p>這個函式收到殭屍和狗的主人，回傳三種答案之一：</p>
+<p>這個函式收到 NPC 的身體和狗的主人，回傳三種答案之一：</p>
 <ul>
 <li><code>true</code>：朋友。狗不去碰它。</li>
-<li><code>false</code>：敵對。狗像對任何殭屍一樣和它打。</li>
-<li><code>nil</code>：不是你的 NPC。狗照牠平常的規則走。</li>
+<li><code>false</code>：敵對。狗像對任何殭屍一樣和殭屍 NPC 打。<code>IsoPlayer</code> NPC 會被當作在追主人，所以狗會在牠本來會攻擊一隻追主人的殭屍的時候攻擊它：<strong>自動守護</strong>開啟時、在守衛模式下，或者收到攻擊命令時。咬傷會像野狗的咬傷一樣傷到身體。</li>
+<li><code>nil</code>：不是你的 NPC。殭屍照狗平常的規則處理。<code>IsoPlayer</code> NPC 不會被理會。</li>
 </ul>
-<p>第一個不是 <code>nil</code> 的答案說了算。狗每次挑選目標或檢查已有的目標時都會問，所以這涵蓋了戰鬥、哨兵、衝鋒和攻擊命令。</p>
+<p>第一個不是 <code>nil</code> 的答案說了算。狗每次挑選目標或檢查已有的目標時都會問，所以這涵蓋了戰鬥、哨兵和攻擊命令。衝鋒只會撞倒殭屍。</p>
 <p>前兩行是為了在你的模組比 Companion Dogs 先載入時建立這份清單。沒裝 Companion Dogs 的話，沒有人讀這份清單，什麼也不會壞，所以不需要版本守衛。</p>
 <p>主人離線時 <code>owner</code> 是 <code>nil</code>。你要決定你的 NPC 對一隻主人不在身邊的狗來說算什麼。在客戶端，<code>owner</code> 是本地玩家。</p>
-<p>這個函式會對狗附近的每一隻殭屍執行，一秒好幾次。讓它保持便宜。先檢查一個變數或你自己的欄位，之後才呼叫 <code>getModData()</code>：它會在碰到的每一隻殭屍上建立一張表。</p>
-<p>在專用伺服器上，引擎會忽略對殭屍的 <code>setVariable</code>，所以你的模組設的變數在伺服器上不存在。如果你的模組在伺服器上跑，就用伺服器持有的東西來辨認你的 NPC，比如在伺服器上寫入的 mod data，或是你自己以殭屍為鍵的表。</p>
-<p>如果你只需要狗放過你所有的 NPC，而且只在單人遊戲裡，有一個不用寫程式的辦法：用 <code>setVariable</code> 把身體上的 <code>NoZombieHandling</code> 設為 true。其他模組也讀同一個變數。它有上面說的伺服器限制，而且狗也會無視你的敵對 NPC。</p>
+<p>這個函式會對狗附近的每一隻殭屍和每一個 <code>IsoPlayer</code> NPC 執行，一秒好幾次。讓它保持便宜。先檢查一個變數或你自己的欄位，之後才呼叫 <code>getModData()</code>：它會在碰到的每一個身體上建立一張表。</p>
+<p>在專用伺服器上，引擎會忽略對殭屍的 <code>setVariable</code>，所以你的模組設的變數在伺服器上不存在。如果你的模組在伺服器上跑，就用伺服器持有的東西來辨認你的 NPC，比如在伺服器上寫入的 mod data，或是你自己以身體為鍵的表。</p>
+<p>如果你只需要狗放過你所有的殭屍 NPC，而且只在單人遊戲裡，有一個不用寫程式的辦法：用 <code>setVariable</code> 把身體上的 <code>NoZombieHandling</code> 設為 true。其他模組也讀同一個變數。它有上面說的伺服器限制，而且狗也會無視你的敵對 NPC。</p>
+<p>野狗和狼會追玩家。從 API 14 起，牠們也會追你在 <code>CompanionDogs.npcSources</code> 裡列出的 <code>IsoPlayer</code> NPC。那裡的每個函式回傳一個裝著你的 NPC 的 Lua 陣列，或者 <code>nil</code>：</p>
+<pre><code>CompanionDogs = CompanionDogs or {}
+CompanionDogs.npcSources = CompanionDogs.npcSources or {}
+
+table.insert(CompanionDogs.npcSources, function()
+    return MyMod.activeBodies()
+end)</code></pre>
+<p>基礎版在伺服器上（或是在單人遊戲裡）每秒呼叫它兩次，而且只在有一隻野狗或一隻狼被載入時。它會跳過任何已經死亡、不在世界裡，或者不是 <code>isNpc()</code> 為 true 的 <code>IsoPlayer</code> 的身體。清單裡的 NPC 會像玩家一樣被發現、追趕和咬。野狗不問 <code>npcChecks</code>：清單裡的每個 NPC 都是牠們的獵物。</p>
+<p>在伺服器上，兩個清單裡屬於狗的那部分都在伺服器上執行，所以你的 NPC 必須以 <code>IsoPlayer</code> 的身分存在於伺服器上。咬傷帶來的踉蹌、倒地和叫聲會送到受害者的客戶端，所以只存在於伺服器上的 NPC 會受傷，但沒有這些表現。</p>
+<p><code>IsoPlayer</code> NPC 永遠不會成為狗的主人，也永遠不算主人。</p>
 <h2 id="12-翻譯鍵">12. 翻譯鍵</h2>
 <p>每個語言資料夾放一個 <code>IG_UI.json</code>，位置在 <code>media/lua/shared/Translate/&lt;LANG&gt;/</code>。基礎版帶了十四種：EN、PTBR、CH、CN、DE、ES、FR、IT、JP、KO、RU、TH、UA、VI。</p>
 <p>一個品種需要的鍵：</p>
@@ -1463,6 +1596,10 @@ end)</code></pre>
 <tr>
 <td><strong>"我明明關掉了戰鬥，牠還是和殭屍打起來。"</strong></td>
 <td>牠執行所在的基礎模組比 API 5 更舊。那個基礎模組不認識這個欄位，會直接忽略。守衛應當在這個基礎模組上攔住載入，而不是缺著欄位照樣載入。</td>
+</tr>
+<tr>
+<td><strong>"換狗之後、重新載入之後，經驗加成還在。"</strong></td>
+<td>moodle 呼叫了 <code>addXpMultiplier</code>。它寫進角色的存檔，比狗和附加模組活得更久，而且在專用伺服器上不起作用。請用 <code>CD.registerOwnerXPBoost</code> 和 <code>CD.setOwnerXP</code>。</td>
 </tr>
 </tbody></table></div>
 <hr>

@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-plusieurs-chiens-à-la-fois" data-id="18-plusieurs-chiens-à-la-fois">18. Plusieurs chiens à la fois</a>
 <div class="sub">
+<a class="s3" href="#places-dans-la-meute" data-id="places-dans-la-meute">Places dans la meute</a>
+<a class="s3" href="#le-focus" data-id="le-focus">Le focus</a>
+<a class="s3" href="#ordres-à-la-meute" data-id="ordres-à-la-meute">Ordres à la meute</a>
+<a class="s3" href="#marcher-ensemble" data-id="marcher-ensemble">Marcher ensemble</a>
+<a class="s3" href="#le-panneau-de-la-meute" data-id="le-panneau-de-la-meute">Le panneau de la meute</a>
+<a class="s3" href="#un-bonus-de-race-à-la-fois" data-id="un-bonus-de-race-à-la-fois">Un bonus de race à la fois</a>
+<a class="s3" href="#combat-en-meute" data-id="combat-en-meute">Combat en meute</a>
+<a class="s3" href="#liens-entre-les-animaux" data-id="liens-entre-les-animaux">Liens entre les animaux</a>
+<a class="s3" href="#espèces-ensemble" data-id="espèces-ensemble">Espèces ensemble</a>
+<a class="s3" href="#les-passifs" data-id="les-passifs">Les passifs</a>
 <a class="s3" href="#longlet-mes-compagnons-le-registre" data-id="longlet-mes-compagnons-le-registre">L'onglet "Mes compagnons" : le registre</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#longlet-compétences-et-état" data-id="longlet-compétences-et-état">L'onglet "Compétences et état"</a>
 <a class="s3" href="#longlet-commandes" data-id="longlet-commandes">L'onglet "Commandes"</a>
+<a class="s3" href="#longlet-meute" data-id="longlet-meute">L'onglet "Meute"</a>
 <a class="s3" href="#longlet-mes-compagnons" data-id="longlet-mes-compagnons">L'onglet "Mes compagnons"</a>
 <a class="s3" href="#longlet-paramètres" data-id="longlet-paramètres">L'onglet "Paramètres"</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#soin-et-lien" data-id="soin-et-lien">Soin et lien</a>
 <a class="s3" href="#soins-vétérinaires" data-id="soins-vétérinaires">Soins vétérinaires</a>
 <a class="s3" href="#comportement" data-id="comportement">Comportement</a>
+<a class="s3" href="#meute-de-compagnons" data-id="meute-de-compagnons">Meute de compagnons</a>
 <a class="s3" href="#compétences-et-activités" data-id="compétences-et-activités">Compétences et activités</a>
 <a class="s3" href="#sacoches" data-id="sacoches">Sacoches</a>
 <a class="s3" href="#chiots" data-id="chiots">Chiots</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Fait baisser le stress et monter la loyauté</td>
 </tr>
 <tr>
+<td><strong>Mettre le focus sur Rex</strong></td>
+<td>Avec 2 membres ou plus dans la meute, lui passe le focus</td>
+</tr>
+<tr>
+<td><strong>Nourrir la meute</strong> / <strong>Donner à boire à la meute</strong> / <strong>Les caresser tous</strong></td>
+<td>Avec 2 membres ou plus dans la meute, une tournée sur tous les membres proches de vous</td>
+</tr>
+<tr>
 <td><strong>Ordonner de rester</strong> / <strong>Ordonner de suivre</strong></td>
 <td>Bascule entre les deux modes</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>Attaque le plus proche</strong></td>
 <td>Lui ordonne d'attaquer le zombie le plus proche</td>
+</tr>
+<tr>
+<td><strong>Façon de se battre</strong> ▸</td>
+<td><strong>Automatique</strong>, <strong>Seulement tenir en respect</strong> ou <strong>Rester hors des combats</strong></td>
 </tr>
 <tr>
 <td><strong>Charge</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Petit chien et chiot seulement</td>
 </tr>
 <tr>
+<td><strong>Désélectionner Rex</strong></td>
+<td>Il reste où il est et redevient passif</td>
+</tr>
+<tr>
 <td><strong>Relâcher</strong></td>
 <td>Il garde son dressage et ses compétences</td>
 </tr>
 </tbody></table></div>
+<p>Sur un de vos animaux qui est hors de la meute, l'option est <strong><span class="ig">Sélectionner Rex</span></strong> : il rejoint la meute et devient le focus. Avec la meute pleine, elle apparaît en rouge et ne fait rien, et le texte au survol dit ce qui manque. Les noms sont les mêmes avec la meute activée ou désactivée.</p>
 <blockquote class="quote quote-game"><span class="ig">Garde</span> n'apparaît pas dans ce menu. La commande n'existe que dans le menu radial, sur le raccourci clavier et sur le bouton de l'onglet Commandes.</blockquote>
 <h3 id="b-menu-radial-maintenir-q">b) Menu radial (maintenir Q)</h3>
 <p>Le mod se greffe sur le menu d'emotes du jeu. Maintenez Q et une nouvelle catégorie apparaît, au nom de la race de votre chien, avec une icône de patte. Elle n'apparaît qu'avec un chien actif à côté de vous.</p>
 <p>Les parts sont : <strong>Viens ici</strong>, <strong>Suis moi</strong>, <strong>Reste ici</strong>, <strong>Garde</strong>, <strong>Alerte</strong>, <strong>Discret</strong>, <strong>Silencieux</strong>, <strong>Attaque le plus proche</strong>, <strong>Chasse</strong> / <strong>Arrête de chasser</strong>, <strong>Va chercher</strong>, <strong>État</strong>, <strong>Auto-protection : Oui</strong> / <strong>Auto-protection : Non</strong>, <strong>Caresser</strong>, <strong>Tours ▸</strong> et <strong>Ouvrir les sacoches</strong> (s'il porte des sacoches). Le Dogue allemand a aussi la <strong>Charge</strong>.</p>
 <p>Le chat n'a ni Garde ni Attaque le plus proche, et le Carlin n'a ni Discret ni Silencieux.</p>
+<p>Avec 2 membres ou plus dans la meute, la catégorie du chien prend le nom du focus et perd les modes de la sentinelle, et la catégorie <strong><span class="ig">Meute</span></strong> apparaît à côté, avec les ordres pour tous, les soins pour tous, <strong>Tours ▸</strong>, <strong>Charge</strong> et <strong>Chasse</strong> / <strong>Arrête de chasser</strong>. Voir <a href="#ordres-à-la-meute">Ordres à la meute</a>.</p>
 <p>Choisir <strong>Tours</strong> ouvre un troisième niveau du radial avec les quatre tours et un <strong>Retour</strong>. Un tour pas encore débloqué apparaît avec une icône rouge et le niveau exigé dans son nom, du genre <em><span class="ig">Faire diversion (Obéissance 3)</span></em>.</p>
 <p>Certaines commandes font aussi gesticuler votre personnage : appeler lève la main, ordonner de rester fait le geste d'arrêt, ordonner d'attaquer pointe du doigt.</p>
 <h3 id="c-raccourcis-clavier">c) Raccourcis clavier</h3>
-<p>Il y a 16 actions assignables et aucune n'arrive avec une touche définie. Ça se règle dans l'onglet <strong><span class="ig">Paramètres</span></strong> de la fenêtre du chien.</p>
+<p>Il y a 18 actions assignables et aucune n'arrive avec une touche définie. Ça se règle dans l'onglet <strong><span class="ig">Paramètres</span></strong> de la fenêtre du chien.</p>
 <div class="tw"><table><thead><tr>
 <th>Action</th>
 <th>Ce que ça fait</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>Faire diversion</strong></td>
 <td>Déclenche le tour</td>
 </tr>
+<tr>
+<td><strong>Changer le focus de la meute</strong></td>
+<td>Passe le focus au membre suivant</td>
+</tr>
+<tr>
+<td><strong>Afficher ou masquer le panneau de la meute</strong></td>
+<td>Affiche et masque le panneau</td>
+</tr>
 </tbody></table></div>
+<p>Avec 2 membres ou plus dans la meute, les touches de mode, de sentinelle, de rappel, d'attaque, d'auto-protection, de charge et de chasse, ainsi que celles des tours Aller à un endroit et Faire diversion, s'adressent à toute la meute. Voir <a href="#ordres-à-la-meute">Ordres à la meute</a>.</p>
 <p>Si vous choisissez une touche déjà prise, le mod prévient : <em><span class="ig">F est déjà utilisée par: Reste</span></em>. Sans touche définie, le bouton affiche <em><span class="ig">Non assignée</span></em>.</p>
 <h3 id="d-boutons-dans-la-fenêtre-du-chien">d) Boutons dans la fenêtre du chien</h3>
 <p>L'onglet Commandes a tout en bouton. La liste complète est dans <a href="#19-la-fenêtre-du-chien">La fenêtre du chien</a>.</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Avec la <strong><span class="ig">Charge</span></strong>, que seul le Dogue allemand possède, il court en ligne droite jusqu'au zombie devant vous et renverse ceux qui sont sur son passage. Les détails sont dans le <a href="breeds.html" class="xlink">manuel des races</a>.</li>
 </ul>
 <p>Il n'attaque que les zombies hostiles. Les PNJ alliés d'autres mods (Bandits, A-Life) sont épargnés.</p>
+<p>Avec 2 membres ou plus dans la meute, les membres se répartissent entre les zombies. Voir <a href="#combat-en-meute">Combat en meute</a>.</p>
 <h3 id="il-ne-mord-pas-à-travers-un-mur">Il ne mord pas à travers un mur</h3>
 <p>Le chien n'engage qu'un zombie qu'il peut atteindre à pied. Un zombie de l'autre côté d'une clôture ou dans une pièce fermée est ignoré. S'il essaie et reste bloqué deux secondes et demie sans progresser, il lâche cette cible et l'ignore pendant 12 secondes.</p>
 <h3 id="combien-il-fait-mal">Combien il fait mal</h3>
@@ -1206,7 +1246,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <ul>
 <li>Se battre ne coûte pas de santé au chien sur le coup, ça le stresse seulement. Chaque morsure a une petite chance de le laisser en sang.</li>
 <li>Sa santé baisse par négligence (faim ou soif au-dessus de 0,8), par nourriture toxique, par la contre-attaque d'un cerf à la chasse et par les états de la section Santé. La négligence et une infection non soignée ne tuent qu'avec <strong><span class="ig">La maladie et la négligence peuvent tuer</span></strong> activée dans le bac à sable ; coupée, ce qui est le défaut, la santé s'arrête à 10%.</li>
-<li>États de blessure : <strong><span class="ig">Blessé</span></strong> en dessous de 30% de santé, <strong><span class="ig">Gravement blessé</span></strong> en dessous de 10%. Un chien gravement blessé ne fait que vous suivre, il ne se bat pas.</li>
+<li>États de blessure : <strong><span class="ig">Blessé(e)</span></strong> en dessous de 30% de santé, <strong><span class="ig">Gravement blessé(e)</span></strong> en dessous de 10%. Un chien gravement blessé ne fait que vous suivre, il ne se bat pas.</li>
 <li>Il se replie derrière vous quand sa santé tombe à 10% ou moins.</li>
 <li>Avec un stress élevé il panique : il lâche le combat, revient près de vous et ne se bat plus, ne surveille plus et n'obéit à aucun tour. Il court encore vers vous quand vous l'appelez. Il ne sort de la panique que quand le stress descend bien en dessous du seuil. Des caresses ou de la nourriture le calment tout de suite, et un ordre d'attaque donné avant la panique est annulé.</li>
 </ul>
@@ -1388,7 +1428,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 <tr>
 <td><i class="ico item ico-med-dewormer" title="Vermifuge" role="img" aria-label="Vermifuge"></i></td>
-<td><strong>Vermifuge</strong></td>
+<td><strong>Vermifuge pour animaux</strong></td>
 <td>8</td>
 <td>Les vers, en agissant en 4 h</td>
 <td>30 jours</td>
@@ -1396,7 +1436,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 <tr>
 <td><i class="ico item ico-med-vaccine" title="Vaccin" role="img" aria-label="Vaccin"></i></td>
-<td><strong>Vaccin</strong></td>
+<td><strong>Vaccin pour animaux</strong></td>
 <td>6</td>
 <td>La grippe en 1 jour, et coupe la contagion sur le coup</td>
 <td>90 jours, et la plaie ne s'infecte pas</td>
@@ -1404,7 +1444,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 <tr>
 <td><i class="ico item ico-med-allergy" title="Antiallergique" role="img" aria-label="Antiallergique"></i></td>
-<td><strong>Antihystaminique</strong></td>
+<td><strong>Antihystaminique pour animaux</strong></td>
 <td>24</td>
 <td>L'allergie en 6 h</td>
 <td>2 jours</td>
@@ -1449,7 +1489,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <ul>
 <li>L'infection empire toute seule. Après 12 heures d'infection, avec ou sans bandage, vient la fièvre : marqueur <strong><span class="ig">Fièvre</span></strong>, le chien marche 20% moins vite et la santé se vide plus vite (infecté, un quart de la barre par jour ; avec la fièvre, la moitié). L'état critique ne dépend que de la santé : infecté et avec la santé sous 10%, le chien se couche, ne se relève pas et refuse Suivre, Viens et Attaquer. Si la santé arrive à zéro, il meurt. Avec <strong><span class="ig">La maladie et la négligence peuvent tuer</span></strong> coupée, ce qui est le défaut, aucune maladie ni la faim ni la soif ne font passer la santé sous 10%.</li>
 <li>Le bandage ne guérit pas l'infection et ne retient pas la fièvre. Toute seule, l'infection passe en 2 jours comptés depuis la contagion. L'<strong><span class="ig">Antibiotique pour animaux</span></strong> raccourcit à 12 heures, et celui du jeu de base guérit dans le même délai : c'est la même molécule, il manque juste la dose adaptée au poids du chien. D'où 25% de chance que celui pour humains dérange l'estomac au moment de la dose (un chien vacciné ne court pas ce risque). Tant que l'antibiotique agit, la fièvre n'avance pas. L'infection guérie, la plaie reste ouverte et se referme au rythme normal.</li>
-<li>Le <strong><span class="ig">Vaccin</span></strong> donne 90 jours pendant lesquels la plaie ne s'infecte pas, la mauvaise nourriture et l'eau contaminée ne dérangent pas l'estomac et le chien n'attrape pas la grippe. Moodle <strong><span class="ig">Vacciné</span></strong>.</li>
+<li>Le <strong><span class="ig">Vaccin pour animaux</span></strong> donne 90 jours pendant lesquels la plaie ne s'infecte pas, la mauvaise nourriture et l'eau contaminée ne dérangent pas l'estomac et le chien n'attrape pas la grippe. Moodle <strong><span class="ig">Vacciné</span></strong>.</li>
 </ul>
 <h3 id="lentorse">L'entorse</h3>
 <ul>
@@ -1461,13 +1501,13 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>La nourriture pourrie donnée à la main dérange toujours l'estomac. La nourriture périmée et l'eau contaminée du jeu (celle qui vous empoisonne) ont 25% chacune, et l'eau compte aussi bien dans la gamelle que donnée à la main, avec un tirage toutes les 12 heures par chien. Remplissez d'eau propre et ça passe.</li>
 <li>Ça dure de 1 à 2 jours et l'horloge n'avance que si le chien boit (soif en dessous de la moitié). Pendant ce temps la faim et la soif se vident deux fois plus vite, la santé ne remonte pas, il ne se reproduit pas et il refuse Chasse et Garde. Marqueur <strong><span class="ig">Estomac dérangé</span></strong>.</li>
 <li>Une touffe d'herbe du jeu donnée par le menu <strong><span class="ig">Soigner la blessure</span></strong> retire 8 heures d'estomac dérangé et raccourcit aussi l'intoxication par mauvaise nourriture.</li>
-<li>Les vers sont l'évolution de l'estomac dérangé, pas un de ses effets. Toutes les 6 heures que le chien passe l'estomac dérangé, il y a 10% que les vers s'installent, donc soigner tôt avec de l'herbe coupe l'évolution. Avec les vers la faim se vide 40% plus vite et ça ne part jamais tout seul : une dose de <strong><span class="ig">Vermifuge</span></strong> règle ça. Le comprimé met 4 heures à faire effet puis protège 30 jours, pendant lesquels aucun ver nouveau ne s'installe, même avec l'estomac encore dérangé. On peut le donner avant que le chien ait des vers, en prévention. Tant que la protection tient, le chien porte le moodle <strong><span class="ig">Vermifugé</span></strong> avec les jours qui restent, et la fiche répète le compte.</li>
+<li>Les vers sont l'évolution de l'estomac dérangé, pas un de ses effets. Toutes les 6 heures que le chien passe l'estomac dérangé, il y a 10% que les vers s'installent, donc soigner tôt avec de l'herbe coupe l'évolution. Avec les vers la faim se vide 40% plus vite et ça ne part jamais tout seul : une dose de <strong><span class="ig">Vermifuge pour animaux</span></strong> règle ça. Le comprimé met 4 heures à faire effet puis protège 30 jours, pendant lesquels aucun ver nouveau ne s'installe, même avec l'estomac encore dérangé. On peut le donner avant que le chien ait des vers, en prévention. Tant que la protection tient, le chien porte le moodle <strong><span class="ig">Vermifugé</span></strong> avec les jours qui restent, et la fiche répète le compte.</li>
 </ul>
 <h3 id="la-grippe">La grippe</h3>
 <ul>
 <li>Elle s'attrape de deux façons : un chien en faim sévère (au-dessus de 0,8) a 15% par jour de tomber malade, et un chien sain à une case d'un chien grippé a 15% par heure de contact. Un chien vacciné ne l'attrape pas et ne la transmet pas.</li>
 <li>Elle dure de 2 à 4 jours et passe toute seule. Elle donne de la fièvre tout du long : le chien boit 20% de plus, marche 20% moins vite, ne récupère pas de santé, ne se reproduit pas et refuse Chasse et Garde. Marqueur et moodle <strong><span class="ig">Fièvre</span></strong>, plus le moodle <strong><span class="ig">Grippe</span></strong>.</li>
-<li>Le <strong><span class="ig">Vaccin</span></strong> donné à un chien déjà grippé coupe la contagion sur le coup et guérit en un jour. L'antibiotique raccourcit la grippe de 40% quand la dose se termine, vétérinaire ou humain. Le repos ne sert à rien : l'horloge de la grippe tourne pareil avec le chien à l'arrêt ou à vos trousses. L'eau, si, parce que la fièvre donne plus soif.</li>
+<li>Le <strong><span class="ig">Vaccin pour animaux</span></strong> donné à un chien déjà grippé coupe la contagion sur le coup et guérit en un jour. L'antibiotique raccourcit la grippe de 40% quand la dose se termine, vétérinaire ou humain. Le repos ne sert à rien : l'horloge de la grippe tourne pareil avec le chien à l'arrêt ou à vos trousses. L'eau, si, parce que la fièvre donne plus soif.</li>
 </ul>
 <h3 id="la-dirofilariose">La dirofilariose</h3>
 <ul>
@@ -1478,7 +1518,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="allergie-puces-et-tiques">Allergie, puces et tiques</h3>
 <ul>
 <li>Chaque chien peut avoir une famille de viande qu'il ne supporte pas, tirée une fois dans la vie du chien : 5% de chance de naître allergique au poulet, au bœuf, au poisson ou à une autre viande. À partir de là, chaque repas de cette viande déclenche une crise. La première crise révèle laquelle : la fiche montre alors <strong><span class="ig">Allergie : volaille</span></strong> (ou la viande concernée) pour toujours, même une fois la crise passée.</li>
-<li>La crise dure de 12 à 24 heures : le chien se gratte, se stresse et marche comme s'il était blessé (marche -10%, court -25%). Elle passe toute seule. L'<strong><span class="ig">Antihystaminique</span></strong> la coupe en 6 heures et protège 2 jours. Marqueur et moodle <strong><span class="ig">Allergie</span></strong>.</li>
+<li>La crise dure de 12 à 24 heures : le chien se gratte, se stresse et marche comme s'il était blessé (marche -10%, court -25%). Elle passe toute seule. L'<strong><span class="ig">Antihystaminique pour animaux</span></strong> la coupe en 6 heures et protège 2 jours. Marqueur et moodle <strong><span class="ig">Allergie</span></strong>.</li>
 <li>Puces et tiques s'attrapent au corps à corps : chaque morsure que le chien place a 0,2% d'en ramener une (plus avec un chien blessé ou stressé). Pendant 2 jours la bestiole embête d'heure en heure, en donnant du stress et 3% de chance d'allergie à chaque fois, la tique presque le double. Ensuite elle se tient tranquille, mais elle ne s'en va pas toute seule.</li>
 <li>Le <strong><span class="ig">Antipuces et Tiques</span></strong> nettoie les deux en 12 heures et protège 30 jours. Marqueurs et moodles <strong><span class="ig">Puces</span></strong> et <strong><span class="ig">Tiques</span></strong>.</li>
 </ul>
@@ -1502,7 +1542,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr></thead><tbody>
 <tr>
 <td><i class="ico item ico-herb-blend" title="Mélange antiallergique" role="img" aria-label="Mélange antiallergique"></i></td>
-<td><strong>Companion Dogs Mélange contre les allergies canines</strong></td>
+<td><strong>Companion Dogs Mélange contre les allergies animales</strong></td>
 <td>3</td>
 <td>L'allergie en 8 h</td>
 <td>2,5 jours</td>
@@ -1902,7 +1942,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>80%</td>
 </tr>
 <tr>
-<td><strong>Terrifié</strong></td>
+<td><strong>Terrifié(e)</strong></td>
 <td>100%</td>
 </tr>
 </tbody></table></div>
@@ -1986,7 +2026,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>La loyauté se met à baisser trois fois plus vite.</li>
 <li>Passé la moitié, la guérison naturelle s'arrête.</li>
 <li>Passé 0,8, la santé se vide en 8 heures de jeu environ : jusqu'à 10% par défaut, jusqu'à zéro avec <strong><span class="ig">La maladie et la négligence peuvent tuer</span></strong> activée.</li>
-<li>La loyauté passe sous le plancher et le chien devient <strong><span class="ig">Désobéissant</span></strong>.</li>
+<li>La loyauté passe sous le plancher et le chien devient <strong><span class="ig">Désobéissant(e)</span></strong>.</li>
 <li>Le stress monte et il panique : il arrête de se battre, de faire le guet et de faire des tours.</li>
 <li>Avec l'option activée, la santé atteint zéro et il meurt.</li>
 </ol>
@@ -2025,7 +2065,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Manger dans la gamelle ne fait pas monter la loyauté.</li>
 </ul>
 <h3 id="le-plancher-de-désobéissance">Le plancher de désobéissance</h3>
-<p>En dessous d'un certain point, le chien devient <strong><span class="ig">Désobéissant</span></strong> et refuse de suivre, de se battre et de faire des tours : <em><span class="ig">Votre Caramelo ne vous fait plus confiance...</span></em></p>
+<p>En dessous d'un certain point, le chien devient <strong><span class="ig">Désobéissant(e)</span></strong> et refuse de suivre, de se battre et de faire des tours : <em><span class="ig">Votre Caramelo ne vous fait plus confiance...</span></em></p>
 <p>Ce plancher descend à mesure que l'Obéissance monte : il part de 30 et perd 1,5 par niveau, jamais en dessous de 10. Un chien d'Obéissance 10 ne devient désobéissant qu'en dessous de 15 de loyauté.</p>
 <h3 id="quand-le-chien-refuse-un-ordre">Quand le chien refuse un ordre</h3>
 <p>Il y a quatre raisons, dans cet ordre de priorité :</p>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-la-gamelle-manger-et-boire-sans-vous">11. La gamelle : manger et boire sans vous</h2>
-<p>Avec une gamelle, le chien actif mange et boit tout seul.</p>
-<blockquote class="quote">Seul le chien actif ressent la faim et la soif. Voir <a href="#18-plusieurs-chiens-à-la-fois">Plusieurs chiens à la fois</a>.</blockquote>
+<p>Avec une gamelle, le chien mange et boit tout seul.</p>
 <h3 id="comment-sen-servir">Comment s'en servir</h3>
 <ol>
 <li>Procurez-vous une gamelle (fabrication ou butin, voir <a href="#21-objets-du-mod">Objets du mod</a>).</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Sans gamelle à son étage, il cherche à l'étage du dessous et à celui du dessus et prend l'escalier. S'il n'arrive pas à atteindre l'étage de la gamelle, il abandonne au bout de 30 secondes et cherche à nouveau.</li>
 <li>Chaque visite vide la moitié de la jauge. Il passe environ 3 minutes de jeu à manger.</li>
 <li>Pendant qu'il va à la gamelle ou qu'il mange, il ignore les zombies et tout le reste. Seul un ordre de votre part l'interrompt. Un chien en panique à cause de la faim en sort en mangeant.</li>
+<li>La gamelle du mod sert un animal à la fois, et le suivant attend qu'il ait fini. La mangeoire en sert plusieurs ensemble. Un membre de la meute qui en attend un autre perd un peu d'affinité avec lui.</li>
 </ul>
 <p>Au-dessus de sa tête apparaissent <strong><span class="ig">Va manger</span></strong>, <strong><span class="ig">Mange</span></strong>, <strong><span class="ig">Va boire</span></strong>, <strong><span class="ig">Boit</span></strong>.</p>
 <blockquote class="quote">Manger dans la gamelle ne donne pas de loyauté.</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Objet trop lourd : <em><span class="ig">Caramelo n'a pas pu porter Enclume.</span></em></li>
 <li>Objet absent des tables de butin du jeu : <em><span class="ig">Caramelo ne saurait pas où chercher ça.</span></em></li>
 </ul>
+<p>Avec 2 membres ou plus dans la meute, les quatre tours peuvent aussi être donnés à toute la meute. Voir <a href="#ordres-à-la-meute">Ordres à la meute</a>.</p>
 <h2 id="14-chasse">14. Chasse</h2>
 <p>Le mode Chasse est coupé au départ et vous l'activez chien par chien : menu radial, touche, ou bouton dans l'onglet Commandes. <em><span class="ig">Caramelo Rex va chasser le gibier des environs.</span></em></p>
 <h3 id="ce-quil-chasse">Ce qu'il chasse</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Le bouton <strong><span class="ig">Suspendre la croissance</span></strong> fige le chiot à cette taille tant qu'il est activé. <em><span class="ig">Des chiens qui ne grandissent pas ? J'aimerais que ça existe dans la vraie vie :D</span></em></li>
 </ul>
 <h2 id="18-plusieurs-chiens-à-la-fois">18. Plusieurs chiens à la fois</h2>
-<p>Vous pouvez avoir plusieurs chiens, mais un seul sort avec vous à la fois : c'est le chien <span class="ig">actif</span>. Les autres attendent leur tour.</p>
-<blockquote class="quote">Ça devrait changer dans une version future.</blockquote>
-<p>Un chien passif est en pause :</p>
+<p>Avec l'option de bac à sable <strong><span class="ig">Meute de compagnons</span></strong> activée, ce qui est le cas par défaut, plus d'un compagnon sort avec vous à la fois. Ce groupe est la meute, et les animaux liés qui restent en dehors sont les passifs.</p>
+<p>Avec l'option désactivée, un seul sort avec vous à la fois, le chien <span class="ig">actif</span>, et les autres attendent leur tour. Pour changer, clic droit sur le chien → <strong><span class="ig">Sélectionner</span></strong>.</p>
+<h3 id="places-dans-la-meute">Places dans la meute</h3>
+<p>Vous commencez avec une place et en gagnez une de plus tous les 2 niveaux d'Élevage, jusqu'au plafond du monde :</p>
+<div class="tw"><table><thead><tr>
+<th>Élevage</th>
+<th>Places</th>
+</tr></thead><tbody>
+<tr>
+<td>0 ou 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 ou 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 ou plus</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>Le plafond est de 3 par défaut et va de 1 à 4 avec l'option <strong><span class="ig">Taille maximale de la meute</span></strong>. L'option <strong><span class="ig">Niveaux d'Élevage par place</span></strong> change le pas ; à 0, la compétence ne compte plus et toutes les places du plafond sont ouvertes dès le début.</p>
+<p>Pour mettre un animal dans la meute, clic droit dessus → <strong><span class="ig">Sélectionner Rex</span></strong>. Le message <em><span class="ig">Caramelo Rex a rejoint la meute.</span></em> apparaît et il devient le focus. Avec la meute pleine, l'avertissement dit ce qui manque : <em><span class="ig">La meute est pleine. Il faut augmenter le niveau d'Élevage.</span></em> ou <em><span class="ig">La meute est pleine (3 au maximum dans ce monde).</span></em> Avec la meute pleine, l'option reste en rouge et le même avertissement apparaît au survol. Pour en mettre un autre, retirez quelqu'un d'abord, même avec une seule place.</p>
+<p>Pour retirer un membre, <strong><span class="ig">Désélectionner Rex</span></strong>. Il reste où il est et redevient passif, et le reste de la meute continue avec vous. Vous pouvez aussi retirer un animal qui n'est pas chargé, qui est dans le véhicule, dans vos bras ou au loin : par le clic droit sur le panneau de la meute, par l'onglet <strong>Meute</strong> ou par l'onglet <strong>Mes compagnons</strong>. Il passe en Reste ici, là où il se trouve.</p>
+<p>Apprivoiser avec la meute pleine fonctionne : l'animal devient le vôtre, mais reste où il est jusqu'à ce que vous l'appeliez.</p>
+<p>Si le nombre de places diminue (vous avez perdu un niveau ou le serveur a changé le bac à sable), c'est le dernier arrivé qui sort en premier. Le focus ne sort jamais de cette façon.</p>
+<h3 id="le-focus">Le focus</h3>
+<p>Un membre de la meute est le focus. C'est sa fenêtre que la touche <strong>État</strong> ouvre, et c'est à lui que s'adresse la catégorie du radial qui porte le nom de l'animal. Avec <strong><span class="ig">Touches d'ordre : seulement l'animal ciblé</span></strong>, les touches d'ordre ne s'adressent aussi qu'à lui. Les ordres de la catégorie <strong><span class="ig">Meute</span></strong> continuent d'aller à tous.</p>
+<p>Pour changer, cliquez sur sa ligne dans le <a href="#le-panneau-de-la-meute">panneau de la meute</a>, faites un clic droit sur le membre → <strong><span class="ig">Mettre le focus sur Rex</span></strong>, ou utilisez la touche <strong><span class="ig">Changer le focus de la meute</span></strong>, qui passe au suivant.</p>
+<h3 id="ordres-à-la-meute">Ordres à la meute</h3>
+<p>Avec 2 membres ou plus dans la meute, les touches <strong>Viens ici</strong>, <strong>Suis moi</strong>, <strong>Reste ici</strong>, <strong>Garde</strong>, <strong>Va chercher</strong>, <strong>Attaque le plus proche</strong>, <strong>Alerte</strong>, <strong>Discret</strong>, <strong>Silencieux</strong>, <strong>Auto-protection</strong>, <strong>Charge</strong>, <strong>Chasse</strong>, <strong>Aller à un endroit</strong> et <strong>Faire diversion</strong> s'adressent à toute la meute. Le bouton <strong><span class="ig">Touches d'ordre : toute la meute</span></strong> de l'onglet Paramètres passe à <strong><span class="ig">Touches d'ordre : seulement l'animal ciblé</span></strong>.</p>
+<p>Le radial gagne la catégorie <strong><span class="ig">Meute</span></strong>, avec les mêmes ordres et en plus <strong><span class="ig">Nourrir la meute</span></strong>, <strong><span class="ig">Donner à boire à la meute</span></strong>, <strong><span class="ig">Les caresser tous</span></strong> et <strong>Tours ▸</strong>, qui ouvre les quatre tours et un <strong>Retour</strong>. Par le menu contextuel, l'ordre ne vaut que pour l'animal sur lequel vous avez cliqué.</p>
+<p>Un ordre qu'aucune race de la meute ne sait faire n'apparaît pas : sans Dogue allemand, pas de <strong>Charge</strong>. Quand aucun membre ne peut l'exécuter maintenant, la part devient grise avec la raison, par exemple <em><span class="ig">Faire diversion (Obéissance 3)</span></em>, et le clic montre la raison sans rien envoyer.</p>
+<p>L'ordre est entendu par les membres à 15 cases de vous ou moins, ou à la moitié de cette distance sur un autre étage. La réponse tient en une seule ligne, avec qui a obéi, qui a refusé, qui ne sait pas encore le faire et combien étaient trop loin : <em><span class="ig">Faire diversion: Rex a obéi; Bob ne sait pas encore le faire; 1 hors de portée de voix</span></em>. Un membre qui n'a pas la compétence de l'ordre reste hors de la ligne, et seuls ceux qui l'ont vraiment fait comptent comme <span class="ig">a obéi</span>. <strong>Va chercher</strong>, l'alerte, l'auto-protection, la chasse et les deux <span class="ig">arrêter</span> atteignent n'importe quel membre chargé, même au loin.</p>
+<p>Les ordres de tour, de charge et de chasse ont des règles de meute :</p>
+<ul>
+<li><strong>Aller à un endroit :</strong> vous cliquez une fois sur le sol, et chaque membre reçoit sa propre case : celle du clic, puis les voisines, jusqu'à 2 cases d'elle. Une case derrière un mur, une fenêtre ou une porte fermée ne compte pas. Sans case libre, le membre compte comme un refus.</li>
+<li><strong>Faire diversion :</strong> un seul aboie, le plus loin de vous. La fois suivante, c'est le suivant qui aboie. Si tous sont en recharge, l'avertissement de recharge apparaît une fois.</li>
+<li><strong>Flairer un objet</strong> et <strong>Rapporter un objet pendant votre sommeil :</strong> tous ceux qui entendent mémorisent l'objet que vous avez en main. Rapporter ne vaut que pour ceux qui portent des sacoches. Un objet manquant, lourd ou absent du butin donne un seul avertissement, et personne ne bouge.</li>
+<li><strong><span class="ig">Arrêter de pister Marteau</span></strong> et <strong><span class="ig">Arrêter de chercher Marteau</span> :</strong> ils prennent la place du tour quand un membre garde une odeur, et tous l'oublient.</li>
+<li><strong>Charge :</strong> chaque membre va sur un zombie différent devant vous. Deux ne vont sur le même que s'il y a moins de zombies que de membres. Celui qui est en recharge refuse.</li>
+<li><strong>Chasse</strong> / <strong>Arrête de chasser :</strong> le nom suit le focus. Active ou désactive la chasse chez tous les chasseurs de la meute.</li>
+</ul>
+<p><strong><span class="ig">Nourrir la meute</span></strong>, <strong><span class="ig">Donner à boire à la meute</span></strong> et <strong><span class="ig">Les caresser tous</span></strong> font une tournée avec les actions habituelles, une par membre proche de vous, en commençant par celui qui en a le plus besoin. Celui qui n'en a pas besoin est laissé de côté, et si personne n'en a besoin, le jeu affiche <em><span class="ig">Personne dans la meute n'en a besoin pour l'instant.</span></em></p>
+<h3 id="marcher-ensemble">Marcher ensemble</h3>
+<ul>
+<li>Chaque membre suit avec sa propre <strong><span class="ig">Distance de suivi</span></strong>, et ils ne s'entassent pas sur la même case.</li>
+<li>Quand vous restez immobile 8 secondes, la meute se met à l'aise autour de vous : ils marchent, reniflent et se couchent. Quand vous repartez, ils se remettent à suivre.</li>
+<li>En voiture, chaque membre en Suis moi monte avec vous. Avec l'option <strong><span class="ig">La meute a besoin de places</span></strong> activée, seul monte celui qui trouve un siège libre, et une remorque attelée ajoute 4 places. Celui qui ne rentre pas passe en Reste ici : <em><span class="ig">Caramelo Rex reste sur place : plus de place dans le véhicule.</span></em></li>
+<li>Un seul membre fait la sentinelle : celui qui a le meilleur Flair parmi ceux qui sont à 15 cases de vous ou moins. Ceux qui sont plus loin font le guet chacun de leur côté.</li>
+</ul>
+<h3 id="le-panneau-de-la-meute">Le panneau de la meute</h3>
+<p>Avec 2 membres ou plus dans la meute, un panneau apparaît sur le côté gauche de l'écran, et vous pouvez le faire glisser où vous voulez. Il revient au même endroit la fois suivante. Le titre affiche <strong>Meute</strong> et combien ils sont, comme <strong><span class="ig">2/3</span></strong>. Le niveau de la place suivante est dans l'onglet <strong>Meute</strong>.</p>
+<p>Chaque ligne a la tête de la race, le nom et l'état : <strong><span class="ig">suit</span></strong>, <strong><span class="ig">reste</span></strong>, <strong><span class="ig">garde</span></strong>, <strong><span class="ig">dans le véhicule</span></strong>, <strong><span class="ig">porté</span></strong> ou <strong><span class="ig">loin</span></strong>. Sous le nom se trouvent les barres de santé, de faim, de soif et de stress. Le focus a une bande dorée sur le bord et le nom en doré. Celui qui n'est pas chargé apparaît grisé et sans barres.</p>
+<p>Cliquer sur une ligne passe le focus à ce membre, même au loin. Cliquer sur la ligne du focus ouvre sa fenêtre. Le texte au survol dit ce que fait le clic. Faire glisser le panneau ne déclenche rien.</p>
+<p>Le clic droit donne <strong>Suis moi</strong>, <strong>Reste ici</strong>, <strong>Viens ici</strong>, <strong>Va chercher</strong>, <strong><span class="ig">Mettre le focus sur Rex</span></strong>, <strong>État</strong> et <strong><span class="ig">Désélectionner Rex</span></strong> pour lui seul. Sur une ligne <strong><span class="ig">loin</span></strong>, <strong><span class="ig">dans le véhicule</span></strong> ou <strong><span class="ig">porté</span></strong>, il reste <strong><span class="ig">Mettre le focus sur Rex</span></strong> et <strong><span class="ig">Désélectionner Rex</span></strong>.</p>
+<p>Le X du titre ferme le panneau. Pour le rouvrir, utilisez la touche <strong><span class="ig">Afficher ou masquer le panneau de la meute</span></strong>, le bouton <strong><span class="ig">Panneau de la meute : désactivé</span></strong> en haut de l'onglet <strong>Meute</strong> ou le même bouton dans l'onglet Paramètres.</p>
+<p>Les moodles de chien regroupent la meute : une icône par type, au niveau du membre qui va le plus mal, avec le nombre de membres dans cet état dans le coin et les noms au survol.</p>
+<h3 id="un-bonus-de-race-à-la-fois">Un bonus de race à la fois</h3>
+<p>Avec des races différentes dans la meute, un seul moodle de race est actif à la fois. Les autres n'apparaissent pas et ne font aucun effet. Vous choisissez lequel dans l'onglet <strong>Meute</strong> de la fenêtre du chien (voir <a href="#longlet-meute">L'onglet "Meute"</a>). Sans choix, ou si l'élu est loin ou mal soigné, c'est le premier disponible qui vaut. Changer le focus ne change pas le bonus. Les moodles de soins, comme la faim, la soif et ceux des médicaments, restent tous.</p>
+<p>Le premier choix est libre. Après un changement, le suivant attend 30 minutes de jeu : <em><span class="ig">Changement de bonus possible dans 20 min.</span></em> L'attente continue même si la race choisie quitte la meute.</p>
+<h3 id="combat-en-meute">Combat en meute</h3>
+<ul>
+<li>Tous les membres mordent, et la meute se répartit : chacun va sur le zombie le plus proche de lui qu'aucun membre de la meute ne mord encore. Deux membres ne mordent le même zombie que lorsqu'il y a moins de zombies que de membres, et quand un autre zombie arrive, l'un de ceux qui en partageaient un va sur lui.</li>
+<li>Un membre en <strong><span class="ig">Seulement tenir en respect</span></strong> tient le zombie en respect : il reste à environ 2 cases et demie du zombie et aboie contre lui. Avec la sentinelle en <strong>Alerte</strong>, l'aboiement est un vrai bruit et attire les zombies. Tenir en respect stresse moitié moins, rapporte 30% de l'XP de Combat et, si le zombie arrive au contact, donne une petite chance de blessure.</li>
+<li>Celui qui mord par derrière un zombie tenu en respect a plus de chances de le renverser.</li>
+<li>La panique d'un membre se transmet à ceux qui sont proches, et un membre calme, avec une loyauté de 60 ou plus, calme ses voisins. Si la moitié de la meute quitte le combat, le reste se replie vers vous : <em><span class="ig">La meute se replie vers vous.</span></em> Pendant le repli, chacun mord encore un zombie qui arrive à 2 cases de lui ou de vous.</li>
+<li>Quand un membre meurt, la meute se replie vers vous pendant 20 secondes : <em><span class="ig">La meute a perdu l'un des siens et se replie vers vous.</span></em> Pendant le repli, chacun mord encore un zombie qui arrive à 2 cases de lui ou de vous. L'ordre d'attaque passe par-dessus.</li>
+</ul>
+<p>Chaque animal a aussi sa propre <strong><span class="ig">Façon de se battre</span></strong>, dans le menu contextuel :</p>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>Ce que ça fait</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Automatique</strong></td>
+<td>Le comportement par défaut</td>
+</tr>
+<tr>
+<td><strong>Seulement tenir en respect</strong></td>
+<td>Ne mord jamais, tient seulement en respect</td>
+</tr>
+<tr>
+<td><strong>Rester hors des combats</strong></td>
+<td>Ne se bat qu'avec l'ordre d'attaque</td>
+</tr>
+</tbody></table></div>
+<p>Ça vaut aussi pour l'animal qui sort seul avec vous.</p>
+<h3 id="liens-entre-les-animaux">Liens entre les animaux</h3>
+<p>Avec l'option <strong><span class="ig">Liens entre membres de la meute</span></strong> activée, ce qui est le cas par défaut, chaque paire de vos animaux a une affinité de 0 à 100. Elle commence ainsi :</p>
+<div class="tw"><table><thead><tr>
+<th>Paire</th>
+<th>Affinité de départ</th>
+</tr></thead><tbody>
+<tr>
+<td>Mère, père, chiot, frères et sœurs ou le couple qui s'est reproduit</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Même espèce</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Espèces différentes</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>L'affinité monte toutes les 10 minutes de jeu où les deux sont près l'un de l'autre, et un peu plus quand ils sont couchés ensemble. Manger ensemble, dans la même heure, et sortir indemnes d'un combat côte à côte la font bondir. À plus de 40 cases l'un de l'autre, elle baisse lentement. Près de 100, elle monte de plus en plus lentement.</p>
+<p>Avec 3 membres ou plus dans la meute, le membre qui a la plus grande somme d'affinité est la référence (en cas d'égalité, plus d'Obéissance, puis plus d'âge). Sur un ordre de meute, elle obéit en premier, et quand elle obéit, les autres refusent deux fois moins souvent. Sa panique pèse plus sur les voisins. Le panneau affiche <strong><span class="ig">référence</span></strong>. Si la référence meurt, la meute passe 1 jour de jeu sans aucune.</p>
+<p>À l'aise, ils vivent ensemble. Deux membres restés à plus de 15 cases l'un de l'autre se reniflent quand ils se retrouvent. Avec une affinité de 40 ou plus, l'un lèche l'autre quand il est stressé ou blessé, ce qui soulage un peu le stress. À 50 ou plus, ils se couchent ensemble et jouent à se courir après.</p>
+<p>Un chiot près d'un adulte avec qui il a une affinité de 40 ou plus gagne de l'XP dans les compétences où l'adulte est meilleur.</p>
+<p>Avec l'option <strong><span class="ig">Jalousie</span></strong> activée, un membre qui a passé 2 heures de jeu sans nourriture ni caresse de votre part et qui en voit un autre, à 10 cases ou moins, recevoir de la nourriture ou une caresse devient un peu stressé, gémit et, s'il est en Suis moi, vient à côté de vous. Ça arrive au plus une fois par demi-heure. Le Golden et le Labrador la ressentent bien moins.</p>
+<p>Quand un membre meurt, chaque animal qui avait une affinité de 25 ou plus avec lui est en deuil pendant 9 minutes de jeu par point : avec une affinité de 70, environ 10 heures et demie. En deuil, il ne court pas, ne se met pas à l'aise, ne prend pas l'initiative au combat et pleure la nuit. Il mord quand même le zombie qui arrive à 2 cases de lui ou de vous, et il obéit à l'ordre d'attaque. Les caresses raccourcissent le deuil de 90 minutes. Le panneau affiche <strong><span class="ig">en deuil</span></strong>.</p>
+<h3 id="espèces-ensemble">Espèces ensemble</h3>
+<p>Le chat entre dans la meute comme n'importe quel chien, mais il ne se bat pas. Quand un zombie arrive à 6 cases de lui ou de vous, il se replie derrière vous et se remet à suivre ensuite. Il suit aussi 1 case plus loin qu'un chien.</p>
+<h3 id="les-passifs">Les passifs</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>Chien actif</th>
-<th>Chien passif</th>
+<th>Membre de la meute</th>
+<th>Passif</th>
 </tr></thead><tbody>
 <tr>
 <td>Vous suit</td>
 <td>Oui</td>
-<td>Non, il reste là où il est</td>
+<td>Non, il reste dans la zone où vous l'avez laissé</td>
 </tr>
 <tr>
 <td>Ressent la faim et la soif</td>
 <td>Oui</td>
-<td>Non, et ça ne s'accumule pas pour plus tard</td>
+<td>Non, il est en pause</td>
 </tr>
 <tr>
 <td>Mange à la gamelle</td>
 <td>Oui</td>
-<td>Non, et il n'en a pas besoin</td>
+<td>Non</td>
 </tr>
 <tr>
 <td>Perd de la loyauté tout seul</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Oui, s'il est à proximité</td>
 </tr>
 </tbody></table></div>
-<p>Pour changer, clic droit sur le chien → <strong><span class="ig">Sélectionner</span></strong>. Le menu d'un chien passif ne montre que ce qui marche sur lui.</p>
+<p>Le passif n'a pas besoin de la gamelle. Son menu ne montre que ce qui marche sur lui.</p>
 <h3 id="longlet-mes-compagnons-le-registre">L'onglet "Mes compagnons" : le registre</h3>
 <p>Il liste tous les chiens liés à vous, avec avatar, nom, race, sexe, compétences et l'état du moment :</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>Ce que ça veut dire</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>Dans la meute</strong></td>
+<td>Il est dans votre meute</td>
+</tr>
+<tr>
 <td><strong>Actif</strong></td>
-<td>C'est le chien que vous utilisez</td>
+<td>C'est le chien que vous utilisez, avec la meute désactivée</td>
 </tr>
 <tr>
 <td><strong>À proximité</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Vous n'êtes jamais allé près de lui depuis que vous l'avez lié</td>
 </tr>
 </tbody></table></div>
-<p>Trois boutons par chien : <strong>Va chercher</strong> | <strong>État</strong> | <strong>Sélectionner</strong>.</p>
+<p>Trois boutons par chien : <strong>Va chercher</strong> | <strong>État</strong> | <strong>Sélectionner</strong>. Sur un membre de la meute, le troisième devient <strong>Désélectionner</strong>, qui marche même quand il est hors de portée. Avec la meute pleine, <strong>Sélectionner</strong> est désactivé et le texte au survol en donne la raison en rouge.</p>
 <p><strong>Va chercher</strong> sur un chien proche est un simple téléport. Sur un chien au loin, il demande confirmation (<em><span class="ig">Rappeler Caramelo Rex de loin? Votre sifflement va attirer les zombies.</span></em>) et fait réapparaître le chien avec ses compétences, ses gènes, son nom et ses sacoches.</p>
 <p>Chaque chien a un temps de recharge de 2 heures de jeu. Pendant ce temps : <em><span class="ig">Caramelo Rex a été rappelé récemment, attendez un peu avant de le rappeler à nouveau.</span></em></p>
 <blockquote class="quote">Quand un chien disparaît, le mod prévient : <em><span class="ig">Caramelo Rex a disparu! Ouvrez Mes compagnons (bouton patte) pour le rappeler.</span></em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>Actions :</strong> Va chercher | Renommer | Relâcher</li>
 </ul>
 <p>Dans un véhicule, tout ce qui exige le chien dans le monde est grisé (<em><span class="ig">Indisponible lorsque vous conduisez, votre compagnon voyage avec vous.</span></em>) et la ligne d'actions devient <strong>Nourrir | Renommer | Donner à boire</strong>.</p>
+<h3 id="longlet-meute">L'onglet "Meute"</h3>
+<p>N'apparaît qu'avec l'option <strong><span class="ig">Meute de compagnons</span></strong> activée, y compris dans la fenêtre ouverte sans chien.</p>
+<ul>
+<li>En haut, les places, comme <strong><span class="ig">Places 2/3</span></strong>, et le niveau de la suivante. À droite, le bouton <strong><span class="ig">Panneau de la meute : activé</span></strong> ou <strong><span class="ig">Panneau de la meute : désactivé</span></strong> affiche ou masque le <a href="#le-panneau-de-la-meute">panneau de la meute</a>. Avec moins de 2 membres dans la meute, le panneau n'apparaît pas, et le texte au survol du bouton le signale.</li>
+<li><strong><span class="ig">Bonus disponibles dans la meute</span> :</strong> une icône par race de la meute qui a un moodle, la même que le moodle à l'écran. L'actif a un anneau doré autour et la ligne <strong><span class="ig">Actif : Courage (Rex)</span></strong> à côté. Une icône grisée est une race dont l'animal n'est pas proche, en bonne santé, loyal et bien soigné en ce moment. Cliquer sur une icône choisit ce bonus. Le texte au survol montre le nom, l'effet, qui le donne et, après un changement, combien de minutes il reste avant le suivant. Disparaît quand les moodles de race sont désactivés dans le bac à sable.</li>
+<li>Une ligne par membre, avec photo, nom, race, barres de santé, de faim, de soif et de stress, et l'état. Le focus a le nom en doré. Sans personne dans la meute, la liste explique comment en appeler un.</li>
+</ul>
+<p>Les boutons valent pour le membre sélectionné : <strong>Mettre le focus sur</strong>, <strong>État</strong> et <strong>Désélectionner</strong>. À l'ouverture de l'onglet, le focus est déjà sélectionné. Pour appeler un animal dans la meute, faites un clic droit sur lui ou passez par l'onglet <strong>Mes compagnons</strong>.</p>
 <h3 id="longlet-mes-compagnons">L'onglet "Mes compagnons"</h3>
-<p>Voir <a href="#18-plusieurs-chiens-à-la-fois">Plusieurs chiens à la fois</a>.</p>
+<p>Le registre de tous vos animaux, y compris ceux au loin et les disparus, avec <strong>Va chercher</strong>. Voir <a href="#18-plusieurs-chiens-à-la-fois">Plusieurs chiens à la fois</a>.</p>
 <h3 id="longlet-paramètres">L'onglet "Paramètres"</h3>
 <p>Ces options sont propres à chaque joueur et n'affectent personne d'autre sur le serveur :</p>
 <ul>
-<li><strong>Interface :</strong> <span class="ig">Textes d'état : activés/désactivés</span> (les avertissements flottants au-dessus de la tête du chien), <span class="ig">Image d'humeur : activée/désactivée</span> (les moodles de chien) et <span class="ig">Nom de l'animal : activé/désactivé</span> (le nom au-dessus du chien et le <span class="ig">Propriétaire : Untel</span> des chiens des autres).</li>
+<li><strong>Interface :</strong> <span class="ig">Textes d'état : activés/désactivés</span> (les avertissements flottants au-dessus de la tête du chien), <span class="ig">Image d'humeur : activée/désactivée</span> (les moodles de chien) et <span class="ig">Nom de l'animal : activé/désactivé</span> (le nom au-dessus du chien et le <span class="ig">Propriétaire : Untel</span> des chiens des autres). Juste en dessous se trouvent <span class="ig">Touches d'ordre : toute la meute/seulement l'animal ciblé</span> et <span class="ig">Panneau de la meute : activé/désactivé</span>, expliqués dans <a href="#18-plusieurs-chiens-à-la-fois">Plusieurs chiens à la fois</a>.</li>
 <li><strong>Son :</strong> volume général, couper le son, et des barres séparées pour <strong>Aboiements</strong>, <strong>Effets</strong> et <strong>Ambiance</strong>.</li>
 <li><strong>Repas automatique :</strong> la barre <span class="ig">Mange ou boit quand la faim ou la soif atteint</span>.</li>
-<li><strong>Raccourcis clavier :</strong> les 16 actions, avec <strong>Réassigner</strong> et <strong>Effacer</strong>.</li>
+<li><strong>Raccourcis clavier :</strong> les 18 actions, avec <strong>Réassigner</strong> et <strong>Effacer</strong>.</li>
 </ul>
 <blockquote class="quote">Si les aboiements vous gênent, la barre <strong>Aboiements</strong> ne baisse que ça, sans couper la moindre mécanique.</blockquote>
 <h2 id="20-ce-qui-saffiche-à-lécran">20. Ce qui s'affiche à l'écran</h2>
 <h3 id="moodles-de-chien">Moodles de chien</h3>
-<p>Les moodles de chien se placent à gauche de la colonne de moodles habituelle du jeu. Chaque race a le sien. Détail complet dans le <a href="breeds.html" class="xlink">manuel des races</a>.</p>
+<p>Les moodles de chien se placent à gauche de la colonne de moodles habituelle du jeu. Chaque race a le sien. Détail complet dans le <a href="breeds.html" class="xlink">manuel des races</a>. Avec la meute, un seul moodle de race est actif à la fois ; voir <a href="#un-bonus-de-race-à-la-fois">Un bonus de race à la fois</a>.</p>
 <p>Ceux que n'importe quel chien peut donner :</p>
 <div class="tw"><table><thead><tr>
 <th>Icône</th>
@@ -2602,7 +2768,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tbody></table></div>
 <blockquote class="quote">Valable pour tous les moodles de race : sur un chien déloyal, malade, ou qui a très faim ou très soif, le moodle s'éteint jusqu'à ce qu'il soit soigné de nouveau.</blockquote>
 <h3 id="textes-au-dessus-de-la-tête">Textes au-dessus de la tête</h3>
-<p>Le chien empile plusieurs lignes de statut au-dessus de sa tête, visibles à 14 cases et seulement au même étage. De haut en bas : l'alerte de la sentinelle, son état (<strong>Terrifié</strong>, <strong>En panique</strong>, <strong>Gravement blessé</strong>, <strong>Désobéissant</strong>, <strong>Blessé</strong>, <strong>Nerveux</strong>), ce qu'il est en train de faire (manger, chasser, flairer, s'occuper du bétail), la recharge de la Charge chez le Dogue allemand (<strong><span class="ig">Charge dans 12 min</span></strong>), la gestation, et le nom, toujours en dernier.</p>
+<p>Le chien empile plusieurs lignes de statut au-dessus de sa tête, visibles à 14 cases et seulement au même étage. De haut en bas : l'alerte de la sentinelle, son état (<strong>Terrifié(e)</strong>, <strong>En panique</strong>, <strong>Gravement blessé(e)</strong>, <strong>Désobéissant(e)</strong>, <strong>Blessé(e)</strong>, <strong>Nerveux</strong>), ce qu'il est en train de faire (manger, chasser, flairer, s'occuper du bétail), la recharge de la Charge chez le Dogue allemand (<strong><span class="ig">Charge dans 12 min</span></strong>), la gestation, et le nom, toujours en dernier.</p>
 <p>L'option <strong><span class="ig">Textes d'état : désactivés</span></strong> (onglet Paramètres) efface tout sauf le nom, et l'option <strong><span class="ig">Nom de l'animal : désactivé</span></strong> (même onglet) n'efface que le nom et le <span class="ig">Propriétaire : Untel</span>. Les deux désactivées, plus rien n'est dessiné. Chacune ne vaut que pour son joueur. L'option du bac à sable <strong><span class="ig">Afficher le nom des chiens</span></strong> est une règle du monde et efface l'étiquette entière pour tout le monde.</p>
 <p>Le chien d'un autre joueur n'affiche que <strong><span class="ig">Propriétaire : Untel</span></strong>, la gestation et le nom.</p>
 <p>Quand la menace est un loup, l'alerte de la sentinelle remplace <span class="ig">zombie</span> par loup : <em><span class="ig">Loup au loin</span></em>, <em><span class="ig">Loup à proximité</span></em>, <em><span class="ig">Loup tout près !</span></em> et <em><span class="ig">Une meute de loups !</span></em>. Voir <a href="#7-animaux-agressifs">Animaux agressifs</a>.</p>
@@ -2616,7 +2782,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Il sert à retrouver un chien resté en arrière, ou votre chien après votre mort. Le marqueur ne devient jamais un symbole enregistré sur la carte.</p>
 <h2 id="21-objets-du-mod">21. Objets du mod</h2>
 <p>Le mod ajoute 44 objets : la gamelle, les sacoches, six médicaments de pharmacie, quatorze remèdes à base de plantes, quatorze plantes, deux poudres, deux huiles, le sirop brut, deux ingrédients (jus d'aloe vera et teinture de calendula) et le magazine Vétérinaire à domicile. Il n'existe ni collier, ni friandise spéciale, ni jouet, ni niche, ni chenil à construire. La nourriture pour chien du jeu de base est reconnue par le mod, mais ce n'est pas un objet à lui.</p>
-<p>Les médicaments de pharmacie sont l'<strong><span class="ig">Antibiotique pour animaux</span></strong>, le <strong><span class="ig">Vermifuge</span></strong>, le <strong><span class="ig">Vaccin</span></strong>, l'<strong><span class="ig">Antihystaminique</span></strong>, l'<strong><span class="ig">Antipuces et Tiques</span></strong> et le <strong><span class="ig">Médicament contre la dirofilariose</span></strong>, tous de poids 0,1 et avec plusieurs doses par boîte. Où les trouver et comment les donner est dans la section 8, à Médicaments. Les remèdes à base de plantes, les plantes et le magazine sont dans la section 8, à Remèdes à base de plantes et cataplasmes.</p>
+<p>Les médicaments de pharmacie sont l'<strong><span class="ig">Antibiotique pour animaux</span></strong>, le <strong><span class="ig">Vermifuge pour animaux</span></strong>, le <strong><span class="ig">Vaccin pour animaux</span></strong>, l'<strong><span class="ig">Antihystaminique pour animaux</span></strong>, l'<strong><span class="ig">Antipuces et Tiques</span></strong> et le <strong><span class="ig">Médicament contre la dirofilariose</span></strong>, tous de poids 0,1 et avec plusieurs doses par boîte. Où les trouver et comment les donner est dans la section 8, à Médicaments. Les remèdes à base de plantes, les plantes et le magazine sont dans la section 8, à Remèdes à base de plantes et cataplasmes.</p>
 <h3 id="à-quelle-fréquence-chaque-objet-apparaît">À quelle fréquence chaque objet apparaît</h3>
 <p>Chaque contenant que tu ouvres fait ses propres tirages, une maison avec plusieurs armoires te donne donc plusieurs chances. Les valeurs ci-dessous valent avec les options de butin du bac à sable par défaut.</p>
 <div class="tw"><table><thead><tr>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="pour-les-administrateurs">Pour les administrateurs</h3>
 <p>Il existe un <strong><span class="ig">Registre des compagnons (admin)</span></strong> : recherche par joueur, statut En ligne/Hors ligne, nombre de chiens et bouton Actualiser. Il existe aussi un panneau de réglage des performances du serveur en direct, décrit dans la section <a href="#26-réglage-fin-du-serveur-admin">26. Réglage fin du serveur</a>.</p>
 <h2 id="23-options-du-bac-à-sable">23. Options du bac à sable</h2>
-<p>La page <strong><span class="ig">Companion Dogs</span></strong> des paramètres du monde. Il y a 47 options.</p>
+<p>La page <strong><span class="ig">Companion Dogs</span></strong> des paramètres du monde. Il y a 53 options.</p>
 <blockquote class="quote">En multijoueur, c'est le réglage du serveur qui compte : depuis le panneau d'administration, le changement vaut tout de suite, pour tout le monde, et il est enregistré. En solo, cet écran ne s'ouvre qu'avec le jeu en mode debug (<code>-debug</code> dans les options de lancement Steam), et là aussi il vaut tout de suite. Sans debug, en solo, la façon de changer est de commencer un monde neuf.</blockquote>
 <h3 id="apprivoisement-et-apparition">Apprivoisement et apparition</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Foncer dans le chien en courant vous fait tomber, comme bousculer un zombie. Désactivé, vous le traversez</td>
 </tr>
 </tbody></table></div>
+<h3 id="meute-de-compagnons">Meute de compagnons</h3>
+<div class="tw"><table><thead><tr>
+<th>Option</th>
+<th>Défaut</th>
+<th>Ce qu'elle fait</th>
+</tr></thead><tbody>
+<tr>
+<td>Meute de compagnons</td>
+<td>Activé</td>
+<td>Plus d'un compagnon avec vous à la fois. Désactivé, un seul</td>
+</tr>
+<tr>
+<td>Taille maximale de la meute</td>
+<td>3</td>
+<td>Plafond de membres dans la meute, de 1 à 4. Sur un serveur plein, 2 est recommandé</td>
+</tr>
+<tr>
+<td>Niveaux d'Élevage par place</td>
+<td>2</td>
+<td>Une place au niveau 0, puis une de plus à chaque tranche de ce nombre de niveaux. 0 supprime l'exigence de compétence</td>
+</tr>
+<tr>
+<td>Liens entre membres de la meute</td>
+<td>Activé</td>
+<td>Affinité, référence et deuil</td>
+</tr>
+<tr>
+<td>Jalousie</td>
+<td>Activé</td>
+<td>Le membre en manque d'attention qui en voit un autre recevoir nourriture ou caresse se stresse et vient vers vous</td>
+</tr>
+<tr>
+<td>La meute a besoin de places</td>
+<td>Désactivé</td>
+<td>Activé, seul monte dans le véhicule celui qui trouve un siège libre ; une remorque attelée ajoute 4</td>
+</tr>
+</tbody></table></div>
 <h3 id="compétences-et-activités">Compétences et activités</h3>
 <div class="tw"><table><thead><tr>
 <th>Option</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong><span class="ig">Mon chien est mort.</span></strong> Un chien mort ne revient pas. La faim, la soif et la maladie non soignée ne tuent qu'avec l'option du bac à sable <strong><span class="ig">La maladie et la négligence peuvent tuer</span></strong> activée ; par défaut elle est désactivée et la santé s'arrête à 10%. Les sacoches et leur chargement restent au sol, là où il est tombé.</p>
 <p><strong><span class="ig">Ma capacité de charge a changé après l'installation du mod.</span></strong> Companion Dogs ne touche pas à votre poids maximum. Sur un serveur, il y a un détail du jeu de base : votre capacité reste bloquée sur une valeur basse, en ignorant la Force, jusqu'aux premiers dégâts encaissés par le personnage.</p>
 <p><strong><span class="ig">Je ne trouve ni réglisse, ni astragale, ni noix noire, ni géranium rose.</span></strong> Chaque nouvelle plante ne pousse qu'à certains mois et sur certains terrains. La réglisse et l'astragale poussent d'août à novembre, en Végétation et en Zone agricole ; la noix noire de septembre à novembre, en forêt ; le géranium rose de mai à septembre, sur l'herbe en ville et dans les zones de camping. En dehors de ça, cherchez dans le butin. Le tableau complet est dans <a href="#où-trouver-chaque-plante">Où trouver chaque plante</a>.</p>
+<p><strong><span class="ig">Je n'arrive pas à rejoindre le serveur après une mise à jour.</span></strong> Si le message est <em><span class="ig">File doesn't match the one on the server</span></em>, ou un autre qui commence par <em><span class="ig">File doesn't</span></em>, vos mods et ceux du serveur ne sont pas dans la même version. Le jeu ne traduit pas ce message. Presque toujours, le serveur ou vous êtes encore sur la version précédente du mod : fermez le jeu, laissez Steam finir le téléchargement et, si c'est vous qui hébergez, redémarrez le serveur une fois le mod mis à jour dessus. Vérifiez aussi qu'il n'y a pas une copie du mod dans le dossier <code>Zomboid\mods</code> à côté de celle de l'abonnement. Le fichier cité dans le message n'est presque jamais le coupable : c'est seulement là que le jeu a remarqué la différence.</p>
 <h2 id="25-retirer-le-mod-dune-sauvegarde-à-lire-avant">25. Retirer le mod d'une sauvegarde (À LIRE AVANT)</h2>
 <p><strong>Retirer Companion Dogs d'une sauvegarde qui contient des chiens fait disparaître des animaux qui ne viennent pas du mod</strong> : le bétail de l'enclos, les poules, tout ce qui se trouve dans cette région de la carte. C'est ainsi que Project Zomboid enregistre les animaux, et le mod ne peut plus se défendre une fois retiré.</p>
 <h3 id="pourquoi-ça-arrive">Pourquoi ça arrive</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Se désabonner du seul Rottweiler, du Doberman, du Labrador, du Pug (ou de n'importe quel autre) et continuer à jouer avec le mod de base cause le même problème, car les chiens de cette race restent enregistrés dans la sauvegarde.</p>
 <h3 id="si-vos-animaux-ont-déjà-disparu">Si vos animaux ont déjà disparu</h3>
 <p><strong>Réinstallez le mod tout de suite, avant de continuer à jouer ou de sauvegarder.</strong> Les animaux reviennent probablement. Une fois que le jeu a sauvegardé par-dessus, le fichier est perdu et il n'en existe aucune copie.</p>
-<p>Si ce qui est revenu à l'état d'origine, ce sont les meubles et le butin d'une zone, comme une maison entière, la cause est une gamelle restée au sol. Ce morceau de carte a une copie : le jeu garde le fichier qui a échoué dans le dossier <code>blam</code> de la sauvegarde, à côté d'un <code>_error.txt</code>. Jeu fermé et mod réactivé, faites une copie du dossier <code>map</code> de la sauvegarde et copiez <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> par-dessus <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Ce que vous avez changé dans cette zone après la remise à zéro est perdu.</p>
+<p>Si un morceau de la carte, comme une maison entière, a disparu ou n'apparaît plus, la cause est une gamelle restée au sol. Depuis la version 42.23 du jeu, ce morceau reste non chargé, et celui qui se trouvait dessus est déplacé à côté. Rien n'est perdu : fermez le jeu, réactivez le mod et la zone revient comme avant.</p>
+<p>Si c'est arrivé avant la 42.23, le jeu a recréé le morceau de zéro, avec les meubles et le butin du début. Vous pouvez encore le récupérer : le jeu garde le fichier qui a échoué dans le dossier <code>blam</code> de la sauvegarde, à côté d'un <code>_error.txt</code>. Jeu fermé et mod réactivé, faites une copie du dossier <code>map</code> de la sauvegarde et copiez <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> par-dessus <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Ce que vous avez changé dans cette zone après la remise à zéro est perdu.</p>
 <h3 id="comment-le-retirer-sans-risque">Comment le retirer sans risque</h3>
 <p>Étape 1 : gardez tous les addons activés. Vérifiez que chaque addon de race que vous avez utilisé dans cette sauvegarde est coché dans la liste de mods de cette sauvegarde (<strong><span class="ig">CHARGER</span></strong> &gt; la sauvegarde &gt; <strong><span class="ig">Choisir les Mods ...</span></strong>). Un addon désactivé cause déjà le problème décrit plus haut.</p>
 <p>Étape 2 : débarrassez-vous des chiens. Deux façons sûres :</p>

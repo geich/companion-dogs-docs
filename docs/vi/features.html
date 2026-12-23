@@ -639,6 +639,16 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="grp">
 <a class="s2" href="#18-nhiều-con-chó-cùng-lúc" data-id="18-nhiều-con-chó-cùng-lúc">18. Nhiều con chó cùng lúc</a>
 <div class="sub">
+<a class="s3" href="#chỗ-trong-bầy" data-id="chỗ-trong-bầy">Chỗ trong bầy</a>
+<a class="s3" href="#trọng-tâm" data-id="trọng-tâm">Trọng tâm</a>
+<a class="s3" href="#lệnh-cho-bầy" data-id="lệnh-cho-bầy">Lệnh cho bầy</a>
+<a class="s3" href="#đi-cùng-nhau" data-id="đi-cùng-nhau">Đi cùng nhau</a>
+<a class="s3" href="#bảng-bầy" data-id="bảng-bầy">Bảng bầy</a>
+<a class="s3" href="#mỗi-lần-một-buff-giống" data-id="mỗi-lần-một-buff-giống">Mỗi lần một buff giống</a>
+<a class="s3" href="#đánh-nhau-theo-bầy" data-id="đánh-nhau-theo-bầy">Đánh nhau theo bầy</a>
+<a class="s3" href="#gắn-bó-giữa-các-con-vật" data-id="gắn-bó-giữa-các-con-vật">Gắn bó giữa các con vật</a>
+<a class="s3" href="#các-loài-đi-cùng-nhau" data-id="các-loài-đi-cùng-nhau">Các loài đi cùng nhau</a>
+<a class="s3" href="#những-con-không-được-chọn" data-id="những-con-không-được-chọn">Những con không được chọn</a>
 <a class="s3" href="#mục-bạn-đồng-hành-của-tôi-sổ-đăng-ký" data-id="mục-bạn-đồng-hành-của-tôi-sổ-đăng-ký">Mục "Bạn đồng hành của tôi": sổ đăng ký</a>
 </div>
 </div>
@@ -647,6 +657,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <div class="sub">
 <a class="s3" href="#mục-kỹ-năng-và-tình-trạng" data-id="mục-kỹ-năng-và-tình-trạng">Mục "Kỹ năng và tình trạng"</a>
 <a class="s3" href="#mục-mệnh-lệnh" data-id="mục-mệnh-lệnh">Mục "Mệnh lệnh"</a>
+<a class="s3" href="#mục-bầy" data-id="mục-bầy">Mục "Bầy"</a>
 <a class="s3" href="#mục-bạn-đồng-hành-của-tôi" data-id="mục-bạn-đồng-hành-của-tôi">Mục "Bạn đồng hành của tôi"</a>
 <a class="s3" href="#mục-cài-đặt" data-id="mục-cài-đặt">Mục "Cài đặt"</a>
 </div>
@@ -684,6 +695,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#chăm-sóc-và-gắn-kết" data-id="chăm-sóc-và-gắn-kết">Chăm sóc và gắn kết</a>
 <a class="s3" href="#chăm-sóc-thú-y" data-id="chăm-sóc-thú-y">Chăm sóc thú y</a>
 <a class="s3" href="#hành-vi" data-id="hành-vi">Hành vi</a>
+<a class="s3" href="#bầy-bạn-đồng-hành" data-id="bầy-bạn-đồng-hành">Bầy bạn đồng hành</a>
 <a class="s3" href="#kỹ-năng-và-hoạt-động" data-id="kỹ-năng-và-hoạt-động">Kỹ năng và hoạt động</a>
 <a class="s3" href="#túi-yên" data-id="túi-yên">Túi yên</a>
 <a class="s3" href="#chó-con" data-id="chó-con">Chó con</a>
@@ -953,6 +965,14 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Giảm căng thẳng và tăng lòng trung thành</td>
 </tr>
 <tr>
+<td><strong>Chọn Rex làm trọng tâm</strong></td>
+<td>Khi bầy có từ 2 con trở lên, chuyển trọng tâm sang con đó</td>
+</tr>
+<tr>
+<td><strong>Cho cả bầy ăn</strong> / <strong>Cho cả bầy uống nước</strong> / <strong>Vuốt ve tất cả</strong></td>
+<td>Khi bầy có từ 2 con trở lên, làm một lượt cho mọi thành viên ở gần bạn</td>
+</tr>
+<tr>
 <td><strong>Ra lệnh đứng yên</strong> / <strong>Ra lệnh đi theo</strong></td>
 <td>Chuyển đổi giữa hai chế độ</td>
 </tr>
@@ -963,6 +983,10 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <tr>
 <td><strong>Tấn công mục tiêu gần nhất</strong></td>
 <td>Ra lệnh tấn công zombie gần nhất</td>
+</tr>
+<tr>
+<td><strong>Cách chiến đấu</strong> ▸</td>
+<td><strong>Tự động</strong>, <strong>Chỉ giữ chân</strong> hoặc <strong>Tránh xa đánh nhau</strong></td>
 </tr>
 <tr>
 <td><strong>Lao tới</strong></td>
@@ -993,19 +1017,25 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Chỉ chó nhỏ và chó con</td>
 </tr>
 <tr>
+<td><strong>Bỏ chọn Rex</strong></td>
+<td>Nó ở lại chỗ đang đứng và trở lại thành con không được chọn</td>
+</tr>
+<tr>
 <td><strong>Thả bạn đồng hành</strong></td>
 <td>Nó vẫn giữ huấn luyện và kỹ năng</td>
 </tr>
 </tbody></table></div>
+<p>Trên một con vật của bạn đang ở ngoài bầy, tùy chọn là <strong><span class="ig">Chọn Rex</span></strong>: nó vào bầy và trở thành trọng tâm. Khi bầy đã đầy, tùy chọn này hiện màu đỏ và không làm gì, còn khi rê chuột nó cho biết còn thiếu gì. Tên các tùy chọn giữ nguyên dù bầy đang bật hay tắt.</p>
 <blockquote class="quote"><strong><span class="ig">Canh gác</span></strong> không xuất hiện trong menu này. Lệnh đó chỉ có ở menu vòng tròn, trên phím tắt và trên nút trong mục Lệnh.</blockquote>
 <h3 id="b-menu-vòng-tròn-giữ-phím-q">b) Menu vòng tròn (giữ phím Q)</h3>
 <p>Mod chèn vào menu emote của game. Giữ phím Q, một danh mục mới hiện ra mang tên giống chó của bạn kèm biểu tượng bàn chân. Danh mục này chỉ hiện khi có chó đang được chọn ở gần.</p>
 <p>Các lát cắt gồm: <strong>Lại đây</strong>, <strong>Đi theo</strong>, <strong>Đứng yên</strong>, <strong>Canh gác</strong>, <strong>Báo động</strong>, <strong>Nhẹ tiếng</strong>, <strong>Im lặng</strong>, <strong>Tấn công mục tiêu gần nhất</strong>, <strong>Đi săn</strong> / <strong>Ngừng săn</strong>, <strong>Gọi về</strong>, <strong>Tình trạng</strong>, <strong>Tự bảo vệ: Bật</strong> / <strong>Tự bảo vệ: Tắt</strong>, <strong>Vuốt ve</strong>, <strong>Trò khéo ▸</strong> và <strong>Mở túi yên</strong> (nếu nó đang mang túi yên). Great Dane còn có <strong>Lao tới</strong>.</p>
 <p>Mèo không có Canh gác và Tấn công mục tiêu gần nhất, còn Chó Pug không có Nhẹ tiếng và Im lặng.</p>
+<p>Khi bầy có từ 2 con trở lên, nhóm của con chó mang tên con trọng tâm và mất các chế độ cảnh giới, và bên cạnh nó hiện nhóm <strong><span class="ig">Bầy</span></strong>, với các lệnh cho tất cả, việc chăm sóc cho tất cả, <strong>Trò khéo ▸</strong>, <strong>Lao tới</strong> và <strong>Đi săn</strong> / <strong>Ngừng săn</strong>. Xem <a href="#lệnh-cho-bầy">Lệnh cho bầy</a>.</p>
 <p>Chọn <strong>Trò khéo</strong> sẽ mở ra cấp thứ ba của menu vòng tròn với bốn trò khéo và một nút <strong>Quay lại</strong>. Trò khéo chưa mở khóa hiện icon đỏ và cấp yêu cầu trong tên, kiểu <em><span class="ig">Đánh lạc hướng (Vâng lời 3)</span></em>.</p>
 <p>Vài lệnh cũng khiến nhân vật của bạn ra dấu: gọi thì giơ tay lên, ra lệnh đứng yên thì làm động tác dừng lại, ra lệnh tấn công thì chỉ tay.</p>
 <h3 id="c-phím-tắt">c) Phím tắt</h3>
-<p>Có 16 hành động có thể gán phím và không hành động nào có sẵn phím định trước. Bạn thiết lập trong mục <strong><span class="ig">Cài đặt</span></strong> của cửa sổ chó.</p>
+<p>Có 18 hành động có thể gán phím và không hành động nào có sẵn phím định trước. Bạn thiết lập trong mục <strong><span class="ig">Cài đặt</span></strong> của cửa sổ chó.</p>
 <div class="tw"><table><thead><tr>
 <th>Hành động</th>
 <th>Làm gì</th>
@@ -1066,7 +1096,16 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td><strong>Đánh lạc hướng</strong></td>
 <td>Kích hoạt trò khéo</td>
 </tr>
+<tr>
+<td><strong>Đổi trọng tâm của bầy</strong></td>
+<td>Chuyển trọng tâm sang thành viên kế tiếp</td>
+</tr>
+<tr>
+<td><strong>Hiện hoặc ẩn bảng bầy</strong></td>
+<td>Bật và tắt bảng</td>
+</tr>
 </tbody></table></div>
+<p>Khi bầy có từ 2 con trở lên, các phím chế độ, cảnh giới, gọi, tấn công, tự bảo vệ, lao tới, săn mồi và các trò khéo Đến một vị trí và Đánh lạc hướng ra lệnh cho cả bầy. Xem <a href="#lệnh-cho-bầy">Lệnh cho bầy</a>.</p>
 <p>Nếu bạn chọn một phím đã được dùng, mod sẽ báo: <em><span class="ig">F đã được dùng cho: Đứng yên</span></em>. Chưa gán phím, nút hiện <em><span class="ig">Chưa gán</span></em>.</p>
 <h3 id="d-các-nút-trong-cửa-sổ-chó">d) Các nút trong cửa sổ chó</h3>
 <p>Mục <strong>Lệnh</strong> có tất cả dưới dạng nút bấm. Danh sách đầy đủ nằm ở <a href="#19-cửa-sổ-chó">Cửa sổ của chó</a>.</p>
@@ -1168,6 +1207,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Với <strong><span class="ig">Lao tới</span></strong>, thứ chỉ Great Dane có, nó chạy thẳng tới con zombie trước mặt bạn và húc ngã những con trên đường. Chi tiết nằm trong <a href="breeds.html" class="xlink">sổ tay giống chó</a>.</li>
 </ul>
 <p>Nó chỉ tấn công zombie thù địch. NPC đồng minh từ các mod khác (Bandits, A-Life) được tha.</p>
+<p>Khi bầy có từ 2 con trở lên, các thành viên chia nhau ra các con zombie. Xem <a href="#đánh-nhau-theo-bầy">Đánh nhau theo bầy</a>.</p>
 <h3 id="nó-không-cắn-xuyên-tường">Nó không cắn xuyên tường</h3>
 <p>Con chó chỉ giao chiến với zombie mà nó có thể đi bộ đến được. Zombie ở phía bên kia hàng rào hoặc trong một căn phòng đóng kín thì bị bỏ qua. Nếu nó cố thử và bị kẹt hai giây rưỡi mà không tiến triển, nó bỏ cuộc với mục tiêu đó và phớt lờ nó trong 12 giây.</p>
 <h3 id="nó-gây-sát-thương-bao-nhiêu">Nó gây sát thương bao nhiêu</h3>
@@ -2051,8 +2091,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 </tr>
 </tbody></table></div>
 <h2 id="11-chén-ăn-đồ-ăn-và-nước-không-cần-bạn">11. Chén ăn: đồ ăn và nước không cần bạn</h2>
-<p>Có chén, con chó đang được chọn tự ăn và tự uống nước.</p>
-<blockquote class="quote">Chỉ con chó đang được chọn mới cảm thấy đói và khát. Xem <a href="#18-nhiều-con-chó-cùng-lúc">Nhiều con chó cùng lúc</a>.</blockquote>
+<p>Có chén, con chó tự ăn và tự uống nước.</p>
 <h3 id="cách-dùng">Cách dùng</h3>
 <ol>
 <li>Kiếm một cái chén (công thức chế tạo hoặc loot, xem <a href="#21-vật-phẩm-của-mod">Vật phẩm của mod</a>).</li>
@@ -2105,6 +2144,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Không có chén ở tầng của nó, nó tìm ở tầng dưới và tầng trên rồi đi cầu thang. Nếu không lên được tầng có chén, nó bỏ cuộc sau 30 giây rồi tìm lại.</li>
 <li>Mỗi lần ghé qua giảm nửa thanh. Nó ăn trong khoảng 3 phút trong game.</li>
 <li>Trong lúc đi đến chén hoặc đang ăn, nó phớt lờ zombie và mọi thứ khác. Chỉ một mệnh lệnh của bạn mới làm gián đoạn. Một con chó hoảng loạn vì đói sẽ thoát hoảng loạn khi ăn.</li>
+<li>Chén của mod phục vụ từng con một, con kế tiếp chờ con trước ăn xong. Máng ăn phục vụ nhiều con cùng lúc. Một thành viên bầy phải chờ con khác sẽ mất một chút độ thân thiết với con đó.</li>
 </ul>
 <p>Trên đầu nó hiện <strong><span class="ig">Đang đi ăn</span></strong>, <strong><span class="ig">Đang ăn</span></strong>, <strong><span class="ig">Đang đi uống nước</span></strong>, <strong><span class="ig">Đang uống nước</span></strong>.</p>
 <blockquote class="quote">Ăn từ chén không cho độ trung thành.</blockquote>
@@ -2198,6 +2238,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Món đồ quá nặng: <em><span class="ig">Caramelo không thể mang nổi Anvil.</span></em></li>
 <li>Món đồ không nằm trong bảng loot của game: <em><span class="ig">Caramelo sẽ không biết tìm cái đó ở đâu.</span></em></li>
 </ul>
+<p>Khi bầy có từ 2 con trở lên, cả bốn trò khéo cũng ra lệnh được cho cả bầy. Xem <a href="#lệnh-cho-bầy">Lệnh cho bầy</a>.</p>
 <h2 id="14-săn-mồi">14. Săn mồi</h2>
 <p>Chế độ Săn mồi mặc định tắt và bạn bật riêng cho từng con chó: menu radial, phím tắt, hoặc nút trong mục Mệnh lệnh. <em><span class="ig">Caramelo Rex sẽ săn thú ở gần.</span></em></p>
 <h3 id="nó-săn-những-gì">Nó săn những gì</h3>
@@ -2390,28 +2431,141 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li>Công tắc <strong><span class="ig">Tạm dừng lớn lên</span></strong> đóng băng chó con ở kích thước đó trong lúc còn bật. <em><span class="ig">Chó con không bao giờ lớn hả? Ngoài đời mà cũng có nút này thì hay :D</span></em></li>
 </ul>
 <h2 id="18-nhiều-con-chó-cùng-lúc">18. Nhiều con chó cùng lúc</h2>
-<p>Bạn có thể có nhiều con chó, nhưng chỉ một con đi cùng bạn mỗi lần: đó là con chó <span class="ig">đang được chọn</span>. Những con còn lại chờ ở chế độ chờ.</p>
-<blockquote class="quote">Điều này sẽ thay đổi ở một bản cập nhật trong tương lai.</blockquote>
-<p>Một con chó không được chọn thì đứng yên:</p>
+<p>Khi tùy chọn sandbox <strong><span class="ig">Bầy bạn đồng hành</span></strong> được bật, là mặc định, nhiều bạn đồng hành đi cùng bạn một lúc. Nhóm này là bầy, còn những con vật đã gắn bó với bạn nhưng ở ngoài bầy là những con không được chọn.</p>
+<p>Khi tùy chọn bị tắt, mỗi lần chỉ một con đi cùng bạn, con chó <span class="ig">Đang được chọn</span>, và những con còn lại chờ ở chế độ chờ. Để đổi, chuột phải vào con chó → <strong><span class="ig">Chọn</span></strong>.</p>
+<h3 id="chỗ-trong-bầy">Chỗ trong bầy</h3>
+<p>Bạn bắt đầu với một chỗ và có thêm một chỗ sau mỗi 2 cấp Chăm sóc động vật, cho đến mức trần của thế giới:</p>
+<div class="tw"><table><thead><tr>
+<th>Chăm sóc động vật</th>
+<th>Chỗ</th>
+</tr></thead><tbody>
+<tr>
+<td>0 hoặc 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 hoặc 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 trở lên</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>Mức trần mặc định là 3 và chỉnh từ 1 đến 4 ở tùy chọn <strong><span class="ig">Kích thước bầy tối đa</span></strong>. Tùy chọn <strong><span class="ig">Cấp Chăm sóc động vật cho mỗi chỗ</span></strong> đổi bước tăng; ở mức 0 kỹ năng không còn tính và mọi chỗ đến mức trần đều mở ngay từ đầu.</p>
+<p>Để đưa một con vật vào bầy, chuột phải vào nó → <strong><span class="ig">Chọn Rex</span></strong>. Dòng <em><span class="ig">Caramelo Rex đã gia nhập bầy.</span></em> hiện lên và nó trở thành trọng tâm. Khi bầy đã đầy, thông báo cho biết còn thiếu gì: <em><span class="ig">Bầy đã đầy. Cần tăng cấp Chăm sóc động vật.</span></em> hoặc <em><span class="ig">Bầy đã đầy (tối đa 3 con trong thế giới này).</span></em> Khi bầy đã đầy, tùy chọn hiện màu đỏ và cùng thông báo đó hiện khi rê chuột. Muốn đưa thêm con khác, hãy đưa một con ra trước, kể cả khi chỉ có một chỗ.</p>
+<p>Để đưa ra, dùng <strong><span class="ig">Bỏ chọn Rex</span></strong>. Nó ở lại chỗ đang đứng và trở lại thành con không được chọn, còn phần còn lại của bầy tiếp tục đi cùng bạn. Bạn cũng đưa ra được con chưa được tải, đang ở trên xe, đang được bế hoặc ở xa: bằng chuột phải trong bảng bầy, qua mục <strong>Bầy</strong> hoặc qua mục <strong>Bạn đồng hành của tôi</strong>. Nó chuyển sang Đứng yên, ngay chỗ đang ở.</p>
+<p>Thuần hóa khi bầy đã đầy vẫn được: con vật thành của bạn, nhưng ở yên chỗ cũ cho đến khi bạn gọi.</p>
+<p>Nếu số chỗ giảm (bạn mất cấp hoặc server đổi sandbox), con vào sau cùng sẽ ra trước. Con trọng tâm không bao giờ bị đưa ra theo cách này.</p>
+<h3 id="trọng-tâm">Trọng tâm</h3>
+<p>Một thành viên bầy là trọng tâm. Phím <strong>Tình trạng</strong> mở cửa sổ của con này, và nhóm trong menu radial mang tên con vật cũng ra lệnh cho con này. Với <strong><span class="ig">Phím ra lệnh: chỉ con đang được chọn</span></strong>, các phím ra lệnh cũng chỉ ra lệnh cho con này. Các lệnh trong nhóm <strong><span class="ig">Bầy</span></strong> vẫn đến tất cả.</p>
+<p>Để đổi, nhấp vào dòng của nó trong <a href="#bảng-bầy">bảng bầy</a>, chuột phải vào thành viên → <strong><span class="ig">Chọn Rex làm trọng tâm</span></strong>, hoặc dùng phím <strong><span class="ig">Đổi trọng tâm của bầy</span></strong>, chuyển sang con kế tiếp.</p>
+<h3 id="lệnh-cho-bầy">Lệnh cho bầy</h3>
+<p>Khi bầy có từ 2 con trở lên, các phím <strong>Lại đây</strong>, <strong>Đi theo</strong>, <strong>Đứng yên</strong>, <strong>Canh gác</strong>, <strong>Gọi về</strong>, <strong>Tấn công mục tiêu gần nhất</strong>, <strong>Báo động</strong>, <strong>Nhẹ tiếng</strong>, <strong>Im lặng</strong>, <strong>Tự bảo vệ</strong>, <strong>Lao tới</strong>, <strong>Săn mồi</strong>, <strong>Đến một vị trí</strong> và <strong>Đánh lạc hướng</strong> ra lệnh cho cả bầy. Nút <strong><span class="ig">Phím ra lệnh: cả bầy</span></strong> trong mục Cài đặt chuyển sang <strong><span class="ig">Phím ra lệnh: chỉ con đang được chọn</span></strong>.</p>
+<p>Menu radial có thêm nhóm <strong><span class="ig">Bầy</span></strong>, với cùng các lệnh đó và thêm <strong><span class="ig">Cho cả bầy ăn</span></strong>, <strong><span class="ig">Cho cả bầy uống nước</span></strong>, <strong><span class="ig">Vuốt ve tất cả</span></strong> và <strong>Trò khéo ▸</strong>, mở ra bốn trò khéo và một nút <strong>Back</strong>. Từ menu ngữ cảnh, lệnh chỉ áp dụng cho con vật bạn đã nhấp vào.</p>
+<p>Lệnh mà không giống nào trong bầy biết làm thì không hiện: không có Great Dane thì không có <strong>Lao tới</strong>. Khi lúc này không thành viên nào làm được, ô đó chuyển màu xám kèm lý do, như <em><span class="ig">Đánh lạc hướng (Vâng lời 3)</span></em>, và khi nhấp chỉ hiện lý do mà không gửi gì.</p>
+<p>Con nghe được lệnh là con ở cách bạn không quá 15 ô, hoặc một nửa khoảng đó nếu ở tầng khác. Câu trả lời đến trong một dòng, cho biết con nào nghe lời, con nào không chịu, con nào chưa biết làm và bao nhiêu con ở quá xa: <em><span class="ig">Đánh lạc hướng: Rex đã nghe lời; Bob chưa biết làm; 1 con ở quá xa để nghe</span></em>. Con không có kỹ năng của lệnh thì không có trong dòng, và chỉ con thật sự đã làm mới được tính là <span class="ig">đã nghe lời</span>. <strong>Gọi về</strong>, báo động, tự bảo vệ, săn mồi và hai lệnh <span class="ig">ngừng</span> tới được mọi thành viên đã được tải, kể cả khi ở xa.</p>
+<p>Các lệnh trò khéo, lao tới và săn có quy tắc riêng cho bầy:</p>
+<ul>
+<li><strong>Đến một vị trí:</strong> bạn nhấp xuống đất một lần, và mỗi con nhận một ô của riêng nó: ô được nhấp, rồi các ô xung quanh, xa nhất 2 ô tính từ đó. Ô sau tường, cửa sổ hoặc cửa đóng không được tính. Hết ô trống thì thành viên đó được tính là từ chối.</li>
+<li><strong>Đánh lạc hướng:</strong> chỉ một con sủa, con ở xa bạn nhất. Lần sau, con kế tiếp sủa. Nếu tất cả đang hồi chiêu, thông báo hồi chiêu hiện một lần.</li>
+<li><strong>Đánh hơi tìm vật phẩm</strong> và <strong>Tìm đồ khi bạn ngủ:</strong> mọi con nghe thấy đều ghi nhớ món đồ trên tay bạn. Tìm đồ chỉ áp dụng cho con đang đeo túi yên. Món đồ không có, quá nặng hoặc không có trong loot chỉ cho một thông báo, và không con nào nhúc nhích.</li>
+<li><strong><span class="ig">Ngừng tìm Hammer</span></strong> (cho cả hai trò khéo): hiện thay chỗ trò khéo khi có thành viên đang giữ một mùi, và tất cả cùng quên mùi đó.</li>
+<li><strong>Lao tới:</strong> mỗi con nhắm một con zombie khác nhau trước mặt bạn. Hai con chỉ nhắm cùng một con khi số zombie ít hơn số thành viên. Con đang hồi chiêu sẽ từ chối.</li>
+<li><strong>Đi săn</strong> / <strong>Ngừng săn:</strong> tên theo con trọng tâm. Bật hoặc tắt việc săn ở mọi con biết săn trong bầy.</li>
+</ul>
+<p><strong><span class="ig">Cho cả bầy ăn</span></strong>, <strong><span class="ig">Cho cả bầy uống nước</span></strong> và <strong><span class="ig">Vuốt ve tất cả</span></strong> làm một lượt bằng các hành động thường lệ, mỗi thành viên ở gần bạn một lần, bắt đầu từ con cần nhất. Con không cần sẽ bị bỏ qua, và nếu không con nào cần thì hiện <em><span class="ig">Hiện không con nào trong bầy cần việc đó.</span></em></p>
+<h3 id="đi-cùng-nhau">Đi cùng nhau</h3>
+<ul>
+<li>Mỗi thành viên đi theo với <strong><span class="ig">Khoảng cách đi theo</span></strong> của riêng nó, và chúng không chen nhau trên cùng một ô.</li>
+<li>Khi bạn đứng yên 8 giây, bầy thong thả quanh đó: đi lại, đánh hơi và nằm xuống. Khi bạn đi tiếp, chúng lại đi theo.</li>
+<li>Trên xe, mỗi thành viên đang ở Đi theo đều lên xe với bạn. Khi tùy chọn <strong><span class="ig">Bầy cần chỗ ngồi trên xe</span></strong> được bật, chỉ con tìm được ghế trống mới lên, và một rơ-moóc đang móc thêm 4 chỗ. Con không vừa chỗ chuyển sang Đứng yên: <em><span class="ig">Caramelo Rex ở lại: trên xe hết chỗ.</span></em></li>
+<li>Chỉ một thành viên làm cảnh giới: con có Đánh hơi cao nhất trong số những con ở cách bạn không quá 15 ô. Con ở xa hơn tự canh lấy.</li>
+</ul>
+<h3 id="bảng-bầy">Bảng bầy</h3>
+<p>Khi bầy có từ 2 con trở lên, một bảng hiện ở bên trái màn hình, bạn kéo được nó đi bất cứ đâu. Lần sau nó quay lại đúng chỗ cũ. Tiêu đề hiện <strong>Bầy</strong> và số con trong đó, như <strong><span class="ig">2/3</span></strong>. Cấp của chỗ kế tiếp nằm ở mục <strong>Bầy</strong>.</p>
+<p>Mỗi dòng có đầu của giống, tên và trạng thái: <strong><span class="ig">đang theo</span></strong>, <strong><span class="ig">đứng yên</span></strong>, <strong><span class="ig">canh gác</span></strong>, <strong><span class="ig">trên xe</span></strong>, <strong><span class="ig">được bế</span></strong> hoặc <strong><span class="ig">ở xa</span></strong>. Dưới tên là các thanh sức khỏe, đói, khát và căng thẳng. Con trọng tâm có một dải vàng ở viền và tên màu vàng. Con chưa được tải hiện mờ và không có thanh.</p>
+<p>Nhấp vào một dòng chuyển trọng tâm sang thành viên đó, kể cả khi ở xa. Nhấp vào dòng của con trọng tâm mở cửa sổ của nó. Gợi ý khi rê chuột cho biết cú nhấp sẽ làm gì. Kéo bảng không kích hoạt gì cả.</p>
+<p>Chuột phải cho <strong>Đi theo</strong>, <strong>Đứng yên</strong>, <strong>Lại đây</strong>, <strong>Gọi về</strong>, <strong><span class="ig">Chọn Rex làm trọng tâm</span></strong>, <strong>Tình trạng</strong> và <strong><span class="ig">Bỏ chọn Rex</span></strong> chỉ cho con đó. Trên dòng <strong><span class="ig">ở xa</span></strong>, <strong><span class="ig">trên xe</span></strong> hoặc <strong><span class="ig">được bế</span></strong>, chỉ còn <strong><span class="ig">Chọn Rex làm trọng tâm</span></strong> và <strong><span class="ig">Bỏ chọn Rex</span></strong>.</p>
+<p>Dấu X trên tiêu đề đóng bảng. Để mở lại, dùng phím <strong><span class="ig">Hiện hoặc ẩn bảng bầy</span></strong>, nút <strong><span class="ig">Bảng bầy: Tắt</span></strong> ở đầu mục <strong>Bầy</strong> hoặc cùng nút đó trong mục Cài đặt.</p>
+<p>Moodle của chó gộp cả bầy: mỗi loại một biểu tượng, ở mức của thành viên tệ nhất, với số con đang như vậy ở góc và tên khi rê chuột.</p>
+<h3 id="mỗi-lần-một-buff-giống">Mỗi lần một buff giống</h3>
+<p>Khi bầy có nhiều giống, chỉ một moodle giống được bật mỗi lần. Những moodle khác không hiện và không có tác dụng. Bạn chọn cái nào ở mục <strong>Bầy</strong> của cửa sổ chó (xem <a href="#mục-bầy">Mục "Bầy"</a>). Nếu chưa chọn, hoặc con được chọn ở xa hay không được chăm tốt, thì dùng cái đầu tiên dùng được. Đổi trọng tâm không đổi buff. Các moodle chăm sóc, như đói, khát và moodle thuốc, vẫn hiện đủ.</p>
+<p>Lần chọn đầu tiên là tự do. Sau một lần đổi, lần tiếp theo phải chờ 30 phút trong game: <em><span class="ig">Có thể đổi buff sau 20 phút.</span></em> Thời gian chờ vẫn tính dù giống đã chọn rời khỏi bầy.</p>
+<h3 id="đánh-nhau-theo-bầy">Đánh nhau theo bầy</h3>
+<ul>
+<li>Mọi thành viên đều cắn, và bầy chia ra: mỗi con lao vào con zombie gần nó nhất mà chưa thành viên nào trong bầy cắn. Hai con chỉ cắn cùng một zombie khi số zombie ít hơn số thành viên, và khi có thêm một zombie đến, một trong những con đang cắn chung sẽ lao vào nó.</li>
+<li>Thành viên đặt ở <strong><span class="ig">Chỉ giữ chân</span></strong> sẽ giữ chân: đứng cách zombie khoảng 2 ô rưỡi và sủa vào nó. Khi cảnh giới ở <strong>Báo động</strong>, tiếng sủa là tiếng ồn thật và thu hút zombie. Giữ chân gây căng thẳng bằng một nửa, cho 30% XP Chiến đấu và, nếu zombie chạm tới, có một chút khả năng bị thương.</li>
+<li>Con cắn từ phía sau một zombie đang bị giữ chân có nhiều khả năng quật ngã nó hơn.</li>
+<li>Sự hoảng loạn của một thành viên lan sang những con ở gần, và một thành viên bình tĩnh có độ trung thành từ 60 trở lên làm những con xung quanh dịu lại. Nếu một nửa bầy rời trận, phần còn lại lùi về phía bạn: <em><span class="ig">Bầy đang lùi về phía bạn.</span></em> Trong lúc lùi, mỗi con vẫn cắn zombie đến trong vòng 2 ô quanh nó hoặc quanh bạn.</li>
+<li>Khi một thành viên chết, bầy lùi về phía bạn trong 20 giây: <em><span class="ig">Bầy mất một thành viên và lùi về phía bạn.</span></em> Trong lúc lùi, mỗi con vẫn cắn zombie đến trong vòng 2 ô quanh nó hoặc quanh bạn. Lệnh tấn công được ưu tiên hơn.</li>
+</ul>
+<p>Mỗi con vật cũng có <strong><span class="ig">Cách chiến đấu</span></strong> riêng, trong menu ngữ cảnh:</p>
+<div class="tw"><table><thead><tr>
+<th>Tùy chọn</th>
+<th>Làm gì</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Tự động</strong></td>
+<td>Mặc định</td>
+</tr>
+<tr>
+<td><strong>Chỉ giữ chân</strong></td>
+<td>Không bao giờ cắn, chỉ giữ chân</td>
+</tr>
+<tr>
+<td><strong>Tránh xa đánh nhau</strong></td>
+<td>Chỉ đánh khi có lệnh tấn công</td>
+</tr>
+</tbody></table></div>
+<p>Điều này cũng áp dụng cho con đi một mình với bạn.</p>
+<h3 id="gắn-bó-giữa-các-con-vật">Gắn bó giữa các con vật</h3>
+<p>Khi tùy chọn <strong><span class="ig">Gắn bó giữa các thành viên bầy</span></strong> được bật, là mặc định, mỗi cặp con vật của bạn có một độ thân thiết từ 0 đến 100. Nó bắt đầu như sau:</p>
+<div class="tw"><table><thead><tr>
+<th>Cặp</th>
+<th>Độ thân thiết ban đầu</th>
+</tr></thead><tbody>
+<tr>
+<td>Mẹ, cha, con, anh chị em hoặc cặp đã phối giống</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Cùng loài</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Khác loài</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>Độ thân thiết tăng sau mỗi 10 phút trong game mà hai con ở gần nhau, và tăng thêm một chút khi chúng nằm cùng nhau. Ăn cùng nhau, trong cùng một giờ, và sát cánh qua một trận đánh mà không sao thì tăng vọt. Khi cách nhau hơn 40 ô, nó giảm từ từ. Gần 100, nó tăng ngày càng chậm.</p>
+<p>Khi bầy có từ 3 con trở lên, thành viên có tổng độ thân thiết cao nhất là chỗ dựa (nếu bằng nhau thì xét Vâng lời cao hơn, rồi tuổi lớn hơn). Với một lệnh cho bầy, chỗ dựa nghe lời trước, và khi nó nghe lời thì những con khác từ chối ít đi một nửa. Sự hoảng loạn của nó ảnh hưởng mạnh hơn tới những con xung quanh. Trên bảng hiện <strong><span class="ig">chỗ dựa</span></strong>. Nếu chỗ dựa chết, bầy trải qua 1 ngày trong game mà không có chỗ dựa nào.</p>
+<p>Lúc thong thả, chúng sống chung với nhau. Hai thành viên từng cách nhau hơn 15 ô sẽ đánh hơi nhau khi gặp lại. Với độ thân thiết từ 40 trở lên, con này liếm con kia khi con kia căng thẳng hoặc bị thương, giúp giảm căng thẳng một chút. Từ 50 trở lên, chúng nằm cùng nhau và chơi đuổi bắt.</p>
+<p>Một con non ở gần một con trưởng thành mà nó có độ thân thiết từ 40 trở lên sẽ nhận XP ở các kỹ năng mà con trưởng thành giỏi hơn.</p>
+<p>Khi tùy chọn <strong><span class="ig">Ghen tị</span></strong> được bật, một thành viên đã 2 giờ trong game không được bạn cho ăn hay vuốt ve mà thấy con khác, trong vòng 10 ô, được cho ăn hoặc được vuốt ve sẽ căng thẳng một chút, rên rỉ và, nếu đang ở Đi theo, sẽ đến bên bạn. Việc này xảy ra nhiều nhất một lần mỗi nửa giờ. Golden và Labrador cảm thấy ít hơn nhiều.</p>
+<p>Khi một thành viên chết, mỗi con vật có độ thân thiết từ 25 trở lên với nó sẽ buồn thương 9 phút trong game cho mỗi điểm: với độ thân thiết 70, khoảng 10 giờ rưỡi. Khi buồn thương, nó không chạy, không thong thả, không chủ động trong trận đánh và khóc vào ban đêm. Nó vẫn cắn zombie tới gần trong vòng 2 ô quanh nó hoặc quanh bạn, và vẫn nghe lệnh tấn công. Vuốt ve rút ngắn thời gian buồn thương 90 phút. Trên bảng hiện <strong><span class="ig">đang buồn thương</span></strong>.</p>
+<h3 id="các-loài-đi-cùng-nhau">Các loài đi cùng nhau</h3>
+<p>Con mèo vào bầy như mọi con chó, nhưng không đánh nhau. Khi một zombie tới trong vòng 6 ô quanh nó hoặc quanh bạn, nó lùi ra sau lưng bạn rồi đi theo lại sau đó. Nó cũng đi theo xa hơn một con chó 1 ô.</p>
+<h3 id="những-con-không-được-chọn">Những con không được chọn</h3>
 <div class="tw"><table><thead><tr>
 <th></th>
-<th>Con chó đang được chọn</th>
-<th>Con chó không được chọn</th>
+<th>Thành viên bầy</th>
+<th>Con không được chọn</th>
 </tr></thead><tbody>
 <tr>
 <td>Đi theo bạn</td>
 <td>Có</td>
-<td>Không, nó đứng yên ở chỗ đang đứng</td>
+<td>Không, nó ở quanh khu bạn để nó lại</td>
 </tr>
 <tr>
 <td>Cảm thấy đói và khát</td>
 <td>Có</td>
-<td>Không, và không cộng dồn để sau</td>
+<td>Không, đang tạm dừng</td>
 </tr>
 <tr>
 <td>Ăn ở chén</td>
 <td>Có</td>
-<td>Không, và cũng không cần</td>
+<td>Không</td>
 </tr>
 <tr>
 <td>Tự mất độ trung thành</td>
@@ -2439,7 +2593,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Có, nếu ở gần</td>
 </tr>
 </tbody></table></div>
-<p>Để đổi, chuột phải vào con chó → <strong><span class="ig">Chọn</span></strong>. Menu của con chó không được chọn chỉ hiện những gì còn hoạt động trên nó.</p>
+<p>Con không được chọn không cần chén. Menu của con chó không được chọn chỉ hiện những gì còn hoạt động trên nó.</p>
 <h3 id="mục-bạn-đồng-hành-của-tôi-sổ-đăng-ký">Mục "Bạn đồng hành của tôi": sổ đăng ký</h3>
 <p>Liệt kê mọi con chó đã gắn bó với bạn, kèm ảnh đại diện, tên, giống, giới tính, kỹ năng và trạng thái hiện tại:</p>
 <div class="tw"><table><thead><tr>
@@ -2447,8 +2601,12 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <th>Ý nghĩa</th>
 </tr></thead><tbody>
 <tr>
+<td><strong>Trong bầy</strong></td>
+<td>Nó đang ở trong bầy của bạn</td>
+</tr>
+<tr>
 <td><strong>Đang được chọn</strong></td>
-<td>Con chó bạn đang dùng</td>
+<td>Con chó bạn đang dùng, khi bầy bị tắt</td>
 </tr>
 <tr>
 <td><strong>Ở gần</strong></td>
@@ -2475,7 +2633,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Bạn chưa từng đến gần nó kể từ khi gắn bó</td>
 </tr>
 </tbody></table></div>
-<p>Ba nút cho mỗi con chó: <strong>Gọi về</strong> | <strong>Tình trạng</strong> | <strong>Chọn</strong>.</p>
+<p>Ba nút cho mỗi con chó: <strong>Gọi về</strong> | <strong>Tình trạng</strong> | <strong>Chọn</strong>. Với thành viên bầy, nút thứ ba thành <strong>Bỏ chọn</strong>, dùng được cả khi nó ở ngoài tầm. Khi bầy đã đầy, <strong>Chọn</strong> bị vô hiệu và khi rê chuột sẽ hiện lý do màu đỏ.</p>
 <p><strong>Gọi về</strong> với một con chó ở gần chỉ là một cú dịch chuyển đơn giản. Với một con chó ở xa, nó yêu cầu xác nhận (<em><span class="ig">Gọi Caramelo Rex về từ xa? Tiếng huýt sáo lớn của bạn sẽ thu hút zombie.</span></em>) rồi làm con chó xuất hiện lại với kỹ năng, gene, tên và túi yên.</p>
 <p>Mỗi con chó có thời gian hồi chiêu 2 giờ trong game. Trong lúc đó: <em><span class="ig">Caramelo Rex vừa được gọi gần đây, hãy chờ một lúc rồi gọi lại.</span></em></p>
 <blockquote class="quote">Khi một con chó biến mất, mod cảnh báo bạn: <em><span class="ig">Caramelo Rex đã mất tích! Mở Bạn đồng hành của tôi (nút hình bàn chân) để gọi nó về.</span></em></blockquote>
@@ -2506,20 +2664,28 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <li><strong>Hành động:</strong> Gọi về | Đổi tên | Thả ra</li>
 </ul>
 <p>Trong xe, mọi thứ cần con chó có mặt ngoài thế giới đều bị vô hiệu hóa (<em><span class="ig">Không thể dùng khi đang lái xe vì bạn đồng hành đang đi cùng.</span></em>) và hàng hành động đổi thành <strong>Cho ăn | Đổi tên | Cho uống nước</strong>.</p>
+<h3 id="mục-bầy">Mục "Bầy"</h3>
+<p>Chỉ hiện khi tùy chọn <strong><span class="ig">Bầy bạn đồng hành</span></strong> được bật, kể cả trong cửa sổ mở mà không có chó.</p>
+<ul>
+<li>Ở trên cùng là số chỗ, như <strong><span class="ig">Chỗ 2/3</span></strong>, và cấp của chỗ kế tiếp. Bên phải, nút <strong><span class="ig">Bảng bầy: Bật</span></strong> hoặc <strong><span class="ig">Bảng bầy: Tắt</span></strong> hiện hoặc ẩn <a href="#bảng-bầy">bảng bầy</a>. Khi bầy có ít hơn 2 con thì bảng không hiện, và nút báo điều đó khi rê chuột.</li>
+<li><strong><span class="ig">Buff có trong bầy</span>:</strong> mỗi giống trong bầy có moodle được một biểu tượng, giống moodle trên màn hình. Cái đang bật có vòng vàng bao quanh và dòng <strong><span class="ig">Đang bật: Can đảm (Rex)</span></strong> bên cạnh. Biểu tượng mờ là giống mà con vật của nó lúc này không ở gần, không khỏe, không trung thành hoặc không được chăm tốt. Nhấp vào một biểu tượng để chọn buff đó. Khi rê chuột sẽ thấy tên, tác dụng, con nào cho buff và, sau một lần đổi, còn bao nhiêu phút nữa mới đổi tiếp được. Phần này biến mất khi moodle giống bị tắt trong sandbox.</li>
+<li>Mỗi thành viên một dòng, với ảnh, tên, giống, các thanh sức khỏe, đói, khát và căng thẳng và trạng thái. Con trọng tâm có tên màu vàng. Khi bầy không có ai, danh sách cho biết cách gọi một con.</li>
+</ul>
+<p>Các nút áp dụng cho thành viên đang chọn: <strong>Chọn làm trọng tâm</strong>, <strong>Tình trạng</strong> và <strong>Bỏ chọn</strong>. Khi mở mục, con trọng tâm đã được chọn sẵn. Để gọi một con vật vào bầy, chuột phải vào nó hoặc dùng mục <strong>Bạn đồng hành của tôi</strong>.</p>
 <h3 id="mục-bạn-đồng-hành-của-tôi">Mục "Bạn đồng hành của tôi"</h3>
-<p>Xem <a href="#18-nhiều-con-chó-cùng-lúc">Nhiều con chó cùng lúc</a>.</p>
+<p>Sổ ghi tất cả con vật của bạn, kể cả những con ở xa và bị lạc, với <strong>Gọi về</strong>. Xem <a href="#18-nhiều-con-chó-cùng-lúc">Nhiều con chó cùng lúc</a>.</p>
 <h3 id="mục-cài-đặt">Mục "Cài đặt"</h3>
 <p>Những tùy chọn này áp dụng riêng cho từng người chơi và không ảnh hưởng đến ai khác trên máy chủ:</p>
 <ul>
-<li><strong>Giao diện:</strong> <span class="ig">Chữ trạng thái: Bật/Tắt</span> (các dòng cảnh báo nổi trên đầu con chó), <span class="ig">Hình ảnh moodle: Bật/Tắt</span> (các moodle của chó) và <span class="ig">Tên thú cưng: Bật/Tắt</span> (tên phía trên con chó và dòng <span class="ig">Chủ: A</span> trên chó của người khác).</li>
+<li><strong>Giao diện:</strong> <span class="ig">Chữ trạng thái: Bật/Tắt</span> (các dòng cảnh báo nổi trên đầu con chó), <span class="ig">Hình ảnh moodle: Bật/Tắt</span> (các moodle của chó) và <span class="ig">Tên thú cưng: Bật/Tắt</span> (tên phía trên con chó và dòng <span class="ig">Chủ: A</span> trên chó của người khác). Ngay bên dưới là <span class="ig">Phím ra lệnh: cả bầy/chỉ con đang được chọn</span> và <span class="ig">Bảng bầy: Bật/Tắt</span>, được giải thích ở <a href="#18-nhiều-con-chó-cùng-lúc">Nhiều con chó cùng lúc</a>.</li>
 <li><strong>Âm thanh:</strong> âm lượng tổng, tắt tiếng, và các thanh trượt riêng cho <strong>Sủa</strong>, <strong>Hiệu ứng</strong> và <strong>Môi trường</strong>.</li>
 <li><strong>Tự ăn uống:</strong> thanh trượt <span class="ig">Ăn/uống khi mức đói hoặc khát đạt</span>.</li>
-<li><strong>Phím điều khiển:</strong> 16 hành động, với <strong>Gán lại</strong> và <strong>Xóa</strong>.</li>
+<li><strong>Phím điều khiển:</strong> 18 hành động, với <strong>Gán lại</strong> và <strong>Xóa</strong>.</li>
 </ul>
 <blockquote class="quote">Nếu tiếng sủa làm phiền bạn, thanh trượt <strong>Sủa</strong> chỉ hạ nhỏ mình nó, không tắt cơ chế nào khác.</blockquote>
 <h2 id="20-những-gì-hiện-trên-màn-hình">20. Những gì hiện trên màn hình</h2>
 <h3 id="moodle-của-chó">Moodle của chó</h3>
-<p>Moodle của chó nằm bên trái cột moodle thường của game. Mỗi giống có moodle riêng. Chi tiết đầy đủ ở <a href="breeds.html" class="xlink">tài liệu về giống</a>.</p>
+<p>Moodle của chó nằm bên trái cột moodle thường của game. Mỗi giống có moodle riêng. Chi tiết đầy đủ ở <a href="breeds.html" class="xlink">tài liệu về giống</a>. Khi có bầy, chỉ một moodle giống được bật mỗi lần; xem <a href="#mỗi-lần-một-buff-giống">Mỗi lần một buff giống</a>.</p>
 <p>Những moodle mà con chó nào cũng có thể có:</p>
 <div class="tw"><table><thead><tr>
 <th>Icon</th>
@@ -2701,7 +2867,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <h3 id="dành-cho-quản-trị-viên">Dành cho quản trị viên</h3>
 <p>Có một <strong><span class="ig">Sổ đăng ký bạn đồng hành (quản trị viên)</span></strong>: tìm theo người chơi, trạng thái Online/Offline, số lượng chó và nút Làm mới. Cũng có một bảng tinh chỉnh hiệu năng máy chủ theo thời gian thực, được mô tả ở mục <a href="#26-tinh-chỉnh-máy-chủ-quản-trị-viên">26. Tinh chỉnh máy chủ</a>.</p>
 <h2 id="23-tùy-chọn-sandbox">23. Tùy chọn sandbox</h2>
-<p>Trang <strong><span class="ig">Chó đồng hành</span></strong> trong phần cài đặt thế giới. Có 47 tùy chọn.</p>
+<p>Trang <strong><span class="ig">Chó đồng hành</span></strong> trong phần cài đặt thế giới. Có 53 tùy chọn.</p>
 <blockquote class="quote">Trong chế độ nhiều người chơi, cấu hình của máy chủ là cấu hình có hiệu lực: qua bảng quản trị, thay đổi có hiệu lực ngay cho tất cả mọi người và được lưu lại. Ở chế độ một người chơi, màn hình này chỉ mở được khi chơi ở chế độ debug (<code>-debug</code> trong tùy chọn khởi động của Steam), và ở đó thay đổi cũng có hiệu lực ngay. Không bật debug, ở chế độ một người chơi, cách duy nhất để thay đổi là bắt đầu một thế giới mới.</blockquote>
 <h3 id="thuần-hóa-và-xuất-hiện">Thuần hóa và xuất hiện</h3>
 <div class="tw"><table><thead><tr>
@@ -2932,6 +3098,43 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <td>Chạy va vào con chó khiến bạn ngã, giống như va vào zombie. Tắt đi, bạn đi xuyên qua nó</td>
 </tr>
 </tbody></table></div>
+<h3 id="bầy-bạn-đồng-hành">Bầy bạn đồng hành</h3>
+<div class="tw"><table><thead><tr>
+<th>Tùy chọn</th>
+<th>Mặc định</th>
+<th>Chức năng</th>
+</tr></thead><tbody>
+<tr>
+<td>Bầy bạn đồng hành</td>
+<td>Bật</td>
+<td>Nhiều bạn đồng hành đi cùng bạn một lúc. Khi tắt, chỉ một con</td>
+</tr>
+<tr>
+<td>Kích thước bầy tối đa</td>
+<td>3</td>
+<td>Mức trần số thành viên trong bầy, từ 1 đến 4. Trên server đông người, nên dùng 2</td>
+</tr>
+<tr>
+<td>Cấp Chăm sóc động vật cho mỗi chỗ</td>
+<td>2</td>
+<td>Một chỗ ở cấp 0 và thêm một chỗ sau mỗi chừng ấy cấp. 0 bỏ yêu cầu kỹ năng</td>
+</tr>
+<tr>
+<td>Gắn bó giữa các thành viên bầy</td>
+<td>Bật</td>
+<td>Độ thân thiết, chỗ dựa và buồn thương</td>
+</tr>
+<tr>
+<td>Ghen tị</td>
+<td>Bật</td>
+<td>Thành viên thiếu quan tâm thấy con khác được cho ăn hoặc vuốt ve sẽ căng thẳng và đến chỗ bạn</td>
+</tr>
+<tr>
+<td>Bầy cần chỗ ngồi trên xe</td>
+<td>Tắt</td>
+<td>Khi bật, chỉ con tìm được ghế trống mới lên xe; rơ-moóc đang móc thêm 4 chỗ</td>
+</tr>
+</tbody></table></div>
 <h3 id="kỹ-năng-và-hoạt-động">Kỹ năng và hoạt động</h3>
 <div class="tw"><table><thead><tr>
 <th>Tùy chọn</th>
@@ -3027,6 +3230,7 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p><strong><span class="ig">Con chó của tôi đã chết.</span></strong> Chó chết không quay lại được. Đói, khát và bệnh không được chữa chỉ gây chết khi bật tùy chọn sandbox <strong><span class="ig">Bệnh tật và bỏ bê có thể gây chết</span></strong>; mặc định tùy chọn này tắt và sinh lực dừng ở 10%. Túi yên cùng hàng hóa bên trong rơi xuống đất ngay chỗ nó ngã xuống.</p>
 <p><strong><span class="ig">Sức chứa của tôi thay đổi sau khi cài mod.</span></strong> Companion Dogs không đụng vào trọng lượng tối đa của bạn. Trên máy chủ có một chi tiết của game gốc: sức chứa của bạn bị kẹt ở một giá trị thấp, bỏ qua Sức mạnh, cho đến khi nhân vật lãnh sát thương đầu tiên.</p>
 <p><strong><span class="ig">Tôi không tìm thấy cam thảo, hoàng kỳ, vỏ óc chó đen hay phong lữ hồng.</span></strong> Mỗi thảo mộc mới chỉ mọc vào vài tháng và ở vài địa hình. Cam thảo và hoàng kỳ có từ tháng 8 đến tháng 11, ở Vegetation và Farmland; vỏ óc chó đen từ tháng 9 đến tháng 11, trong rừng; phong lữ hồng từ tháng 5 đến tháng 9, trên cỏ trong thành phố và ở trailer park. Ngoài thời gian đó, hãy tìm trong loot. Bảng đầy đủ ở <a href="#tìm-từng-loại-thảo-mộc-ở-đâu">Tìm từng loại thảo mộc ở đâu</a>.</p>
+<p><strong><span class="ig">Cập nhật xong thì tôi không vào được máy chủ.</span></strong> Nếu thông báo là <em><span class="ig">File doesn't match the one on the server</span></em>, hoặc một thông báo khác bắt đầu bằng <em><span class="ig">File doesn't</span></em>, thì mod của bạn và của máy chủ đang ở hai phiên bản khác nhau. Game không dịch thông báo này. Gần như lúc nào cũng là máy chủ hoặc bạn vẫn còn ở phiên bản mod trước: tắt game, để Steam tải xong và, nếu bạn là người mở máy chủ, khởi động lại máy chủ sau khi mod trên đó đã cập nhật. Kiểm tra cả xem có bản sao nào của mod trong thư mục <code>Zomboid\mods</code> bên cạnh bản đã đăng ký không. Tệp được nêu trong thông báo gần như không bao giờ là thủ phạm: đó chỉ là chỗ game nhận ra sự khác biệt.</p>
 <h2 id="25-gỡ-mod-khỏi-một-save-đọc-trước-khi-làm">25. Gỡ mod khỏi một save (ĐỌC TRƯỚC KHI LÀM)</h2>
 <p><strong>Gỡ Companion Dogs khỏi một save đã có chó sẽ làm biến mất những con vật không thuộc về mod</strong>: gia súc trong chuồng, gà, bất cứ thứ gì đang ở vùng bản đồ đó. Đây là cách Project Zomboid lưu trữ động vật, và mod không có cách nào tự bảo vệ sau khi đã bị gỡ.</p>
 <h3 id="vì-sao-điều-này-xảy-ra">Vì sao điều này xảy ra</h3>
@@ -3035,7 +3239,8 @@ Mods=CompanionDogs;CompanionDogsRottweiler;CompanionDogsDoberman;CompanionDogsLa
 <p>Hủy đăng ký chỉ riêng Rottweiler, Doberman, Labrador, Pug (hoặc bất kỳ giống nào khác) rồi tiếp tục chơi với mod gốc cũng gây ra vấn đề y hệt, vì chó của giống đó vẫn còn được ghi trong save.</p>
 <h3 id="nếu-động-vật-đã-biến-mất">Nếu động vật đã biến mất</h3>
 <p><strong>Cài lại mod ngay bây giờ, trước khi chơi tiếp hoặc lưu game.</strong> Động vật nhiều khả năng sẽ quay lại. Sau khi game lưu đè lên, tệp đó mất hẳn và không có bản sao lưu nào của nó.</p>
-<p>Nếu thứ quay về trạng thái ban đầu là đồ đạc và đồ nhặt được của cả một khu, như nguyên một căn nhà, nguyên nhân là một cái chén còn nằm trên mặt đất. Mảnh bản đồ này có bản sao: game giữ tệp bị lỗi trong thư mục <code>blam</code> của save, cạnh một tệp <code>_error.txt</code>. Tắt game, bật lại mod, sao lưu thư mục <code>map</code> của save rồi chép <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> đè lên <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Những gì bạn thay đổi ở khu đó sau lần đặt lại sẽ mất.</p>
+<p>Nếu một mảnh bản đồ, như nguyên một căn nhà, biến mất hoặc không hiện ra nữa, nguyên nhân là một cái chén còn nằm trên mặt đất. Từ phiên bản 42.23 của game, mảnh đó được để nguyên không tải, và ai đang đứng trên đó sẽ được chuyển sang bên cạnh. Không có gì bị mất: tắt game, bật lại mod và khu đó trở lại như cũ.</p>
+<p>Nếu chuyện này xảy ra trước 42.23, game đã tạo lại mảnh đó từ đầu, với đồ đạc và đồ nhặt được như lúc mới bắt đầu. Vẫn còn cứu được: game giữ tệp bị lỗi trong thư mục <code>blam</code> của save, cạnh một tệp <code>_error.txt</code>. Tắt game, bật lại mod, sao lưu thư mục <code>map</code> của save rồi chép <code>blam/&lt;x&gt;/&lt;y&gt;.bin</code> đè lên <code>map/&lt;x&gt;/&lt;y&gt;.bin</code>. Những gì bạn thay đổi ở khu đó sau lần đặt lại sẽ mất.</p>
 <h3 id="cách-gỡ-an-toàn">Cách gỡ an toàn</h3>
 <p>Bước 1: giữ mọi addon đang bật. Kiểm tra xem mọi addon giống mà bạn từng dùng trong save đó có được đánh dấu trong danh sách mod của save ấy không (<strong><span class="ig">LOAD</span></strong> &gt; save đó &gt; <strong><span class="ig">Choose Mods...</span></strong>). Một addon bị tắt là đã đủ gây ra vấn đề mô tả ở trên.</p>
 <p>Bước 2: loại bỏ những con chó. Có hai cách an toàn:</p>

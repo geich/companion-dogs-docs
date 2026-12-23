@@ -440,6 +440,7 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 <a class="s3" href="#a-dieta" data-id="a-dieta">A dieta</a>
 <a class="s3" href="#sexo-ao-nascer" data-id="sexo-ao-nascer">Sexo ao nascer</a>
 <a class="s3" href="#raças-hostis-aggression" data-id="raças-hostis-aggression">Raças hostis: aggression</a>
+<a class="s3" href="#o-bloco-pack" data-id="o-bloco-pack">O bloco pack</a>
 </div>
 </div>
 <div class="grp">
@@ -464,10 +465,15 @@ html{scroll-padding-top:calc(var(--top-h) + 16px);}
 </div>
 <div class="grp">
 <a class="s2" href="#10-o-moodle-da-raça" data-id="10-o-moodle-da-raça">10. O moodle da raça</a>
+<div class="sub">
+<a class="s3" href="#um-bônus-de-xp-para-o-dono" data-id="um-bônus-de-xp-para-o-dono">Um bônus de XP para o dono</a>
+<a class="s3" href="#uma-opção-na-aba-configurações" data-id="uma-opção-na-aba-configurações">Uma opção na aba Configurações</a>
+</div>
 </div>
 <div class="grp">
 <a class="s2" href="#11-hooks" data-id="11-hooks">11. Hooks</a>
 <div class="sub">
+<a class="s3" href="#o-pack" data-id="o-pack">O pack</a>
 <a class="s3" href="#mods-de-npc" data-id="mods-de-npc">Mods de NPC</a>
 </div>
 </div>
@@ -737,6 +743,11 @@ if not (CD and CD.registerBreed and (CD.API_VERSION or 0) &gt;= 3) then return e
 <td><code>true</code> ou uma tabela: todo adulto da raça sem dono e nunca domado ataca jogador (API 12). Veja "Raças hostis" abaixo.</td>
 </tr>
 <tr>
+<td><code>pack</code></td>
+<td>desligado</td>
+<td>como o animal se comporta no pack do dono (API 15). Veja "O bloco pack" abaixo.</td>
+</tr>
+<tr>
 <td><code>downedAnim</code></td>
 <td>false</td>
 <td>true quando o seu modelo tem <code>Rac_DownedLie</code>, <code>Rac_DownedRest</code> e <code>Rac_DownedUp</code>. O bicho hostil derrotado passa a deitar e respirar nesses clips. Sem ele, deita no <code>Rac_Dead</code>.</td>
@@ -1000,6 +1011,54 @@ sterileMale = true,</code></pre>
 <p>Marque <code>canThump = false</code> nos três tipos de animal, depois do helper de comportamento, como o lobo faz. A engine liga a flag por padrão, e aí o bicho que foi atacado, que está com muita fome ou sede, ou com estresse alto bate em porta e janela, e o que está com muita fome ou sede traça caminho através delas, então porta fechada pode não encerrar a perseguição.</p>
 <p>Cada campo é conferido quando a raça registra, e cada problema imprime uma linha no log com a chave da raça. Valor fora da faixa cai no padrão, e chance escrita em porcentagem (<code>warnChance = 40</code>) ganha a dica de que o certo é 0.4. Chave desconhecida sai, e a linha lista as válidas. Valor que não é <code>true</code>, <code>false</code> nem tabela deixa a raça mansa.</p>
 <p>Um base mais velho que a API 12 ignora o campo, e a raça fica mansa.</p>
+<h3 id="o-bloco-pack">O bloco pack</h3>
+<p>A partir da API 15 o jogador pode sair com vários companheiros ao mesmo tempo, o pack. A tabela opcional <code>pack</code> diz como o seu animal se comporta nele:</p>
+<pre><code>CD.registerBreed({ ...,
+    pack = { role = "none", avoidFights = true, followSlack = 1, hunts = true },
+})</code></pre>
+<p>Esse é o bloco do gato. Todo campo é opcional:</p>
+<div class="tw"><table><thead><tr>
+<th>Campo</th>
+<th>Valores</th>
+<th>O que faz</th>
+</tr></thead><tbody>
+<tr>
+<td><code>role</code></td>
+<td><code>"catch"</code>, <code>"bay"</code>, <code>"none"</code></td>
+<td>o papel dele na briga em pack. <code>"catch"</code> morde, <code>"bay"</code> só acua o zumbi, <code>"none"</code> fica de fora. Sem o campo, vale <code>"catch"</code> para raça com a habilidade de combate e <code>"none"</code> para raça sem ela.</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>"ground"</code>, <code>"carried"</code></td>
+<td><code>"carried"</code> é para animal pequeno. Em Seguir, quando o dono anda e ele fica 4 tiles ou mais para trás, ele sai do mundo e vai junto com o dono, como cão no carro. Volta ao chão quando o dono fica 8 segundos parado. O painel do pack mostra ele no colo. Sem o campo, vale <code>"ground"</code>.</td>
+</tr>
+<tr>
+<td><code>hunts</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>é predador das raças que declaram <code>prey</code>.</td>
+</tr>
+<tr>
+<td><code>prey</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>é presa das raças que declaram <code>hunts</code>. Predador e presa começam com afinidade 0, e enquanto ela fica abaixo de 30 a presa ganha estresse a cada 10 minutos de jogo que passa perto do predador.</td>
+</tr>
+<tr>
+<td><code>avoidFights</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>com um zumbi a 6 tiles dele ou do dono, recua para trás do dono e volta pelo seguir normal.</td>
+</tr>
+<tr>
+<td><code>jealousy</code></td>
+<td>0 a 1</td>
+<td>quanto ciúme ele sente. Sem o campo, vale 1. O Golden e o Labrador usam 0,2.</td>
+</tr>
+<tr>
+<td><code>followSlack</code></td>
+<td>0 a 4</td>
+<td>tiles que ele mantém atrás do dono ao seguir, somados à escolha do próprio jogador.</td>
+</tr>
+</tbody></table></div>
+<p>Um campo errado cai com uma linha nomeada no log, e a raça registra mesmo assim. O base faz a mesma conferência por <code>CD.validateBreedPack(def)</code>. Um base mais velho que a API 15 ignora o bloco, então ele não precisa de guarda própria.</p>
 <h2 id="6-desligando-um-sistema-inteiro">6. Desligando um sistema inteiro</h2>
 <p>As cinco habilidades são os cinco sistemas:</p>
 <div class="tw"><table><thead><tr>
@@ -1278,10 +1337,38 @@ end)</code></pre>
     end,
 }</code></pre>
 <p><code>condition</code> devolve o nível, ou 0 para "não aparece". <code>apply</code> recebe os game-minutes desde a última chamada, então multiplique o seu efeito por <code>elapsedMin</code>.</p>
+<p>A descrição pode quebrar em linhas com <code>&lt;br&gt;</code>, e o balão cresce para caber.</p>
 <p>Moodle que muda de estado em vez de sumir tem três campos opcionais. <code>tintFor(dog)</code> devolve a cor do fundo em r, g, b, e nil mantém <code>tintR</code>/<code>tintG</code>/<code>tintB</code>. <code>nameText(player)</code> e <code>descText(player)</code> devolvem o texto do balão, e nil mantém o texto de <code>nameKey</code> e <code>descKey</code>. O Dogue Alemão usa os três no moodle da Investida, que fica amarelo e mostra os minutos que faltam durante a recarga.</p>
 <p>Entregue o ícone em seis tamanhos, de 32 a 128 pixels. A interface escolhe o tamanho pela escala do jogador, e tamanho faltando aparece como um quadrado vazio. O ícone aparece na faixa do próprio mod, e não entre os moodles do vanilla.</p>
+<p>Com o pack ligado, o base deixa um moodle de raça ativo por vez: a raça que o dono escolheu na aba Pack, senão a raça do foco, senão a primeira disponível. Os outros não aparecem e o <code>apply</code> deles não roda, e o <code>onDeactivate</code> do seu roda quando ele sai desse jeito. Moodle sem <code>breed</code> não é afetado. O seu addon não precisa mudar nada: com <code>breed</code> igual à chave da sua raça, como acima, a aba Pack também mostra o seu ícone para o dono escolher.</p>
+<h3 id="um-bônus-de-xp-para-o-dono">Um bônus de XP para o dono</h3>
+<p>Desde a API 14 um moodle pode fazer o dono aprender algumas perícias mais rápido, como fazem o Golden Retriever e o Husky. Registre o bônus num arquivo shared, para o servidor conhecer:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.registerOwnerXPBoost("shadowsense", {
+        breed = "pug",
+        perks = function() return { Perks.Sneak, Perks.Lightfoot } end,
+        mult = function() return 1.2 end,
+    })
+end</code></pre>
+<p>Depois o moodle só liga e desliga:</p>
+<pre><code>apply = function(player, dog, elapsedMin)
+    CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", true)
+end,
+onDeactivate = function(player)
+    if player then
+        CD.setOwnerXP(player, player:getPlayerNum(), "shadowsense", false)
+    end
+end,</code></pre>
+<p>O servidor dá o bônus como XP extra enquanto o moodle está no ar, e só com um cão ativo daquela raça. Com o pack ligado, ligar o bônus de uma raça desliga o das outras. Nada é gravado no personagem, então o bônus acaba quando o cão sai, quando o save carrega e quando o addon é removido. O livro de perícia usa o mesmo espaço de multiplicador; vale o maior, e os dois não se somam. <code>perks</code> é uma função porque o base lê a lista em jogo, não na carga.</p>
+<p>Se uma versão antiga do seu addon gravou o bônus no personagem com <code>addXpMultiplier</code>, acrescente <code>legacy = true</code>. O base tira essa entrada uma vez por personagem, só nas perícias da lista e só até o seu multiplicador.</p>
+<h3 id="uma-opção-na-aba-configurações">Uma opção na aba Configurações</h3>
+<p>Desde a API 14 um addon pode pôr o próprio botão de liga/desliga na aba Configurações, embaixo de "Nome do pet". A escolha vale por máquina e fica salva com as outras configurações. Registre num arquivo de client:</p>
+<pre><code>if (CD.API_VERSION or 0) &gt;= 14 then
+    CD.Settings.registerToggle({ id = "pugShadow", onKey = "IGUI_PD_PugShadowOn", offKey = "IGUI_PD_PugShadowOff" })
+end</code></pre>
+<p>Leia onde for usar, com <code>CD.Settings.getToggle("pugShadow")</code>. O id aceita letras, números e <code>_</code>; <code>default = false</code> faz começar desligado. As duas chaves de texto são suas, em toda língua que o addon traz. O Malinois usa isso para esconder a seta do faro.</p>
 <h2 id="11-hooks">11. Hooks</h2>
-<p>Duas listas de funções que o base chama no server. Acrescente nelas a partir de um arquivo shared.</p>
+<p>Listas de funções que o base chama no server. Acrescente nelas a partir de um arquivo shared.</p>
 <p><code>CD.onHuntDelivered</code>, da API 2, é chamada logo depois de o bicho largar o abate aos pés do dono:</p>
 <pre><code>CD.onHuntDelivered[#CD.onHuntDelivered + 1] = function(animal, owner)
     -- server side, so this is the right place to write mod data
@@ -1293,30 +1380,76 @@ end</code></pre>
 <p>O upkeep recomputa e sobrescreve o valor todo ciclo, então qualquer coisa escrita por fora se perde no tick seguinte. Use o hook para condição que vem do ambiente, como calor, frio ou chuva.</p>
 <p>Em multiplayer, o client nunca escreve ModData. Escrita do lado do client sobrescreve a cópia do server no sync seguinte, e o sintoma aparece minutos depois, em outro lugar sem relação. Faça o trabalho num arquivo de server, ou num destes hooks.</p>
 <p>Os números do painel <strong>SERVER TUNING</strong> são constantes <code>CD.*</code> comuns, e um addon pode atribuir uma delas num arquivo shared ou server, no load. A partir da API 9 o painel toma o valor em vigor quando o server termina de carregar como o padrão daquele controle: ele fica valendo até um admin digitar por cima, o botão de reset volta para ele, e o painel mostra esse número como padrão. Num base mais antigo o painel gravava o valor de fábrica de volta a cada boot. Atribua no load, não a partir de um evento posterior, senão a próxima mudança em qualquer controle devolve o valor de fábrica.</p>
+<h3 id="o-pack">O pack</h3>
+<p>A partir da API 15 o base expõe o pack para outros mods. Estas leituras funcionam no server e no client:</p>
+<div class="tw"><table><thead><tr>
+<th>Função</th>
+<th>Devolve</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CD.packOf(player)</code></td>
+<td>os tokens do pack do jogador, do menor para o maior, numa cópia</td>
+</tr>
+<tr>
+<td><code>CD.packFocusOf(player)</code></td>
+<td>o token do foco, ou <code>nil</code> com o pack vazio</td>
+</tr>
+<tr>
+<td><code>CD.packRole(animal)</code></td>
+<td><code>"catch"</code> ou <code>"bay"</code> enquanto o server tem o membro mordendo ou acuando, senão o papel da raça. No client é sempre o papel da raça.</td>
+</tr>
+</tbody></table></div>
+<p>Um token é o número que o base dá a cada companheiro de um jogador, o que está em <code>CD.data(animal).companionToken</code>.</p>
+<p>Duas listas de gancho, chamadas no server:</p>
+<pre><code>CD.onPackChanged[#CD.onPackChanged + 1] = function(player, tokens)
+    -- the player's pack gained or lost a member; tokens is the new list
+end
+
+CD.onPackRole[#CD.onPackRole + 1] = function(animal, role, owner)
+    -- role is "catch", "bay", or nil when the member leaves the fight
+end</code></pre>
+<p>O <code>onPackChanged</code> vem de uma conferência que compara o pack de cada jogador online uma vez por segundo. Uma mudança aparece em até um segundo, e a primeira olhada num jogador que acabou de entrar não conta como mudança.</p>
+<p><code>CD.packImport(player, tokens)</code> põe no pack companheiros que o jogador já tem, no server. Cada token entra enquanto houver vaga, e só se for de um companheiro do jogador. Devolve quantos entraram. Com o pack desligado no sandbox, não faz nada e devolve 0.</p>
+<p>Um mod com pack próprio pode desligar o pack do base enquanto estiver instalado, sem o jogador precisar mexer no sandbox. Chame de um arquivo shared, para valer no server e no client:</p>
+<pre><code>if CompanionDogs and CompanionDogs.packTakeover then
+    CompanionDogs.packTakeover("MeuModDePack")
+end</code></pre>
+<p>O efeito é o mesmo da opção <strong>"Pack de companheiros"</strong> desligada: um animal ativo, com <strong>Selecionar</strong> e <strong>Dispensar</strong>, sem a aba <strong>Pack</strong> e sem o painel do pack, e o <code>CD.packImport</code> devolve 0. Se o jogador já tinha mais de um membro, os que sobram saem do pack e ficam como companheiros passivos. Nada se perde.</p>
+<p>O primeiro argumento é o id do seu mod; o que não for texto não vazio é recusado, e a chamada devolve <code>false</code>. Para devolver o pack, chame <code>CompanionDogs.packTakeover("MeuModDePack", false)</code>. O pack fica desligado enquanto algum mod segurar, e <code>CD.packTakenOver()</code> diz se algum segura.</p>
 <h3 id="mods-de-npc">Mods de NPC</h3>
-<p>Esta parte é para mod de NPC, não para addon de raça. Alguns mods de NPC montam as pessoas em cima de um zumbi, então o cão vê um zumbi e ataca. A partir da API 13 um mod de NPC pode dizer ao cão quem é amigo, com a lista <code>CompanionDogs.npcChecks</code>. Acrescente uma função nela a partir de um arquivo shared, para ela existir no server e no client:</p>
+<p>Esta parte é para mod de NPC, não para addon de raça. Um mod de NPC monta as pessoas em cima de um zumbi ou de um <code>IsoPlayer</code> marcado com <code>setNpc(true)</code>. A partir da API 13 um mod de NPC pode dizer ao cão quem é amigo e quem é hostil, com a lista <code>CompanionDogs.npcChecks</code>. A partir da API 14 a lista também recebe os NPCs <code>IsoPlayer</code>. Acrescente uma função nela a partir de um arquivo shared, para ela existir no server e no client:</p>
 <pre><code>CompanionDogs = CompanionDogs or {}
 CompanionDogs.npcChecks = CompanionDogs.npcChecks or {}
 
-table.insert(CompanionDogs.npcChecks, function(zombie, owner)
-    if not zombie:getVariableBoolean("MyModNPC") then return nil end
-    local npc = MyMod.npcOf(zombie)
+table.insert(CompanionDogs.npcChecks, function(body, owner)
+    if not body:getVariableBoolean("MyModNPC") then return nil end
+    local npc = MyMod.npcOf(body)
     if not npc then return nil end
     if not owner then return true end
     return not MyMod.isHostileTo(npc, owner)
 end)</code></pre>
-<p>A função recebe o zumbi e o dono do cão, e devolve uma de três respostas:</p>
+<p>A função recebe o corpo do NPC e o dono do cão, e devolve uma de três respostas:</p>
 <ul>
 <li><code>true</code>: amigo. O cão o deixa em paz.</li>
-<li><code>false</code>: hostil. O cão briga com ele como com qualquer zumbi.</li>
-<li><code>nil</code>: não é um NPC seu. O cão segue as regras de sempre.</li>
+<li><code>false</code>: hostil. O cão briga com um NPC zumbi como com qualquer zumbi. Um NPC <code>IsoPlayer</code> conta como indo atrás do dono, então o cão o ataca quando atacaria um zumbi que vai atrás do dono: com a <strong>Auto-proteção</strong> ligada, no modo Vigiar ou na ordem de atacar. A mordida fere o corpo como a de um cão selvagem.</li>
+<li><code>nil</code>: não é um NPC seu. Um zumbi segue as regras de sempre. Um NPC <code>IsoPlayer</code> fica em paz.</li>
 </ul>
-<p>A primeira resposta que não é <code>nil</code> decide. O cão pergunta toda vez que escolhe um alvo ou confere o que já tem, então isso cobre o combate, o sentinela, a investida e a ordem de atacar.</p>
+<p>A primeira resposta que não é <code>nil</code> decide. O cão pergunta toda vez que escolhe um alvo ou confere o que já tem, então isso cobre o combate, o sentinela e a ordem de atacar. A investida só derruba zumbi.</p>
 <p>As duas primeiras linhas criam a lista quando o seu mod carrega antes do Companion Dogs. Sem o Companion Dogs instalado, ninguém lê a lista e nada quebra, então não tem guarda de versão.</p>
 <p><code>owner</code> é <code>nil</code> quando o dono está offline. Decida o que os seus NPCs são para um cão sem dono por perto. No client, <code>owner</code> é o jogador local.</p>
-<p>A função roda para cada zumbi perto de um cão, várias vezes por segundo. Mantenha ela barata. Teste primeiro uma variável ou um campo seu, e só depois chame <code>getModData()</code>: ele cria uma tabela em cada zumbi que toca.</p>
-<p>Num servidor dedicado a engine ignora <code>setVariable</code> em zumbi, então a variável que o seu mod põe não existe no server. Se o seu mod roda em servidor, reconheça o NPC por algo que o server guarda, como ModData escrito no server ou uma tabela sua indexada pelo zumbi.</p>
-<p>Se você só precisa que o cão deixe todos os seus NPCs em paz, e só em single player, existe um jeito sem código: ponha <code>NoZombieHandling</code> como true no corpo, com <code>setVariable</code>. Outros mods leem a mesma variável. Ela tem o limite de servidor acima, e o cão também ignora os seus NPCs hostis.</p>
+<p>A função roda para cada zumbi e cada NPC <code>IsoPlayer</code> perto de um cão, várias vezes por segundo. Mantenha ela barata. Teste primeiro uma variável ou um campo seu, e só depois chame <code>getModData()</code>: ele cria uma tabela em cada corpo que toca.</p>
+<p>Num servidor dedicado a engine ignora <code>setVariable</code> em zumbi, então a variável que o seu mod põe não existe no server. Se o seu mod roda em servidor, reconheça o NPC por algo que o server guarda, como ModData escrito no server ou uma tabela sua indexada pelo corpo.</p>
+<p>Se você só precisa que o cão deixe todos os seus NPCs zumbi em paz, e só em single player, existe um jeito sem código: ponha <code>NoZombieHandling</code> como true no corpo, com <code>setVariable</code>. Outros mods leem a mesma variável. Ela tem o limite de servidor acima, e o cão também ignora os seus NPCs hostis.</p>
+<p>Cão selvagem e lobo vão atrás de jogador. A partir da API 14 eles também vão atrás dos NPCs <code>IsoPlayer</code> que você listar em <code>CompanionDogs.npcSources</code>. Cada função ali devolve um array Lua com os seus NPCs, ou <code>nil</code>:</p>
+<pre><code>CompanionDogs = CompanionDogs or {}
+CompanionDogs.npcSources = CompanionDogs.npcSources or {}
+
+table.insert(CompanionDogs.npcSources, function()
+    return MyMod.activeBodies()
+end)</code></pre>
+<p>O base chama a função duas vezes por segundo no server, ou no single player, e só enquanto houver um cão selvagem ou um lobo carregado. Ele pula o corpo morto, fora do mundo ou que não é um <code>IsoPlayer</code> com <code>isNpc()</code> true. Um NPC da lista é notado, perseguido e mordido como um jogador. O cão selvagem não pergunta aos <code>npcChecks</code>: para ele, todo NPC da lista é presa.</p>
+<p>Num servidor, o lado do cão das duas listas roda no server, então o seu NPC tem que existir lá como <code>IsoPlayer</code>. O cambaleio, a queda e o grito da mordida vão para o client da vítima, então um NPC que só existe no server leva a ferida sem eles.</p>
+<p>Um NPC <code>IsoPlayer</code> nunca é dono de cão e nunca conta como dono.</p>
 <h2 id="12-chaves-de-tradução">12. Chaves de tradução</h2>
 <p>Entregue um <code>IG_UI.json</code> por pasta de idioma, em <code>media/lua/shared/Translate/&lt;LANG&gt;/</code>. O base entrega quatorze: EN, PTBR, CH, CN, DE, ES, FR, IT, JP, KO, RU, TH, UA, VI.</p>
 <p>As chaves de que uma raça precisa:</p>
@@ -1463,6 +1596,10 @@ end)</code></pre>
 <tr>
 <td><strong>"Ele brigou com zumbi mesmo eu tendo desligado o combate."</strong></td>
 <td>O base em que ele roda é mais velho que a API 5. Esse base não conhece o campo e ignora ele. A guarda tem de bloquear nesse base em vez de carregar com o campo faltando.</td>
+</tr>
+<tr>
+<td><strong>"O bônus de XP continua depois que troco de cão, e depois de recarregar."</strong></td>
+<td>O moodle chama <code>addXpMultiplier</code>. Isso grava no save do personagem, sobrevive ao cão e ao addon, e não faz nada em servidor dedicado. Use <code>CD.registerOwnerXPBoost</code> e <code>CD.setOwnerXP</code>.</td>
 </tr>
 </tbody></table></div>
 <hr>
